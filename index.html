@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabuh piano gamelan</title>
-<meta name="claude:search" content="Permainan piano gamelan di peramban: tabuh bilah perunggu saron, gendèr, bonang, atau gambang dengan klik, sentuhan, atau keyboard. Ada mode main bebas dengan laras diatonis, pelog, dan slendro, serta mode lagu bernada jatuh ala Piano Tiles dengan 222 lagu domain publik berorkestra gamelan: 28 lagu daerah Nusantara (Apuse, Yamko Rambe Yamko, Cik Cik Periuk, Injit-Injit Semut, Nona Manis, Sigulempong, dan lainnya), lagu nasional karya W.R. Supratman (Ibu Kita Kartini, Di Timur Matahari) dan melodi Ibu Pertiwi, puluhan lagu tingkat sulit, dan 37 lagu Jepang lama (shōka, dōyō, lagu permainan, dan min'yō seperti Yūyake Koyake, Haru ga Kita, Kagome Kagome, dan Sōran Bushi): lagu Nusantara, gending Jawa seperti Manyar Sewu, Ladrang Pangkur, Srepegan, dan Ketawang Puspawarna dalam laras aslinya, reel, jig, dan hornpipe Irlandia dan Skotlandia yang cepat, lagu anak, lagu Natal dan tahun baru, lagu rakyat dunia, serta 73 karya klasik yang diurutkan dari mudah sampai sulit: Bach, Handel, Mozart, Beethoven, Schubert, Schumann, Burgmüller, Tchaikovsky, Grieg, Debussy, Satie, Joplin, Strauss, dan lainnya. Ada 25 ricikan yang bisa dimainkan, dari saron, demung, peking, slenthem, gendèr, bonang, kenong, kempul, gambang, siter, dan rebab Jawa, gangsa, kantilan, reyong, rindik, dan jegog Bali, angklung, calung, kacapi, dan suling Sunda, sampai talempong, kolintang, dan sasando. File MIDI bisa diimpor untuk dimainkan, dilatih, atau didengarkan sebagai orkestra saron, demung, bonang, gendèr, suling, kempul, dan kendang.">
+<meta name="claude:search" content="Permainan piano gamelan di peramban: tabuh bilah perunggu saron, gendèr, bonang, atau gambang dengan klik, sentuhan, atau keyboard. Ada mode main bebas dengan laras diatonis, pelog, dan slendro, serta mode lagu bernada jatuh ala Piano Tiles dengan 222 lagu domain publik berorkestra gamelan: 28 lagu daerah Nusantara (Apuse, Yamko Rambe Yamko, Cik Cik Periuk, Injit-Injit Semut, Nona Manis, Sigulempong, dan lainnya), lagu nasional karya W.R. Supratman (Ibu Kita Kartini, Di Timur Matahari) dan melodi Ibu Pertiwi, puluhan lagu tingkat sulit, dan 37 lagu Jepang lama (shōka, dōyō, lagu permainan, dan min'yō seperti Yūyake Koyake, Haru ga Kita, Kagome Kagome, dan Sōran Bushi): lagu Nusantara, gending Jawa seperti Manyar Sewu, Ladrang Pangkur, Srepegan, dan Ketawang Puspawarna dalam laras aslinya, reel, jig, dan hornpipe Irlandia dan Skotlandia yang cepat, lagu anak, lagu Natal dan tahun baru, lagu rakyat dunia, serta 73 karya klasik yang diurutkan dari mudah sampai sulit: Bach, Handel, Mozart, Beethoven, Schubert, Schumann, Burgmüller, Tchaikovsky, Grieg, Debussy, Satie, Joplin, Strauss, dan lainnya. Ada 25 ricikan yang bisa dimainkan, dari saron, demung, peking, slenthem, gendèr, bonang, kenong, kempul, gambang, siter, dan rebab Jawa, gangsa, kantilan, reyong, rindik, dan jegog Bali, angklung, calung, kacapi, dan suling Sunda, sampai talempong, kolintang, dan sasando. File MIDI bisa diimpor untuk dimainkan, dilatih, atau didengarkan sebagai orkestra saron, demung, bonang, gendèr, suling, kempul, dan kendang. Di latar belakang, satu orkestra gamelan lengkap di pendopo ikut bermain: tiap penabuh mengayunkan tabuhnya ke bilah atau pencu yang sedang berbunyi, gong berayun saat dipukul, dan ricikan pilihanmu disorot di barisan depan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -720,7 +720,7 @@ function strike(s,when,vel=1,guide=false){
   if(!audio()) return; const R=RIC[st.ric]||RIC.saron, f=freqOf(s,R); if(!f) return;
   when=Math.max(when,ac.currentTime);
   const out=ac.createGain(); out.gain.value=R.lv*(guide?.32:1); out.connect(bus);
-  tone(R,f,when,vel,out);
+  tone(R,f,when,vel,out); if(!guide) visQ.push({t:when,k:'o',i:'me',s});
   const prev=ringing.get(s); if(prev&&prev.t<when) damp(prev.g,when);
   if(R.damp&&!guide&&lastV&&lastV.s!==s&&lastV.t<when) damp(lastV.g,when+.07);
   const v={g:out,t:when,s}; ringing.set(s,v); if(!guide) lastV=v;
@@ -732,12 +732,13 @@ function colot(type,when,s,direct){
   const out=ac.createGain(); out.gain.value=C.lv; out.connect(direct?bus:accBus);
   if(C.lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=C.lfo;lg.gain.value=C.lv*.25;l.connect(lg).connect(out.gain);l.start(when);l.stop(when+8)}
   voice(C,f,when,1,out);
-  if(type==='gong') visQ.push({t:when,k:'gong'});
+  visQ.push({t:when,k:'o',i:type,f});
 }
 const accV=new Map();
 function playAcc(e,at){
   if(!audio()) return; const O=ORK[e.inst]; if(!O||e.inst==='off'||e.inst==='kendang') return;
   at=Math.max(at,ac.currentTime); const f=fold(e.f,O.r);
+  visQ.push({t:at,k:'o',i:e.inst,f});
   if(e.inst==='suling'){suling(f,at,e.d,e.v);return}
   const out=ac.createGain(); out.gain.value=(O.lv||1)*e.v; out.connect(accBus);
   if(O.C) voice(COLOT[O.C],f,at,1,out); else tone(RIC[O.R],f,at,1,out,e.d);
@@ -756,6 +757,7 @@ function suling(f,when,d,v){
 }
 function drum(kind,when,v=1){
   if(!audio()) return; when=Math.max(when,ac.currentTime);
+  visQ.push({t:when,k:'o',i:'kendang',y:kind});
   const out=ac.createGain(); out.gain.value=v*.9; out.connect(accBus);
   const tone=(f0,f1,dec,amp,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+dec*.6);g.gain.setValueAtTime(amp,when);g.gain.exponentialRampToValueAtTime(.0001,when+dec);o.connect(g).connect(out);o.start(when);o.stop(when+dec+.02)};
   const nz=(type,f,q,dec,amp)=>{const n=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(amp,when);g.gain.exponentialRampToValueAtTime(.0001,when+dec);n.connect(fl).connect(g).connect(out);n.start(when);n.stop(when+dec+.02)};
@@ -1135,7 +1137,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 /* ---------- canvas ---------- */
 const cv=$('#cv'), g=cv.getContext('2d'), FALL=2.1;
-let dpr=1,W=0,H=0,lanes={},lx0=0,lx1=0,COL={},gongCv=null,gy=0,gongP=0;
+let dpr=1,W=0,H=0,lanes={},lx0=0,lx1=0,COL={};
 const fx=[];
 function lanesCache(){
   const cr=cv.getBoundingClientRect(); lanes={}; lx0=1e9; lx1=-1e9;
@@ -1143,28 +1145,266 @@ function lanesCache(){
 }
 function resize(){
   dpr=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight;
-  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); lanesCache(); drawGong();
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); lanesCache(); oBuild();
 }
 function readCols(){
   const p=$('#probe'),get=k=>{p.style.color=`var(${k})`;return getComputedStyle(p).color};
-  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut')}; drawGong();
+  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut')}; oBuild();
 }
-function drawGong(){
-  if(!W||!H||!COL.gold) return;
-  gongCv=gongCv||document.createElement('canvas'); gongCv.width=W*dpr; gongCv.height=H*dpr;
-  const c=gongCv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
-  const R=Math.min(W*.2,H*.3), cx=W/2, cy=H*.47, pw=Math.max(7,R*.1), sp=R*1.5, top=cy-R*1.38; gy=cy;
-  c.fillStyle=c.strokeStyle=COL.gold;
-  c.fillRect(cx-sp-pw/2,top,pw,H-top); c.fillRect(cx+sp-pw/2,top,pw,H-top);
-  c.fillRect(cx-sp-pw*1.4,top-pw*.3,sp*2+pw*2.8,pw*1.15);
-  c.lineWidth=pw*.55;
-  for(const k of [-1,1]){c.beginPath();c.arc(cx+k*(sp+pw*2.1),top-pw*.8,pw*1.05,0,Math.PI*1.6);c.stroke()}
-  c.lineWidth=2.5; c.beginPath(); c.moveTo(cx-R*.42,top+pw); c.lineTo(cx-R*.2,cy-R*.97); c.moveTo(cx+R*.42,top+pw); c.lineTo(cx+R*.2,cy-R*.97); c.stroke();
-  const gr=c.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R); gr.addColorStop(0,COL.goldL); gr.addColorStop(.6,COL.gold); gr.addColorStop(1,'rgba(40,20,5,.9)');
-  c.fillStyle=gr; c.beginPath(); c.arc(cx,cy,R,0,7); c.fill();
-  c.strokeStyle='rgba(40,20,5,.55)'; c.lineWidth=R*.035; c.beginPath(); c.arc(cx,cy,R*.8,0,7); c.stroke(); c.beginPath(); c.arc(cx,cy,R*.42,0,7); c.stroke();
-  const bg=c.createRadialGradient(cx-R*.08,cy-R*.1,R*.02,cx,cy,R*.25); bg.addColorStop(0,'#fff3c8'); bg.addColorStop(.5,COL.goldL); bg.addColorStop(1,COL.gold);
-  c.fillStyle=bg; c.beginPath(); c.arc(cx,cy,R*.25,0,7); c.fill();
+/* ---------- orchestra stage: a whole gamelan ensemble in a pendopo that plays along ----------
+   Every accompaniment part, colotomic gong, kendang stroke and the player's own strikes push a visual event;
+   the matching nayaga swings a mallet onto the bar or kettle that sounded. Static parts are cached per row. */
+const OIT=[ // id, row (0 back, 1 middle, 2 front), x in units from the centre, kind, elements, width in units, priority, MIDI range
+ ['kethuk',0,-7,'ket',2,1.3,3,[60,90]],['kenong',0,-4.6,'kenong',5,3,1,[64,86]],['siter',0,-1.9,'siter',9,1.9,3,[55,90]],['suling',0,.5,'suling',1,0,3],['kempul',0,3.1,'kempul',3,2.3,1,[40,62]],['gong',0,5.9,'gong',1,2.5,0],
+ ['bonang',1,-5.6,'bonang',14,4,0,[58,86]],['rebab',1,-2.6,'rebab',1,0,2],['kendang',1,-.5,'kendang',2,1.8,1],['gender',1,1.9,'gender',10,2.7,1,[45,84]],['slenthem',1,4.4,'gender',7,2.2,2,[43,64]],['gambang',1,6.8,'gambang',12,2.6,2,[55,96]],
+ ['demung',2,-6.1,'saron',6,2.3,1,[48,67]],['saron',2,-3.45,'saron',7,2.3,0,[60,84]],['me',2,0,'me',7,3.3,0],['saron2',2,3.45,'saron',7,2.3,2,[60,84]],['peking',2,6.1,'saron',7,2.1,1,[72,96]]
+];
+const OMOB={kenong:-3.3,kempul:.9,gong:3.5,bonang:-3,kendang:.25,gender:3.05,saron:-3.45,me:0,peking:3.45}; // narrow screens: fewer, larger players
+const OVIS={saron:'saron',demung:'demung',peking:'peking',gender:'gender',bonang:'bonang',gambang:'gambang',slenthem:'slenthem',kenong:'kenong',kempul:'kempul',gong:'gong',kethuk:'kethuk',kempyang:'kethuk',kendang:'kendang',siter:'siter',rebab:'rebab',suling:'suling',gangsa:'saron2',reyong:'bonang',jegog:'slenthem',angklung:'peking',kacapi:'siter',kolintang:'gambang',talempong:'bonang',sasando:'siter'};
+/* how the player's own ricikan is drawn in the spotlight */
+const MEK={saron:'saron',demung:'saron',peking:'saron',gangsa:'saron',kantilan:'saron',slenthem:'gender',gender:'gender',genderp:'gender',bonang:'bonang',bonangp:'bonang',reyong:'bonang',talempong:'bonang',kenong:'kenong',kempul:'kempul',gambang:'gambang',kolintang:'gambang',rindik:'bambu',calung:'bambu',jegog:'bambu',angklung:'angklung',siter:'siter',kacapi:'siter',sasando:'sasando',rebab:'rebab',suling:'suling'};
+const MATC={perunggu:['#6e4214','#c99549','#f6dc9c'],pencon:['#6e4214','#c99549','#f6dc9c'],kayu:['#4a2410','#a5652f','#dea56a'],bambu:['#4f4c12','#b2a852','#ece6a6'],dawai:['#3a1e0f','#8d5229','#c98a55']};
+const ORC={u:0,list:[],it:{},stat:null};
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+function oLayout(){
+  ORC.list=[];ORC.it={};
+  if(!W||!H) return;
+  const narrow=W<560, u=Math.max(14,narrow?Math.min(W/10.2,H/6.2):Math.min(W/17.2,H/7)); ORC.u=u;
+  const cx=W/2, ys=[H*.43,H*.665,H*.905], ks=[.72,.86,1], maxP=W<900?2:3;
+  for(const row0 of OIT){
+    const [id,row,xu0,kind0,n0,wu,pr,r]=row0, xu=narrow?OMOB[id]:xu0;
+    if(narrow?xu==null:pr>maxP) continue;
+    const k=ks[row]*u, kind=id==='me'?(MEK[st.ric]||'saron'):kind0;
+    const n=id==='me'?({bonang:10,kenong:5,kempul:3,siter:9,sasando:8,angklung:5,rebab:1,suling:1,gambang:9,bambu:8}[kind]||7):n0;
+    const w=id==='me'?(kind==='rebab'||kind==='suling'||kind==='sasando'?1.6:kind==='angklung'?3:3.3)*k:wu*k;
+    const it={id,kind,row,k,x:cx+xu*u,top:ys[row],w,n,r,el:[],t:-9,hands:[],mat:id==='me'?MATC[RIC[st.ric].mat]:null};
+    oElems(it); oFigure(it);
+    ORC.list.push(it); ORC.it[id]=it;
+  }
+}
+function oElems(it){
+  const {x,top,w,n,k}=it, d=.42*k;
+  const row=(cnt,y,r,off)=>{for(let i=0;i<cnt;i++)it.el.push({x:x-w/2+(i+.5)*w/cnt+(off||0),y,r,t:-9})};
+  switch(it.kind){
+    case 'saron':case 'gender':case 'gambang':case 'bambu':
+      for(let i=0;i<n;i++){const bw=w/n;it.el.push({x:x-w/2+(i+.5)*bw,y:top-d/2,bw:bw*.8,bh:d*(1-.3*i/n),t:-9})} break;
+    case 'bonang': {const h=Math.ceil(n/2),r=Math.min(.23*k,w/h*.4);row(h,top-.38*k,r,0);row(n-h,top-.09*k,r,0);break}
+    case 'kenong': row(n,top-.22*k,Math.min(.36*k,w/n*.42)); break;
+    case 'ket': row(n,top-.16*k,.22*k); break;
+    case 'kempul': row(n,top-1.15*k,.36*k); break;
+    case 'gong': it.el.push({x,y:top-1.45*k,r:.88*k,t:-9}); break;
+    case 'kendang': it.el.push({x:x-.25*w,y:top-.3*k,r:.34*k,t:-9},{x:x+.32*w,y:top-.22*k,r:.22*k,t:-9}); break;
+    case 'siter': for(let i=0;i<n;i++)it.el.push({x:x-w*.4+i*w*.8/(n-1),y:top-.2*k,str:true,t:-9}); break;
+    case 'sasando': for(let i=0;i<n;i++)it.el.push({x:x-.18*k+i*.36*k/(n-1),y:top-.8*k,str:true,t:-9}); break;
+    case 'angklung': row(n,top-.55*k,.18*k); break;
+    case 'rebab': it.el.push({x:x+.05*k,y:top-.25*k,r:.2*k,t:-9}); break;
+    case 'suling': it.el.push({x:x+.42*k,y:top-.58*k,r:.12*k,t:-9}); break;
+  }
+}
+function oFigure(it){
+  const k=it.k, hang=it.kind==='gong'||it.kind==='kempul';
+  const fx=hang?it.x-it.w*.62:it.kind==='rebab'?it.x-.05*k:it.x;
+  const sy=hang?it.top-.55*k:it.top-.62*k;
+  it.fig={x:fx,sy,hy:sy-.48*k,hr:.2*k};
+  const mal=!['kendang','rebab','suling','siter','sasando','angklung'].includes(it.kind);
+  for(const side of [-1,1]){
+    const rx=fx+side*.36*k, ry=hang?it.top-.75*k:it.kind==='kendang'?it.top-.45*k:it.top-.3*k;
+    it.hands.push({side,x:rx,y:ry,rx,ry,tx:rx,ty:ry,th:-9,mal});
+  }
+}
+function oSprite(x0,y0,w,h,fn){
+  const cv0=document.createElement('canvas'); cv0.width=Math.max(1,Math.ceil(w*dpr)); cv0.height=Math.max(1,Math.ceil(h*dpr));
+  const c=cv0.getContext('2d'); c.setTransform(dpr,0,0,dpr,-x0*dpr,-y0*dpr); fn(c); return {cv:cv0,x0,y0,w,h};
+}
+const oBlit=(sp)=>g.drawImage(sp.cv,sp.x0,sp.y0,sp.w,sp.h);
+/* everything that does not move goes into one cached layer; the rows are far enough apart that the
+   mallet arms drawn on top never cross an instrument of a row in front */
+function oPaintStatic(){
+  const u=ORC.u;
+  ORC.stat=oSprite(0,0,W,H,c=>{
+  { // pendopo: tiled floor, a woven mat under the players, two pillars
+    c.save(); c.strokeStyle=COL.gold; c.globalAlpha=.35; c.lineWidth=1;
+    const fy=H*.47; c.beginPath(); c.moveTo(0,fy); c.lineTo(W,fy); c.stroke();
+    c.globalAlpha=.18; for(let i=-12;i<=12;i++){c.beginPath();c.moveTo(W/2+i*u*.9,fy);c.lineTo(W/2+i*u*2.6,H);c.stroke()}
+    c.globalAlpha=.25; c.fillStyle=COL.gold; c.beginPath(); c.moveTo(W/2-8.2*u,fy+.25*u); c.lineTo(W/2+8.2*u,fy+.25*u); c.lineTo(W/2+10*u,H); c.lineTo(W/2-10*u,H); c.closePath(); c.fill();
+    c.globalAlpha=.6; for(const s of [-1,1]){const px=W/2+s*Math.min(W/2-.4*u,9*u);c.fillRect(px-.22*u,0,.44*u,H);c.fillRect(px-.4*u,fy-.2*u,.8*u,.35*u)}
+    c.restore();
+  }
+  for(let row=0;row<3;row++) for(const it of ORC.list) if(it.row===row&&it.id!=='me'){oDrawFig(c,it);oDrawInst(c,it,null)}
+  });
+}
+function oGrad(c,y0,y1,cols){const gr=c.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,cols?cols[2]:COL.goldL);gr.addColorStop(.45,cols?cols[1]:COL.gold);gr.addColorStop(1,cols?cols[0]:'rgba(40,20,5,.9)');return gr}
+function oDrawFig(c,it){
+  const f=it.fig, k=it.k;
+  c.save(); c.fillStyle=COL.gold; c.globalAlpha=.78;
+  // torso (beskap) and head with blangkon
+  c.beginPath(); c.moveTo(f.x-.44*k,f.sy+.9*k); c.lineTo(f.x-.4*k,f.sy+.05*k); c.quadraticCurveTo(f.x,f.sy-.12*k,f.x+.4*k,f.sy+.05*k); c.lineTo(f.x+.44*k,f.sy+.9*k); c.closePath(); c.fill();
+  c.fillRect(f.x-.07*k,f.hy+f.hr*.6,.14*k,f.sy-f.hy); c.beginPath(); c.arc(f.x,f.hy,f.hr,0,7); c.fill();
+  c.globalAlpha=1; c.fillStyle='rgba(40,20,5,.55)'; c.beginPath(); c.arc(f.x,f.hy-f.hr*.12,f.hr*1.04,Math.PI*1.02,Math.PI*1.98); c.fill();
+  c.restore();
+}
+function oDrawInst(c,it,cols){
+  const {x,top,w,k}=it, d=.42*k, gold=cols?cols[1]:COL.gold, dark=cols?cols[0]:'rgba(40,20,5,.8)', light=cols?cols[2]:COL.goldL;
+  c.save(); c.lineJoin='round';
+  const box=(x0,x1,y0,h,flare)=>{c.fillStyle=oGrad(c,y0,y0+h,cols);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.lineTo(x1-flare,y0+h);c.lineTo(x0+flare,y0+h);c.closePath();c.fill();c.strokeStyle=dark;c.lineWidth=Math.max(1,.04*k);c.stroke()};
+  switch(it.kind){
+    case 'saron': case 'bambu': case 'gambang': {
+      const boat=it.kind==='gambang';
+      box(x-w/2,x+w/2,top,.62*k,boat?.3*k:.12*k);
+      if(boat){c.fillStyle=gold;c.beginPath();c.moveTo(x-w/2,top);c.quadraticCurveTo(x-w/2-.25*k,top-.5*k,x-w/2+.05*k,top-.62*k);c.lineTo(x-w/2+.12*k,top);c.fill();c.beginPath();c.moveTo(x+w/2,top);c.quadraticCurveTo(x+w/2+.25*k,top-.5*k,x+w/2-.05*k,top-.62*k);c.lineTo(x+w/2-.12*k,top);c.fill()}
+      c.fillStyle=dark; c.fillRect(x-w/2,top-d,w,d);
+      for(const e of it.el){
+        c.fillStyle=oGrad(c,e.y-e.bh/2,e.y+e.bh/2,cols);
+        if(it.kind==='bambu'){c.beginPath();c.ellipse(e.x,e.y,e.bw/2,e.bh/2,0,0,7);c.fill()}
+        else{c.beginPath();c.roundRect?c.roundRect(e.x-e.bw/2,e.y-e.bh/2,e.bw,e.bh,e.bw*.2):c.rect(e.x-e.bw/2,e.y-e.bh/2,e.bw,e.bh);c.fill()}
+      }
+      break}
+    case 'gender': {
+      c.fillStyle=gold; c.fillRect(x-w/2-.08*k,top-d*1.2,.12*k,d*1.2+.7*k); c.fillRect(x+w/2-.04*k,top-d*1.2,.12*k,d*1.2+.7*k);
+      box(x-w/2,x+w/2,top+.18*k,.5*k,.06*k);
+      c.strokeStyle=gold; c.lineWidth=Math.max(1,.05*k);
+      for(const e of it.el){c.beginPath();c.moveTo(e.x,e.y);c.lineTo(e.x,top+.18*k+(1-e.bh/d)*.3*k);c.stroke()}
+      for(const e of it.el){c.fillStyle=oGrad(c,e.y-e.bh/3,e.y+e.bh/3,cols);c.fillRect(e.x-e.bw/2,e.y-e.bh/3,e.bw,e.bh*.66)}
+      break}
+    case 'bonang': case 'kenong': case 'ket': {
+      box(x-w/2,x+w/2,top,.55*k,.1*k);
+      c.strokeStyle=dark; c.lineWidth=Math.max(1,.04*k); c.beginPath(); c.moveTo(x-w/2,top-.24*k); c.lineTo(x+w/2,top-.24*k); c.stroke();
+      for(const e of it.el){
+        c.fillStyle=oGrad(c,e.y-e.r,e.y+e.r*.6,cols); c.beginPath(); c.ellipse(e.x,e.y,e.r,e.r*.62,0,0,7); c.fill();
+        c.fillStyle=light; c.beginPath(); c.ellipse(e.x,e.y-e.r*.2,e.r*.3,e.r*.2,0,0,7); c.fill();
+      }
+      break}
+    case 'kempul': case 'gong': { // the frame (gayor); the gongs themselves swing, so they are drawn every frame
+      const hgt=it.kind==='gong'?2.6*k:1.9*k, ty=top-hgt;
+      c.fillStyle=gold; c.fillRect(x-w/2,ty,.14*k,hgt); c.fillRect(x+w/2-.14*k,ty,.14*k,hgt);
+      c.fillRect(x-w/2-.2*k,ty-.05*k,w+.4*k,.18*k);
+      c.strokeStyle=gold; c.lineWidth=.08*k;
+      for(const s of [-1,1]){c.beginPath();c.arc(x+s*(w/2+.32*k),ty-.12*k,.16*k,0,Math.PI*1.6);c.stroke()}
+      c.fillRect(x-w/2-.25*k,top-.08*k,w+.5*k,.16*k);
+      c.lineWidth=Math.max(1,.03*k);
+      for(const e of it.el){c.beginPath();c.moveTo(e.x-e.r*.4,ty+.13*k);c.lineTo(e.x-e.r*.2,e.y-e.r*.95);c.moveTo(e.x+e.r*.4,ty+.13*k);c.lineTo(e.x+e.r*.2,e.y-e.r*.95);c.stroke()}
+      break}
+    case 'kendang': {
+      const drum=(e,len)=>{c.fillStyle=oGrad(c,e.y-e.r,e.y+e.r,cols);c.beginPath();c.moveTo(e.x-len,e.y-e.r*.8);c.quadraticCurveTo(e.x,e.y-e.r*1.25,e.x+len,e.y-e.r*.8);c.lineTo(e.x+len,e.y+e.r*.8);c.quadraticCurveTo(e.x,e.y+e.r*1.25,e.x-len,e.y+e.r*.8);c.closePath();c.fill();
+        c.fillStyle=light;for(const s of [-1,1]){c.beginPath();c.ellipse(e.x+s*len,e.y,e.r*.22,e.r*.8,0,0,7);c.fill()}};
+      c.fillStyle=gold; c.fillRect(it.el[0].x-.5*k,top+.05*k,1*k,.12*k);
+      drum(it.el[0],.62*k); drum(it.el[1],.36*k);
+      break}
+    case 'siter': {
+      c.fillStyle=oGrad(c,top-.45*k,top+.35*k,cols); c.beginPath(); c.moveTo(x-w/2,top+.3*k); c.lineTo(x+w/2,top+.3*k); c.lineTo(x+w/2-.2*k,top-.45*k); c.lineTo(x-w/2+.3*k,top-.4*k); c.closePath(); c.fill();
+      c.strokeStyle=light; c.lineWidth=Math.max(.6,.02*k); for(const e of it.el){c.beginPath();c.moveTo(e.x-.08*k,top-.38*k);c.lineTo(e.x+.08*k,top+.25*k);c.stroke()}
+      break}
+    case 'sasando': {
+      c.fillStyle=oGrad(c,top-1.6*k,top,cols); c.beginPath(); c.moveTo(x,top-.2*k); c.bezierCurveTo(x-1*k,top-.5*k,x-.9*k,top-1.7*k,x,top-1.5*k); c.bezierCurveTo(x+.9*k,top-1.7*k,x+1*k,top-.5*k,x,top-.2*k); c.fill();
+      c.fillStyle=gold; c.fillRect(x-.2*k,top-1.45*k,.4*k,1.5*k);
+      c.strokeStyle=light; c.lineWidth=Math.max(.6,.02*k); for(const e of it.el){c.beginPath();c.moveTo(e.x,top-1.4*k);c.lineTo(e.x,top);c.stroke()}
+      break}
+    case 'angklung': {
+      c.fillStyle=gold; c.fillRect(x-w/2,top-1.3*k,w,.08*k); c.fillRect(x-w/2,top-.05*k,w,.12*k);
+      for(const e of it.el){c.fillStyle=oGrad(c,top-1.2*k,top,cols);c.fillRect(e.x-e.r*.9,top-1.15*k,e.r*.6,1.1*k);c.fillRect(e.x+e.r*.25,top-.85*k,e.r*.6,.8*k);c.fillRect(e.x-e.r*1.1,top-.2*k,e.r*2.2,.12*k)}
+      break}
+    case 'rebab': {
+      c.strokeStyle=gold; c.lineWidth=.07*k; c.beginPath(); c.moveTo(x,top+.25*k); c.lineTo(x,top-1.75*k); c.stroke();
+      c.fillStyle=oGrad(c,top-.5*k,top+.1*k,cols); c.beginPath(); c.moveTo(x,top+.05*k); c.bezierCurveTo(x-.45*k,top-.05*k,x-.35*k,top-.55*k,x,top-.4*k); c.bezierCurveTo(x+.35*k,top-.55*k,x+.45*k,top-.05*k,x,top+.05*k); c.fill();
+      c.fillStyle=light; c.beginPath(); c.arc(x,top-1.7*k,.07*k,0,7); c.fill();
+      break}
+    case 'suling': {
+      c.strokeStyle=gold; c.lineWidth=.09*k; c.lineCap='round'; c.beginPath(); c.moveTo(x-.05*k,it.fig.hy+.15*k); c.lineTo(x+.5*k,top-.45*k); c.stroke();
+      break}
+  }
+  c.restore();
+}
+function oHit(v){
+  const id=v.i==='me'?'me':OVIS[v.i], it=ORC.it[id]; if(!it) return;
+  const now=performance.now()/1000; it.t=now;
+  let ei=0;
+  if(it.el.length>1){
+    if(id==='me'&&v.s!=null) ei=Math.round((v.s-S_MIN)/(S_TOP-S_MIN)*(it.el.length-1));
+    else if(v.f&&it.r){const m=69+12*Math.log2(v.f/440);ei=Math.round((m-it.r[0])/(it.r[1]-it.r[0])*(it.el.length-1))}
+    else if(it.kind==='ket') ei=v.i==='kempyang'?1:0;
+    else if(v.y) ei=v.y==='dhah'||v.y==='tung'?0:1;
+    else ei=(it.ei=((it.ei||0)+1)%it.el.length);
+    ei=Math.max(0,Math.min(it.el.length-1,ei));
+  }
+  const e=it.el[ei]; if(!e) return; e.t=now;
+  const [L,R]=it.hands; let h;
+  if(it.kind==='kendang') h=ei===0?L:R;
+  else if(it.kind==='saron'||it.kind==='bambu'){h=R;if(it.prev&&it.prev!==e){L.tx=it.prev.x;L.ty=it.prev.y;L.th=now-.25}}
+  else {h=Math.abs(L.x-e.x)<Math.abs(R.x-e.x)?L:R; const o=h===L?R:L; if(now-h.th<.09&&now-o.th>.09)h=o}
+  it.prev=e;
+  if(it.kind==='rebab'){R.th=now;R.dir=-(R.dir||1);return}
+  if(it.kind==='suling'){L.th=R.th=now;return}
+  h.tx=e.x; h.ty=e.y-(e.r?e.r*.5:e.bh?e.bh*.3:0); h.th=now;
+}
+function oArm(it,h,now,dt){
+  const k=it.k, f=it.fig, since=now-h.th, back=since>.9;
+  const tx=back?h.rx:h.tx, ty=back?h.ry:h.ty;
+  const a=Math.min(1,dt*(back?4:38)); h.x+=(tx-h.x)*a;
+  const lift=(it.kind==='kendang'?.16:it.kind==='gong'?.45:.3)*k, dip=Math.exp(-Math.max(0,since)*9);
+  let hx=h.x, hy=back?h.y+(ty-h.y)*a:ty-lift*(1-dip);
+  if(it.kind==='rebab'&&h.side>0){const s=Math.min(1,since/.6),dir=h.dir||1;hx=it.x+(dir>0?-.7+1.4*s:.7-1.4*s)*k*(since<.9?1:0);hy=it.top-.25*k}
+  if(it.kind==='rebab'&&h.side<0){hx=it.x-.02*k;hy=it.top-1.25*k}
+  if(it.kind==='suling'){hx=it.x+(h.side<0?.12:.3)*k+(since<.4?Math.sin(now*40)*.02*k:0);hy=it.top-(h.side<0?.82:.62)*k}
+  if(it.kind==='angklung'&&since<.5) hx+=Math.sin(now*70)*.05*k;
+  h.y=hy;
+  const sx=f.x+h.side*.38*k, sy=f.sy+.1*k, ex=(sx+hx)/2+h.side*.22*k, ey=(sy+hy)/2+.12*k;
+  g.lineWidth=.13*k; g.beginPath(); g.moveTo(sx,sy); g.quadraticCurveTo(ex,ey,hx,hy-(h.mal?.28*k:0)); g.stroke();
+  if(it.kind==='rebab'&&h.side>0){g.lineWidth=Math.max(1,.03*k);g.beginPath();g.moveTo(hx-.75*k,hy+.02*k);g.lineTo(hx+.75*k,hy-.02*k);g.stroke()}
+  if(h.mal){g.lineWidth=Math.max(1,.04*k);g.beginPath();g.moveTo(hx+h.side*.06*k,hy-.3*k);g.lineTo(hx,hy);g.stroke();g.beginPath();g.ellipse(hx,hy,(it.kind==='gong'?.11:.06)*k,(it.kind==='gong'?.11:.045)*k,0,0,7);g.fill()}
+}
+function oGlow(e,now,k,big){
+  const s=now-e.t, life=big?2.2:.55; if(s<0||s>life) return;
+  const a=Math.exp(-s*(big?1.6:6)), r=(e.r||Math.max(e.bw,e.bh)*.7||.2*k)*(1.6+s*(big?1.2:2)), ga=g.globalAlpha;
+  g.globalAlpha=ga*a*.9; g.drawImage(ORC.glow.cv,e.x-r,e.y-r,r*2,r*2); g.globalAlpha=ga;
+  if(e.str){g.strokeStyle='rgba(255,240,200,'+a+')';g.lineWidth=2;g.beginPath();g.moveTo(e.x-.08*k+Math.sin(s*80)*2*a,e.y-.2*k);g.lineTo(e.x+.08*k,e.y+.4*k);g.stroke()}
+}
+function oGongPaint(c,e){
+  const gr=c.createRadialGradient(e.x-e.r*.3,e.y-e.r*.35,e.r*.1,e.x,e.y,e.r); gr.addColorStop(0,COL.goldL); gr.addColorStop(.6,COL.gold); gr.addColorStop(1,'rgba(40,20,5,.9)');
+  c.fillStyle=gr; c.beginPath(); c.arc(e.x,e.y,e.r,0,7); c.fill();
+  c.strokeStyle='rgba(40,20,5,.5)'; c.lineWidth=e.r*.05; c.beginPath(); c.arc(e.x,e.y,e.r*.78,0,7); c.stroke();
+  const bg=c.createRadialGradient(e.x-e.r*.08,e.y-e.r*.1,e.r*.02,e.x,e.y,e.r*.26); bg.addColorStop(0,'#fff3c8'); bg.addColorStop(.5,COL.goldL); bg.addColorStop(1,COL.gold);
+  c.fillStyle=bg; c.beginPath(); c.arc(e.x,e.y,e.r*.26,0,7); c.fill();
+}
+function oGong(it,e,now,alpha){
+  const k=it.k, s=now-e.t, sw=RMQ.matches?0:.07*Math.sin(s*7)*Math.exp(-Math.max(0,s)*1.4)*(s>=0&&s<4?1:0);
+  g.save(); g.globalAlpha=alpha;
+  if(sw){g.translate(e.x,e.y-e.r*.95); g.rotate(sw); g.translate(-e.x,-(e.y-e.r*.95))}
+  if(e.spr) oBlit(e.spr);
+  g.restore();
+  if(s>=0&&s<2.4){const a=Math.exp(-s*1.3);g.save();g.globalAlpha=alpha*a;g.strokeStyle=COL.goldL;g.lineWidth=2;for(let i=0;i<3;i++){const rr2=e.r*(1+((s*.9+i*.33)%1)*1.3);g.globalAlpha=alpha*a*(1-((s*.9+i*.33)%1));g.beginPath();g.arc(e.x,e.y,rr2,0,7);g.stroke()}g.restore()}
+}
+function oDraw(now,A){
+  if(!ORC.list.length||!ORC.stat) return;
+  g.globalAlpha=A; oBlit(ORC.stat);
+  const dt=Math.min(.05,Math.max(0,now-(ORC.lt||now))); ORC.lt=now;
+  for(let row=0;row<3;row++){
+    for(const it of ORC.list){
+      if(it.row!==row) continue;
+      const me=it.id==='me';
+      if(me){ // the player's own ricikan, in its real colours under a spotlight
+        g.globalAlpha=Math.min(1,A+.22); if(it.spr) oBlit(it.spr);
+      }
+      if(it.kind==='gong'||it.kind==='kempul'){for(const e of it.el)oGong(it,e,now,Math.min(1,A*1.25))}
+      g.globalAlpha=Math.min(1,me?A+.25:A*1.15); g.strokeStyle=g.fillStyle=me?it.mat[1]:COL.gold; g.lineCap='round';
+      for(const h of it.hands) oArm(it,h,now,dt);
+      g.globalAlpha=Math.min(1,A*2.4+.1);
+      for(const e of it.el) oGlow(e,now,it.k,it.kind==='gong');
+      if(me&&A>.15){g.globalAlpha=Math.min(1,A+.3);g.fillStyle=COL.ink;g.font=`700 ${Math.round(Math.max(11,Math.min(14,it.k*.32)))}px "Plus Jakarta Sans",sans-serif`;g.textAlign='center';g.textBaseline='bottom';g.fillText('Kamu · '+RIC[st.ric].n,it.fig.x,it.fig.hy-it.fig.hr-4)}
+    }
+  }
+  g.globalAlpha=1; g.lineCap='butt';
+}
+function oBuild(){
+  if(!W||!H||!COL.gold)return; oLayout(); oPaintStatic();
+  ORC.glow=oSprite(0,0,64,64,c=>{const gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,244,205,1)');gr.addColorStop(.45,'rgba(255,196,90,.5)');gr.addColorStop(1,'rgba(255,170,60,0)');c.fillStyle=gr;c.fillRect(0,0,64,64)});
+  for(const it of ORC.list){
+    if(it.kind==='gong'||it.kind==='kempul') for(const e of it.el) e.spr=oSprite(e.x-e.r-2,e.y-e.r-2,e.r*2+4,e.r*2+4,c=>oGongPaint(c,e));
+    if(it.id==='me'){const k=it.k,x0=it.x-Math.max(it.w*1.15,1.4*k),y0=it.fig.hy-it.fig.hr-(it.kind==='gong'||it.kind==='kempul'?2.2:1.9)*k;
+      it.spr=oSprite(x0,y0,2*(it.x-x0),Math.min(H,it.top+.9*k)-y0+1,c=>{
+        const sp=c.createRadialGradient(it.x,it.top,0,it.x,it.top,it.w*1.1); sp.addColorStop(0,'rgba(255,225,150,.5)'); sp.addColorStop(1,'rgba(255,225,150,0)');
+        c.fillStyle=sp; c.beginPath(); c.ellipse(it.x,it.top-.2*k,it.w*1.1,it.w*.55,0,0,7); c.fill();
+        oDrawFig(c,it); oDrawInst(c,it,it.mat)})}
+  }
 }
 function spawnHit(s){
   const L=lanes[s]; if(!L) return; const t=performance.now()/1000, y=H-6;
@@ -1192,7 +1432,7 @@ function drawNote(x,y,w,n,hl,fade){
 function draw(T){
   g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
   const hy=H-6, songOn=T!==null&&run;
-  if(gongCv){const a=Math.min(1,(songOn?.13:.24)+gongP*.45),sc=1+gongP*.025;g.save();g.globalAlpha=a;g.translate(W/2,gy);g.scale(sc,sc);g.translate(-W/2,-gy);g.drawImage(gongCv,0,0,W,H);g.restore()}
+  oDraw(performance.now()/1000,songOn?(run.mode==='listen'?.5:.2):.38);
   g.strokeStyle=COL.gold; g.lineWidth=1; g.globalAlpha=.12;
   for(const k in lanes){const L=lanes[k];g.beginPath();g.moveTo(L.x,songOn?0:hy*.55);g.lineTo(L.x,hy);g.stroke()}
   g.globalAlpha=1;
@@ -1237,7 +1477,7 @@ function updHud(T){
 }
 function pop(txt,cls){const j=$('#judge');j.textContent=txt;j.className='judge '+(cls||'');j.animate&&j.animate([{opacity:0,transform:'translate(-50%,10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1.06)',offset:.25},{opacity:0,transform:'translate(-50%,-16px) scale(1)'}],{duration:620,easing:'ease-out'})}
 function doVis(v){
-  if(v.k==='gong') gongP=1;
+  if(v.k==='o') oHit(v);
   else if(v.k==='bar'){flashBar(v.s);spawnHit(v.s)}
   else if(v.k==='count'){const c=$('#count');c.textContent=v.n;c.animate&&c.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(1.15)'},{opacity:0,transform:'translate(-50%,-50%) scale(.9)'}],{duration:Math.min(700,run?run.spb*1000:600)})}
 }
@@ -1248,7 +1488,6 @@ function loop(){
   requestAnimationFrame(loop);
   const np=performance.now(), dt=Math.min(.05,(np-lastF)/1000); lastF=np;
   if(ac){const at=ac.currentTime;for(let i=0;i<visQ.length;){if(visQ[i].t<=at){doVis(visQ.splice(i,1)[0])}else i++}}
-  gongP*=Math.exp(-dt*2.2);
   let T=null;
   if(run&&!run.done){
     if(run.mode==='practice'){if(!paused&&ac)stepPractice(dt);if(run)T=run.pt}
@@ -1305,7 +1544,7 @@ let ricTab='jawa';
 const RGN=Object.fromEntries(RGRP), RMAT={perunggu:'Bilah perunggu',pencon:'Gong berpencu',kayu:'Bilah kayu',bambu:'Bambu',dawai:'Dawai petik',blow:'Bambu tiup',bow:'Dawai gesek',shake:'Bambu goyang'};
 function ricSync(){
   const R=RIC[st.ric]; $('#ricN').textContent=R.n; $('#ricG').textContent=RGN[R.g];
-  barsEl.dataset.mat=R.mat||'perunggu';
+  barsEl.dataset.mat=R.mat||'perunggu'; oBuild();
   updMode();
 }
 function ricGrid(){

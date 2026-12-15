@@ -21,6 +21,7 @@ The whole game is a single self-contained file, `index.html`. It needs no build 
   - Other Nusantara instruments: talempong (Minangkabau), kolintang (Minahasa), sasando (Rote)
 
   All instruments are synthesised in the browser with the Web Audio API; no samples are loaded.
+- **Orchestra stage**: behind the falling notes, a full gamelan ensemble sits in a pendopo and plays along. Each player swings a mallet onto the bar or kettle that is sounding, the gong and kempul swing when struck, the kendang player drums the strokes, and your chosen ricikan sits in a spotlight in the front row. The stage is brighter in *Dengarkan* and dimmer in *Main* so the notes stay readable.
 
 ## Songs
 
