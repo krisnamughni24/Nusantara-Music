@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabuh piano gamelan</title>
+<meta name="claude:search" content="Permainan piano gamelan di peramban: tabuh bilah perunggu saron, gendèr, bonang, atau gambang dengan klik, sentuhan, atau keyboard. Ada mode main bebas dengan laras diatonis, pelog, dan slendro, serta mode lagu bernada jatuh ala Piano Tiles dengan 157 lagu domain publik berorkestra gamelan: 28 lagu daerah Nusantara (Apuse, Yamko Rambe Yamko, Cik Cik Periuk, Injit-Injit Semut, Nona Manis, Sigulempong, dan lainnya), puluhan lagu tingkat sulit, dan 37 lagu Jepang lama (shōka, dōyō, lagu permainan, dan min'yō seperti Yūyake Koyake, Haru ga Kita, Kagome Kagome, dan Sōran Bushi): lagu Nusantara, gending Jawa seperti Manyar Sewu, Ladrang Pangkur, Srepegan, dan Ketawang Puspawarna dalam laras aslinya, reel, jig, dan hornpipe Irlandia dan Skotlandia yang cepat, lagu anak, lagu Natal dan tahun baru, lagu rakyat dunia, serta tema klasik Bach, Mozart, Brahms, dan Grieg. File MIDI bisa diimpor untuk dimainkan, dilatih, atau didengarkan sebagai orkestra saron, demung, bonang, gendèr, suling, kempul, dan kendang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#0e0705);--ink:light-dark(#2a130b,#f6e6cb);--mut:light-dark(#6b4630,#b89c7f);--f1:light-dark(#f4c24c,#170c08);--f2:light-dark(#e49b22,#2e180e);--pan:light-dark(#fffaf0,#1e120d);--ln:light-dark(#e3c891,#3d2a1f);--red:light-dark(#a8241b,#8a1b14);--redD:light-dark(#6c120c,#4a0c08);--gold:light-dark(#8a5806,#e8bb5e);--goldL:#f2d27f;--hot:light-dark(#b9360b,#ff8b4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:inline-flex;background:var(--pan);border:1px solid var(--ln);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff3dc}
+.tog{border:1px solid var(--ln);background:var(--pan);min-height:42px;padding:0 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--red);font-weight:800;cursor:pointer;background:var(--red);color:#fff3dc;font-size:15px}
+.btn.alt{background:transparent;color:var(--ink)}
+.lb{font-size:13px;color:var(--mut);font-weight:600}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--red);width:110px;height:30px}
+select{font-size:16px;min-height:42px;border:1px solid var(--ln);border-radius:10px;background:var(--pan);padding:0 10px;max-width:100%}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.nn{position:relative;display:inline-block;padding:0 .08em}
+.nn i{position:absolute;left:50%;width:.2em;height:.2em;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.nn .u{top:-.12em}.nn .d{bottom:-.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" data-mode="free">
+
+<style>
+#app{display:flex;flex-direction:column;min-height:100%;height:100%}
+.top{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:10px max(16px,3vw);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--mut)}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#8a5806"/><circle cx="20" cy="20" r="15" fill="#d9a548"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#6b4208" stroke-width="1.5"/><circle cx="20" cy="20" r="6" fill="#f2d27f"/><circle cx="18.5" cy="18.5" r="2" fill="#fff4d0"/></svg>
+    <div><b>Tabuh</b><span>piano gamelan Nusantara</span></div>
+  </div>
+  <nav class="seg" id="modeSeg" aria-label="Mode">
+    <button data-v="free" aria-pressed="true">Main bebas</button>
+    <button data-v="song" aria-pressed="false">Mainkan lagu</button>
+  </nav>
+</header>
+
+<style>
+.stage{position:relative;flex:1 1 auto;min-height:250px;background:radial-gradient(130% 100% at 50% 105%,var(--f2),var(--f1) 72%);overflow:hidden}
+.stage.drag::after{content:"Lepaskan file .mid di sini";position:absolute;inset:10px;border:3px dashed var(--hot);border-radius:18px;display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent);z-index:9}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tape{position:absolute;left:max(16px,3vw);right:max(16px,3vw);top:14px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.tape .th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tape h1{margin:0;font-size:clamp(26px,3.6vw,42px);line-height:1.05;font-weight:800}
+.tape p{margin:0;font-size:15px;color:var(--mut);max-width:60ch}
+.tn{display:flex;gap:12px;overflow-x:auto;white-space:nowrap;font-size:26px;font-weight:800;min-height:44px;align-items:center;padding-top:4px;scrollbar-width:none;pointer-events:auto}
+.tn .nn:last-child{color:var(--hot)}
+.tape .tog{pointer-events:auto;min-height:36px;font-size:13px}
+.hud{position:absolute;inset:0 0 auto 0;padding:12px max(16px,3vw) 0;display:flex;gap:12px;align-items:flex-start;pointer-events:none}
+.prog{position:absolute;left:0;right:0;top:0;height:4px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.prog i{display:block;height:100%;width:0;background:var(--hot)}
+.hl{margin-right:auto}
+.hl b{display:block;font-size:clamp(20px,2.6vw,28px);line-height:1.1;font-weight:800}
+.hl span{font-size:13px;color:var(--mut);font-weight:600}
+.hr{text-align:right}
+.hr b{display:block;font-size:clamp(24px,3vw,34px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.hr span{font-size:13px;font-weight:700;color:var(--hot);min-height:20px;display:block}
+.ico{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--pan);cursor:pointer;display:grid;place-items:center;flex:none}
+.ico svg{width:18px;height:18px}
+.lyric{position:absolute;left:50%;top:80px;transform:translateX(-50%);text-align:center;width:fit-content;max-width:min(92%,720px);pointer-events:none;padding:4px 16px 6px;border-radius:14px;background:color-mix(in srgb,var(--f1) 78%,transparent)}
+#lyTxt{font-size:clamp(17px,2.2vw,22px);font-weight:700;min-height:1.4em}
+#lyTxt:empty{display:none}
+#lyNot{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-size:18px;font-weight:800;color:var(--mut);margin-top:2px}
+#lyNot span.on{color:var(--hot);transform:scale(1.25)}
+#lyNot span{display:inline-block;transition:transform .12s}
+.judge{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);font-size:clamp(26px,4vw,40px);font-weight:800;opacity:0;pointer-events:none;color:var(--ink);white-space:nowrap}
+.judge.pas{color:var(--hot)}.judge.bad{color:var(--mut)}
+.count{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:clamp(64px,12vw,120px);font-weight:800;opacity:0;pointer-events:none;color:var(--ink)}
+</style>
+<main class="stage" id="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="tape fo" id="tape">
+    <div class="th"><h1>Tabuh bilahnya</h1><button class="tog" id="tapeClr">Hapus notasi</button></div>
+    <p id="larDesc">Klik atau sentuh bilah, atau tekan huruf di keyboard. Geser jari di atas bilah untuk glissando.</p>
+    <div class="tn" id="tapeN" aria-live="off"></div>
+  </div>
+  <div class="hud" id="hud" hidden>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="hl"><b id="hTitle"></b><span id="hMode"></span></div>
+    <div class="hr"><b id="hScore">0</b><span id="hCombo"></span></div>
+    <button class="ico" id="pauseBtn" aria-label="Jeda"><svg viewBox="0 0 18 18"><rect x="3" y="2" width="4" height="14" rx="1" fill="currentColor"/><rect x="11" y="2" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+  </div>
+  <div class="lyric" id="lyric" hidden><div id="lyTxt"></div><div id="lyNot"></div></div>
+  <div class="judge" id="judge"></div>
+  <div class="count" id="count"></div>
+
+<style>
+.ov{position:absolute;inset:0;overflow:auto;padding:16px max(16px,3vw);background:color-mix(in srgb,var(--bg) 93%,transparent)}
+.pk{max-width:1240px;margin:0 auto}
+.pk .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:10px}
+.pk h2{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0;font-weight:800}
+.pk .how{font-size:14px;color:var(--mut);margin:4px 0 0;max-width:72ch}
+.fl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.srch{min-height:44px;width:min(100%,300px);border:1px solid var(--ln);border-radius:999px;background:var(--pan);padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
+.srch::placeholder{color:var(--mut)}
+.seg .ct{font-size:12px;font-weight:600;opacity:.7;margin-left:5px}
+#filSeg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+#filSeg::-webkit-scrollbar{display:none}
+#filSeg button{flex:none;white-space:nowrap}
+@media (max-width:700px){#filSeg{flex-wrap:wrap;overflow:visible;border-radius:22px}}
+.empty{grid-column:1/-1}
+.msg{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--hot);min-height:0}
+.msg:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:12px}
+.card{text-align:left;border:1px solid var(--ln);background:var(--pan);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.card[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.card .reg{font-size:13px;color:var(--mut);font-weight:600}
+.card b{font-size:18px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.card .desc{font-size:14px;color:var(--mut);line-height:1.4;overflow-wrap:anywhere}
+.card.mid{border-style:dashed}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;font-size:13px;font-weight:600}
+.lvl i{display:inline-block;width:6px;height:12px;border-radius:2px;background:var(--ln);margin-right:2px;vertical-align:-1px}
+.l1 i:nth-child(1),.l2 i:nth-child(-n+2),.l3 i{background:var(--red)}
+.best{color:var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.act{position:sticky;bottom:-16px;margin:14px calc(-1 * max(16px,3vw)) -16px;padding:12px max(16px,3vw) 14px;background:var(--pan);border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.act .sel{margin-right:auto}
+.act .sel span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.act .sel b{font-size:19px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.mp{border:1px solid var(--ln);background:var(--pan);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.mph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.mph b{display:block;font-size:20px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.mph span{font-size:14px;color:var(--mut)}
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(130px,190px);gap:6px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--ln)}
+.trk .pl{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}
+.trk .pl input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.trk .pl:has(input:checked){color:var(--hot)}
+.trk .tn2 b{display:block;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.trk .tn2 span{font-size:13px;color:var(--mut)}
+.mpn{font-size:13px;color:var(--mut);margin:8px 0 0}
+.mpn:empty{display:none}
+@media (max-width:600px){.act{gap:8px}.act .sel span{display:none}.act .sel b{font-size:16px}.act .btn{padding:0 14px;font-size:14px}.pk .how{font-size:13px}.trk{grid-template-columns:auto minmax(0,1fr)}.trk select{grid-column:1/-1}}
+@media (max-height:900px),(max-width:700px){#app.ovl .inst{display:none}#app.ovl .stage{min-height:440px}}
+</style>
+  <section class="ov" id="picker" hidden aria-label="Pilih lagu">
+    <div class="pk">
+      <div class="ph">
+        <div><h2>Pilih lagu</h2><p class="how">Main: tabuh tepat saat bilah jatuh menyentuh garis emas. Latihan: lagu menunggu sampai bilah yang benar kamu tabuh. Dengarkan: orkestra gamelan memainkannya. Gending Jawa dimainkan di laras slendro atau pelog aslinya, lengkap dengan gong, kenong, dan kempul sesuai bentuknya. Punya file .mid? Impor atau seret ke sini, pilih trek yang ingin kamu tabuh, dan trek lain dimainkan oleh gamelan.</p></div>
+      </div>
+      <div class="fl"><input id="q" class="srch" type="search" placeholder="Cari judul, daerah, atau komponis" aria-label="Cari lagu" autocomplete="off"><div class="seg" id="filSeg"></div></div>
+      <div class="opts">
+        <button class="btn" id="impBtn">Impor MIDI</button><input type="file" id="midiIn" class="vh" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" tabindex="-1">
+        <button class="tog" id="demoBtn">Coba contoh MIDI</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="opts">
+        <div class="grp"><span class="lb">Kecepatan</span><div class="seg" id="spdSeg"></div></div>
+        <div class="grp"><button class="tog" id="irBtn">Iringan gamelan</button><button class="tog" id="gdBtn">Melodi pemandu</button></div>
+        <div class="grp"><label class="lb" for="accVol">Volume iringan</label><input id="accVol" type="range" min="0" max="100" value="55"></div>
+      </div>
+      <div class="mp" id="mp" hidden>
+        <div class="mph"><div><b id="mpT"></b><span id="mpI"></span></div><button class="tog" id="mpDel">Hapus file ini</button></div>
+        <div class="opts">
+          <div class="grp"><label class="lb" for="mpKey">Nada dasar</label><select id="mpKey"></select></div>
+          <button class="tog" id="mpSimp">Sederhanakan akor</button>
+          <button class="tog" id="mpGong">Gong otomatis</button>
+        </div>
+        <div id="mpTr"></div>
+        <p class="mpn" id="mpN"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="act">
+        <div class="sel"><span>Lagu terpilih</span><b id="selT"></b></div>
+        <div class="grp"><button class="btn" id="goPlay">Main</button><button class="btn alt" id="goPrac">Latihan</button><button class="btn alt" id="goLis">Dengarkan</button></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.mid{display:grid;place-items:center}
+.rc{width:min(100%,520px);background:var(--pan);border:1px solid var(--ln);border-radius:18px;padding:22px;text-align:center}
+.rc .rs{font-size:14px;color:var(--mut);font-weight:600}
+.rc h2{margin:2px 0 6px;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800}
+.stars{display:flex;justify-content:center;gap:6px}
+.stars svg{width:34px;height:34px}
+.big b{display:block;font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.big span{font-size:13px;color:var(--mut);font-weight:600}
+.stats{display:grid;gap:6px;margin:14px 0;text-align:left}
+.st{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.st .bw{height:10px;border-radius:5px;background:var(--ln);overflow:hidden}
+.st .bw i{display:block;height:100%;background:var(--red)}
+.st em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.nb{color:var(--hot);font-weight:800;margin:0 0 10px}
+.rc .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+  <section class="ov mid" id="result" hidden aria-label="Hasil">
+    <div class="rc">
+      <span class="rs" id="rSong"></span>
+      <h2 id="rGrade"></h2>
+      <div class="stars" id="rStars"></div>
+      <div class="big"><b id="rScore">0</b><span id="rSub">skor</span></div>
+      <div class="stats" id="rStats"></div>
+      <p class="nb" id="rNew" hidden>Rekor baru!</p>
+      <div class="row"><button class="btn" id="rAgain">Ulangi</button><button class="btn alt" id="rBack">Pilih lagu lain</button></div>
+    </div>
+  </section>
+  <section class="ov mid" id="pauseOv" hidden aria-label="Jeda">
+    <div class="rc">
+      <h2>Dijeda</h2>
+      <p class="rs">Tekan spasi atau tombol di bawah untuk melanjutkan.</p>
+      <div class="row"><button class="btn" id="pRes">Lanjut</button><button class="btn alt" id="pRe">Ulangi</button><button class="btn alt" id="pEx">Keluar</button></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.inst{position:relative;background:linear-gradient(180deg,var(--redD),var(--red) 22%,var(--redD));padding:14px max(16px,3vw) 10px;border-top:3px solid var(--goldL)}
+.rk{max-width:1240px;margin:0 auto;position:relative}
+.bars{display:flex;gap:clamp(3px,.7vw,8px);align-items:center;height:clamp(150px,27vh,250px);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.bars::before{content:"";position:absolute;left:-8px;right:-8px;top:20%;bottom:20%;background:linear-gradient(#1a0503,#3a0c07);border-radius:12px;box-shadow:inset 0 4px 10px rgba(0,0,0,.65)}
+.bar{position:relative;flex:1 1 0;height:var(--h);border:0;padding:0;border-radius:7px;cursor:pointer;background:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a);box-shadow:inset 0 0 0 1px rgba(60,30,6,.55),0 5px 0 rgba(30,8,3,.6),0 10px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent;z-index:1}
+.bar::before,.bar::after{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2c4,#8c6a2a 60%,#3a2408);top:8px}
+.bar::after{top:auto;bottom:8px}
+.gl{position:absolute;inset:0;background:radial-gradient(65% 55% at 50% 45%,rgba(255,246,205,.95),rgba(255,190,80,.4) 60%,transparent);opacity:0;pointer-events:none}
+.bar .n{position:relative;color:#3b2306;text-shadow:0 1px 0 rgba(255,240,200,.7);line-height:1;font-size:clamp(16px,2.5vw,28px);font-weight:800}
+.bar kbd{position:absolute;bottom:22px;font:700 13px/1 "Plus Jakarta Sans",sans-serif;color:#4a2c08;background:rgba(255,240,200,.55);border-radius:4px;padding:2px 4px}
+.nokbd .bar kbd{display:none}
+.bar.off{opacity:.28;cursor:not-allowed}
+.bar.want .gl{animation:want .8s ease-in-out infinite alternate}
+@keyframes want{from{opacity:.15}to{opacity:.8}}
+.inst::after{content:"";display:block;max-width:1240px;margin:14px auto 0;height:16px;opacity:.55;background:radial-gradient(ellipse 22% 42% at 50% 0,var(--goldL) 92%,transparent 96%),radial-gradient(ellipse 22% 42% at 50% 100%,var(--goldL) 92%,transparent 96%),radial-gradient(ellipse 42% 22% at 0 50%,var(--goldL) 92%,transparent 96%),radial-gradient(ellipse 42% 22% at 100% 50%,var(--goldL) 92%,transparent 96%);background-size:16px 16px}
+</style>
+<section class="inst" aria-label="Bilah gamelan">
+  <div class="rk"><div class="bars" id="bars"></div></div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(16px,3vw) 12px;border-top:1px solid var(--ln)}
+.tools output{font-size:13px;font-weight:700;width:2.2em;display:inline-block}
+[data-mode=song] .fo{display:none!important}
+</style>
+<footer class="tools">
+  <div class="grp"><span class="lb">Ricikan</span><div class="seg" id="ricSeg"></div></div>
+  <div class="grp fo"><span class="lb">Laras</span><div class="seg" id="larSeg"></div></div>
+  <div class="grp fo"><button class="tog" id="jamBtn" aria-pressed="false">Iringan gong</button><label class="lb" for="tempo">Tempo</label><input id="tempo" type="range" min="50" max="160" value="88"><output id="tempoO">88</output></div>
+  <div class="grp"><button class="tog" id="kbdBtn" aria-pressed="true">Huruf keyboard</button></div>
+  <div class="grp"><label class="lb" for="vol">Volume</label><input id="vol" type="range" min="0" max="100" value="80"></div>
+</footer>
+<i id="probe" hidden></i>
+</div>
+
+<script>
+{
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- built-in songs: not angka, 1 token = 1 beat; ' high, , low, - +1 beat, _ half, . dotted, 0 rest.
+   c = category, x = repeat count, laras/form = gending played in real slendro/pelog with its colotomic form;
+   pk = beat index of the first downbeat (for gending: the buka's closing gong) ---------- */
+const SONGS=[
+{"id":"cublak","t":"Cublak-Cublak Suweng","r":"Jawa · tembang dolanan","c":"nus","lv":1,"bpm":104,"m":4,"pk":1,"key":0,"d":"Tembang pengiring permainan anak, dinisbatkan pada masa Walisongo. Lima nadanya pas di laras slendro.","L":[["3 5 5 2 3 1-","Cublak-cublak suweng"],["2 3 2 5 3 2 1-","Suwenge ting gelenter"],["2 3 2 5 3 2 1-","Mambu ketundhung gudhel"],["1 5, 6, 1 2 1 1","Pak Empong lera-lere"],["1 1 5, 6, 1 2 6, 1","Sapa ngguyu ndhelikake"],["5 0 5 3 2 1 2 3","Sir-sir pong dhele gosong"],["5 0 5 3 2 1 2 3--","Sir-sir pong dhele gosong"]]},
+{"id":"lirilir","t":"Lir-Ilir","r":"Jawa · tembang","c":"nus","lv":3,"bpm":92,"m":4,"pk":0,"key":-2,"d":"Tembang yang dinisbatkan kepada Sunan Kalijaga, abad ke-16. Melodinya bernuansa minor.","L":[["6 6 3_ 4_ 3 6 6 3_ 4_ 3","Lir-ilir, lir-ilir"],["6 6 3 3 5_ 6_ 7--","Tandure wus sumilir"],["6 7_ 5_ 4 5 6 4--","Tak ijo royo-royo"],["3_ 4_ 3 4 6 5 4 3-","Tak sengguh temanten anyar"],["1'_ 1'_ 7 1'- 1'_ 1'_ 7 1'-","Dodotira, dodotira"],["1'_ 1'_ 1' 3' 3' 2' 1' 7-","Kumitir bedhah ing pinggir"],["5_ 6_ 7 5- 5_ 6_ 7 5-","Dondomana jlumatana"],["3_ 4_ 3 6 6 5 4 3-","Kanggo seba mengko sore"],["3_ 5_ 6 3- 3_ 5_ 6 3-","Mumpung padhang rembulane"],["3_ 5_ 6 3- 3_ 5_ 6 3-","Mumpung jembar kalangane"],["1' 7 6 5 4 6 4 3---","Yo surak-a, surak hiya"]]},
+{"id":"kakatua","t":"Burung Kakatua","r":"Maluku","c":"nus","lv":1,"bpm":132,"m":3,"pk":0,"key":-2,"d":"Lagu rakyat riang tentang kakatua di jendela dan nenek yang giginya tinggal dua.","L":[["5 5 3 1' 3 2","Burung kakatua"],["3 4 6 5 4 3","Hinggap di jendela"],["5 5 3 1' 3 2","Nenek sudah tua"],["7 6 5 4 3 2 1--","Giginya tinggal dua"],["5 3- 5 3-","Trek-ling, trek-ling"],["5 6 6 6 6-","Trek-ling tra-la-la"],["4 2- 4 2-","Trek-ling, trek-ling"],["4 5 5 5 5-","Trek-ling tra-la-la"],["5 3- 5 3-","Trek-ling, trek-ling"],["5 6 6 6 2'-","Trek-ling tra-la-la"],["1' 7 5 6 7 1'--","Burung kakatua"]]},
+{"id":"soleram","t":"Soleram","r":"Riau","c":"nus","lv":2,"bpm":80,"m":4,"pk":0,"key":0,"d":"Lagu Melayu yang lembut, akrab sebagai pengantar tidur anak.","L":[["1 2 3- 4_ 5_ 4_ 3_ 2-","Soleram, soleram"],["3 4 5- 6_ 5_ 4 6 5","Soleram anak yang manis"],["5_ 6_ 7 1'- 5_ 6_ 5 4_ 6_ 5_ 4_ 3 2 1-","Anak manis janganlah dicium, sayang"],["5_ 5_ 5 6 4 2_ 7,_ 1 3 2 1---","Kalau dicium merahlah pipinya"],["5_ 6_ 7 1'- 5_ 6_ 5 4_ 6_ 5_ 4_ 3 2 1-","Anak manis janganlah dicium, sayang"],["5_ 5_ 5 6 4 2_ 7,_ 1 3 2 1---","Kalau dicium merahlah pipinya"]]},
+{"id":"gelang","t":"Gelang Sipaku Gelang","r":"Sumatera Barat","c":"nus","lv":2,"bpm":112,"m":4,"pk":0,"key":2,"d":"Pantun perpisahan Minangkabau yang tetap dinyanyikan dengan riang.","L":[["5, 1 3 5 3- 1 2","Gelang sipaku gelang"],["6, 7, 1 7, 2_ 1_ 7,_ 6,_ 5,-","Gelang si rama-rama"],["1 2 3 4 4_ 6_ 5 4 3","Mari pulang, marilah pulang"],["3 5 4 3 2- 2_ 2_ 6, 7, 1--","Marilah pulang bersama-sama"],["5, 1 3 5 3- 1 2","Gelang sipaku gelang"],["6, 7, 1 7, 2_ 1_ 7,_ 6,_ 5,-","Gelang si rama-rama"],["1 2 3 4 4_ 6_ 5 4 3","Mari pulang, marilah pulang"],["3 5 4 3 2- 2_ 2_ 6, 7, 1--","Marilah pulang bersama-sama"]]},
+{"id":"patokaan","t":"Si Patokaan","r":"Sulawesi Utara · Minahasa","c":"nus","lv":2,"bpm":120,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Minahasa yang jenaka. Irama di sini perkiraan dari not angka.","L":[["1_ 1_ 1 1 5 5 3_ 2_ 1-","Sayang-sayang si patokaan"],["4_ 3_ 2_ 1_ 7, 6, 7,_ 1_ 1 1-","Matego-tego si patokaan"],["1_ 1_ 1 1 5 5 3_ 2_ 1-","Sayang-sayang si patokaan"],["4_ 3_ 2_ 1_ 7, 6, 7,_ 1_ 1 1-","Matego-tego si patokaan"],["5_ 5_ 6_ 1'_ 1' 7 6_ 5_ 1' 3'-",""],["6_ 5_ 4_ 3_ 2 5 4_ 3_ 4 5-",""],["5_ 5_ 6_ 1'_ 1' 7 6_ 5_ 1' 3'-",""],["7,_ 1_ 2_ 1_ 7, 6, 7,_ 1_ 1 1-",""]]},
+{"id":"bolelebo","t":"Bolelebo","r":"Nusa Tenggara Timur","c":"nus","lv":1,"bpm":104,"m":4,"pk":0,"key":0,"d":"Lagu rakyat dari Nusa Tenggara Timur. Irama di sini perkiraan dari not angka.","L":[["1- 3 2 1 7, 5,- 5, 6, 1 7, 6, 5,--",""],["1- 3 2 1 7, 5,- 5, 6, 1 7, 6, 5,--",""],["4 4 4 4 4 3 3-",""],["1 1 2 2 1 2 3 3",""],["4 4 4 4 4 3 3-",""],["1_ 1_ 2 2 1 7, 1 1-",""]]},
+{"id":"kicir","t":"Kicir-Kicir","r":"DKI Jakarta · Betawi","c":"nus","lv":2,"bpm":116,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Betawi yang lincah dan jenaka. Irama di sini perkiraan dari not angka.","L":[["3_ 3_ 5 3 2_ 2_ 2_ 4_ 3 2-","Kicir-kicir, ini lagunya"],["3_ 3_ 3_ 5_ 3 2_ 1_ 1_ 1_ 1_ 2_ 6, 1","Lagu lama ya tuan, dari Jakarta"],["6,_ 6,_ 1_ 2_ 3_ 1_ 6,_ 6,_ 6,_ 6,_ 1_ 7,_ 6,-","Saya menyanyi ya tuan, memang sengaja"],["6,_ 6,_ 1_ 2_ 3_ 1_ 1_ 1_ 5,_ 5,_ 1_ 6,_ 5,-","Untuk menghibur, menghibur hati yang duka"]],"x":2},
+{"id":"apuse","t":"Apuse","r":"Papua · lagu rakyat","c":"nus","lv":1,"bpm":132,"m":4,"pk":2,"key":0,"d":"Cucu berpamitan pada kakek dan nenek sebelum merantau ke Teluk Doreri. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5, 1 3- 2_ 3 2_ 1-","Apuse kokon dao"],["5, 1 3----_ 2_ 3_ 4_ 2-","Yarabe soren doreri"],["5, 1 2- 4_ 5 4_ 3- 2_ 3 2_ 1-----","Wuf lenso bani nema baki pase"],["5, 1 3- 2_ 3 2_ 1-","Apuse kokon dao"],["5, 1 3----_ 2_ 3_ 4_ 2-","Yarabe soren doreri"],["5, 1 2- 4_ 5 4_ 3- 2_ 3 2_ 1---","Wuf lenso bani nema baki pase"],["0 5, 1 4 3----","Arafabye"],["5, 7, 2 1---","aswarakwar"],["0 5, 1 4 3---","Arafabye"],["0 5, 7, 2 1---","aswarakwar"]]},
+{"id":"yamko","t":"Yamko Rambe Yamko","r":"Papua · lagu rakyat","c":"nus","lv":2,"bpm":120,"m":4,"pk":1,"key":0,"d":"Lagu bersemangat dari Lembah Grime. Nada mengikuti not angka yang umum diajarkan; iramanya perkiraan.","L":[["1' 5_ 5_ 6_ 3_ 5_ 6. 5_ 5_ 6_ 2_ 3 1---","Hee yamko rambe yamko, aronawa kombe"],["1' 5_ 5_ 6_ 3_ 5_ 6. 5_ 5_ 6_ 2_ 3 1---","Hee yamko rambe yamko, aronawa kombe"],["1' 5_ 5_ 5_ 6_ 5_ 6_ 1_ 2_ 3_ 2_ 3--","Teemi nokibe kubano ko bombe ko"],["2_ 3_ 2_ 3_ 1_ 2_ 3 2 1-","Yuma no bungo awe ade"],["1' 5_ 5_ 5_ 6_ 5_ 6_ 1_ 2_ 3_ 2_ 3--","Teemi nokibe kubano ko bombe ko"],["2_ 3_ 2_ 3_ 1_ 2_ 3 2 1--","Yuma no bungo awe ade"],["5_ 5_ 5_ 6_ 5_ 5_ 6 2---","Hongke hongke hongke riro"],["1_ 1_ 2_ 3_ 2_ 2_ 3 1---","Hongke jombe jombe riro"],["5_ 5_ 5_ 6_ 5_ 5_ 6 2---","Hongke hongke hongke riro"],["1_ 1_ 2_ 3_ 2_ 2_ 3 1---","Hongke jombe jombe riro"]]},
+{"id":"cikcik","t":"Cik Cik Periuk","r":"Kalimantan Barat · Sambas","c":"nus","lv":1,"bpm":140,"m":4,"pk":0,"key":0,"d":"Lagu jenaka Melayu Sambas yang dinyanyikan cepat. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5 5 3 5 6 6_ 5_ 5 5 3 5 3 2 1---","Cik cik periuk belanga' sumping dari Jawe"],["5 5 3 5 3 3 1 1 2 4 3 2 1---","Datang nek kecibok bawa' kepiting dua' ekok"],["5 5 3 5 6 6_ 5_ 5 5 3 5 3 2 1---","Cik cik periuk belanga' sumping dari Jawe"],["5 5 3 5 3 3 1 1 2 4 3 2 1---","Datang nek kecibok bawa' kepiting dua' ekok"],["5, 5, 1 5, 1 1 6, 6,_ 7,_ 1 1 2 3_ 4_ 3 1 2 7, 1---","Cak cak bur dalam belanga', idong picak gigi rongak"],["1 1 5, 5, 1 1 1 2 3 3 2 5 3 3_ 2_ 2 2_ 1_ 1---","Sape ketawa' dolok dipancung raje tunggal"]]},
+{"id":"injit","t":"Injit-Injit Semut","r":"Jambi · Melayu","c":"nus","lv":2,"bpm":132,"m":4,"pk":3,"key":0,"d":"Pantun Melayu dengan refrein yang riang. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1'_ 1'_ 1'_ 1' 7_ 1' 7_ 6_ 5_ 5----_","Jalan-jalan ke tanah Deli"],["6_ 6_ 6_ 6 6_ 6 5_ 4_ 5_ 5-","Sungguh indah tempat tamasya"],["0 5 2 2_ 2 2_ 2_ 3_ 4----_","Kawan jangan bersedih"],["7_ 7_ 7_ 7 7_ 1' 7_ 6_ 5_ 5----_","Mari nyanyi bersama-sama"],["1'_ 1'_ 1'_ 1' 7_ 1' 7_ 6_ 5_ 5----_","Kalau pergi ke Surabaya"],["6_ 6_ 6_ 6 6_ 6 5_ 4_ 5_ 5-","Naik perahu dayung sendiri"],["0 5 2 2_ 2 2_ 3_ 4_ 4----_","Kalau hatimu susah"],["5_ 5_ 5_ 5 4_ 4 3_ 2_ 1_ 1-","Yang rugi diri sendiri"],["0 5, 5--_ 5_ 5 4 3--_","Injit-injit semut"],["5_ 5 5 4 3_ 3 2_ 3_ 4_ 4-","siapa sakit naik di atas"],["0 6 6--_ 1'_ 1' 1' 7--_","Injit-injit semut"],["7_ 7 1' 7 6_ 6 5_ 6_ 1'_ 1'-","walau sakit jangan dilepas"],["0 5, 5--_ 5_ 5 4 3--_","Injit-injit semut"],["5_ 5 5 4 3_ 3 2_ 3_ 4_ 4-","siapa sakit naik di atas"],["0 6 6--_ 1'_ 1' 1' 7--_","Injit-injit semut"],["7_ 7 1' 1' 7_ 7 6_ 5_ 4_ 3---- 0_","walau sakit jangan dilepas"]]},
+{"id":"nonamanis","t":"Nona Manis Siapa yang Punya","r":"Maluku · lagu rakyat","c":"nus","lv":1,"bpm":112,"m":2,"pk":0,"key":0,"d":"Lagu dansa Ambon yang ringan dan berulang. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1. 3_ 2_ 1_ 7,_ 1_ 2 2 2-","Nona manis siapa yang punya"],["2. 4_ 3_ 2_ 1_ 2_ 3 3 3-","Nona manis siapa yang punya"],["5. 6_ 5_ 3_ 4_ 5_ 6 6 6","Nona manis siapa yang punya"],["5_ 4_ 3. 1_ 2. 7,_ 1- 0-","yang punya kita semua"],["1. 3_ 2_ 1_ 7,_ 1_ 2 2 2-","Nona manis siapa yang punya"],["2. 4_ 3_ 2_ 1_ 2_ 3 3 3-","Nona manis siapa yang punya"],["5. 6_ 5_ 3_ 4_ 5_ 6 6 6","Nona manis siapa yang punya"],["5_ 4_ 3. 1_ 2. 7,_ 1---","yang punya kita semua"]]},
+{"id":"gorogorone","t":"Goro-Gorone","r":"Maluku · lagu rakyat","c":"nus","lv":1,"bpm":132,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Maluku dengan lompatan nada yang lebar. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5 5 1'. 1'_ 5-. 1'_ 1'_",""],["7 6 5. 4_ 3 3- 1_ 1_",""],["2 2 5. 4_ 3 3- 1_ 1_",""],["2 2 1. 7,_ 1 1- 3_ 4_",""],["5- 1'. 1'_ 5 5- 1'_ 1'_",""],["7 6 5. 4_ 3 3- 1_ 1_",""],["2 2 5. 4_ 3 3- 1_ 1_",""],["2 2 1. 7,_ 1 1- 1'_ 7_",""],["6 4 1. 4_ 6----_ 1'_ 7_ 6_",""],["5 3 1. 3_ 5----_ 5_ 6_ 5_",""],["4 2 7,. 2_ 4- 6_ 5_. 4_.",""],["3- 5- 3'-. 1'_ 7_",""],["6 4 1. 4_ 6----_ 1'_ 7_ 6_",""],["5 3 1. 3_ 5----_ 5_ 6_ 5_",""],["4 2 7,. 5,_ 2'-. 1'",""],["1'-------",""]]},
+{"id":"bukapintu","t":"Buka Pintu","r":"Maluku · lagu rakyat","c":"nus","lv":2,"bpm":132,"m":4,"pk":1,"key":0,"d":"Lagu rakyat Ambon yang lincah. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5_ 4_ 3 5 1 3 5, 1 0 3_ 5_",""],["4 0 4_ 3_ 4_ 3_ 2-. 4_ 3_",""],["2 4 7, 2 5, 7,- 5_ 5_",""],["5----_ 6_ 5_ 4_ 3-. 5_ 5_",""],["6 6 6_ 5_ 6_ 5_ 4-. 6_ 6_",""],["5 5 5_ 4_ 5_ 4_ 3-. 4_ 3_",""],["5 2- 2_ 3_ 4 4 3 2",""],["3- 1_ 3 5_ 6-. 5_ 5_",""],["6 6 6_ 5_ 6_ 5_ 4-. 6_ 6_",""],["5 5 5_ 4_ 5_ 4_ 3-. 4_ 3_",""],["5_ 2----_ 2_ 3_ 4 4 3_ 7, 2_",""],["1-------",""]]},
+{"id":"sayangkene","t":"Sayang Kene","r":"Maluku · lagu rakyat","c":"nus","lv":2,"bpm":132,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Maluku dengan rentetan nada si yang khas. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5-. 1'_ 7_ 6---",""],["7_ 7_ 7_ 7_ 7_ 7_ 6_ 5_ 1'---",""],["5 5_ 5_ 5 1'_ 7_ 6- 0-",""],["7_ 7_ 7_ 7_ 7_ 7_ 6_ 5_ 1' 1'_ 1'_ 1' 5_ 4_",""],["3_ 3. 5_ 4_ 3_ 2_ 1----_ 2_ 3_ 4_",""],["5- 1'- 7----_ 5_ 6_ 7_",""],["1'_ 7_ 6_ 5_ 4_ 3_ 4_ 5_ 6_ 6_ 5_ 3_ 1 3_ 3_",""],["2_ 2. 5. 5_ 3----_ 2_ 3_ 4_",""],["5----_ 3_ 4_ 5_ 6----_ 6_ 2'_ 1'_",""],["7_ 7. 2'_ 1'_ 7_ 6_ 5. 5_ 1'_ 5_ 3_ 1_",""],["2- 6_ 6_ 6_ 6_ 6_ 5 4_ 1'_ 5_ 3_ 1_",""],["2 5. 4_ 3_ 2_ 1---",""]]},
+{"id":"olesioh","t":"Ole Sioh","r":"Maluku · lagu rakyat","c":"nus","lv":1,"bpm":96,"m":4,"pk":0,"key":2,"d":"Lagu rakyat Maluku yang mengalun pelan. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["3_ 3_ 3_ 2_ 3 4_ 5 3----_ 3_ 3_",""],["5_ 5. 4 3 2---",""],["2_ 2_ 2_ 2_ 2 3_ 4 4----_ 4_ 5_",""],["6- 5 4 3---",""],["3_ 3_ 3_ 2_ 3 4_ 5------_ 3_ 5 1' 1'_ 1' 7",""],["6--- 6_ 6_ 6_ 6_ 2'_ 1'_. 7__ 6_ 5-. 2_ 3_",""],["4- 3 2 1- 1 2",""],["3- 5--- 6_. 5_. 4__ 3__",""],["2----- 2 3 4----_ 0 6_",""],["6- 5 5 3---",""]]},
+{"id":"tanase","t":"Tanase","r":"Maluku · lagu rakyat","c":"nus","lv":2,"bpm":160,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Maluku yang cepat, dengan refrein naik-turun. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["0 1'_ 1'_ 1' 1' 1' 5_ 3- 5_",""],["1' 1' 2'. 1'_ 7 5_ 4----_",""],["0 7_ 7_ 7 7_ 7_ 7 5_ 4- 5_",""],["5 5 6 7 2'_ 0------_",""],["1' 6 4 6 1'- 1'-",""],["7 5 3 7 6---",""],["1' 6 4 6 1' 1'_ 1'----_",""],["2'_ 2'_ 1'_ 1'_ 7 6_ 5_ 5 5_ 5_ 6_ 7.",""],["0 1'_ 1'_ 1' 1' 1' 5_ 3- 5_",""],["1' 1' 2'. 1'_ 7 5_ 4----_",""],["0 7_ 7_ 7 7 7 5_ 4- 5_",""],["5 5 6 7 2'_ 1'------_",""],["5 3 6- 5 3 5 4",""],["4 2 5- 4 2 4 3",""],["5 3 6- 5 3 5 4",""],["4 2 5- 4 2 4 3",""],["5- 5- 6 6-.",""],["7--- 1'---",""]]},
+{"id":"oulate","t":"O Ulate","r":"Maluku · lagu rakyat","c":"nus","lv":2,"bpm":84,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Maluku dengan hiasan nada yang rapat. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1 1_ 5__ 4------__ 3__ 4__ 5 5_ 4__ 3--_.",""],["3_ 1_ 3_. 4__ 5__ 3. 4__ 5_ 4_ 3__ 2_ 1------__ 4__ 3__",""],["2__ 1_ 2__ 3_. 4__ 6__ 5----__ 1_ 4_. 6__ 1'__ 7_ 6__ 5-",""],["5__ 4__ 3__ 2_ 1__ 2__ 3. 2__ 3__ 4__ 3_ 2_ 1__ 2_ 1--_.",""],["1 1_ 5__ 4------__ 3__ 4__ 5 5_ 4__ 3--_.",""],["3_ 1_ 3_. 4__ 5__ 3. 4__ 5_ 4_ 3__ 2_ 1------__ 4__ 3__",""],["2__ 1_ 2__ 3_. 4__ 6__ 5----__ 1_ 4_. 6__ 1'__ 7_ 6__ 5-",""],["5__ 4__ 3__ 2_ 1__ 2__ 3. 2__ 3__ 4__ 3_ 2_ 1__ 2_ 1--_.",""]]},
+{"id":"arumbai","t":"Arumbai","r":"Maluku · lagu perahu","c":"nus","lv":1,"bpm":80,"m":4,"pk":2,"key":2,"d":"Lagu tentang perahu arumbai, dinyanyikan pelan sambil mendayung. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1. 1_ 1--- 1_ 2_ 3_ 4_ 5. 5_",""],["5--- 5_ 4_ 3_ 2_ 4. 4_",""],["4--- 4_ 3_ 2_ 1_ 5,----. 5,_ 0. 1_",""],["1--- 1_ 2_ 3_ 4_ 5. 5_",""],["5--- 5_ 4_ 3_ 2_ 4. 4_",""],["4--- 4_ 3_ 2_ 1----_",""]]},
+{"id":"helarotane","t":"Hela Rotane","r":"Maluku · lagu kerja","c":"nus","lv":1,"bpm":160,"m":4,"pk":0,"key":0,"d":"Lagu kerja menarik rotan bersama-sama, iramanya ajek. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1- 1- 5, 5, 6, 7,",""],["1- 3 1 5,- 6, 7,",""],["1- 1- 5 5 6 5",""],["3--- 1 1 4 5",""],["6- 6- 6 6 6 6",""],["5 5 4 5 6 5 3 1",""],["2- 2- 5, 5, 6, 7,",""],["1- 3- 5 1 4 5",""],["6- 6- 6 6 6 6",""],["5 5 4 5 6 5 3 1",""],["2- 2- 5, 5, 6, 7,",""],["1- 3- 1---",""]]},
+{"id":"helele","t":"Helele U Ala De Teang","r":"Nusa Tenggara Timur · Flores","c":"nus","lv":2,"bpm":132,"m":2,"pk":0,"key":0,"d":"Lagu rakyat Flores Timur tentang kampung halaman. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5_ 3_ 5_ 5_ 1'_ 5_ 3_ 3_ 3---","Helele u ala de teang"],["3_ 2_ 3_ 3_ 5_ 3_ 1_ 1--.","Die jarang aming plaju"],["3_ 2_ 1_ 1_ 2_ 2_ 2_ 2--.","Jarang aming gebah humang"],["5_ 3_ 2_ 2_ 5_ 5_ 1_ 1--. 0---","Udi keda benu miju"],["5_ 3_ 5_ 5_ 1'_ 5_ 3_ 3_ 3---","Helele u ala de teang"],["3_ 2_ 3_ 3_ 5_ 3_ 1_ 1--.","Die jarang aming plaju"],["3_ 2_ 1_ 1_ 2_ 2_ 2_ 2--.","Jarang aming gebah humang"],["5_ 3_ 2_ 2_ 5_ 5_ 1_ 1--.","Udi keda benu miju"]]},
+{"id":"sigulempong","t":"Sigulempong","r":"Sumatera Utara · Batak Toba","c":"nus","lv":2,"bpm":104,"m":2,"pk":0,"key":0,"d":"Lagu rakyat Batak Toba dengan irama bertitik yang khas. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1_ 1_ 2_ 1__ 2__ 3_ 1. 2. 1__ 2__ 3_. 5----__",""],["3_ 3_ 2_ 1__ 2__ 3_ 1. 2. 1__ 2__ 3_ 3_ 2__ 1__ 2__ 1__",""],["1- 0-",""],["1_ 1_ 2_ 1__ 2__ 3_ 1. 2. 1__ 2__ 3_. 5----__",""],["3_ 3_ 2_ 1__ 2__ 3_ 1. 2. 1__ 2__ 3_ 3_ 2__ 1__ 2__ 1__",""],["1----_ 0.",""],["6- 5 3_ 5_ 5----_ 5_ 3_ 5_",""],["6- 5 3_ 5_ 5----_ 5,_ 1_ 2_",""],["3_. 2__ 3_. 2__ 3_. 1----__ 2----_ 5,_ 1_ 2_",""],["3_. 2__ 3_. 2__ 3_. 1__ 2_ 1_ 1----_ 5,_ 1_ 2_",""],["3_. 2__ 3_. 2__ 3_. 1----__ 2----_ 5,_ 1_ 2_",""],["3_. 2__ 3_. 2__ 3_. 1__ 2_ 1_ 1---",""]]},
+{"id":"rambadia","t":"Rambadia","r":"Sumatera Utara · Batak Toba","c":"nus","lv":2,"bpm":120,"m":4,"pk":1,"key":0,"d":"Lagu rakyat Batak Toba yang riang. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["1_ 2_ 3 3 3 5 4_ 5_ 4_ 3_ 2_ 1_ 7,_ 1_",""],["2. 2_ 5. 4_ 3- 3 1_ 2_",""],["3 3 3 5 4_ 5_ 4_ 3_ 2_ 1_ 7,_ 1_",""],["2. 2_ 1. 7,_ 1----_ 7,_ 7,_ 1_",""],["2 2_ 2 2_ 2 4_ 5_ 4_ 3_ 2_ 1_ 7,_ 1_",""],["2 2_ 2 1_ 7, 1----_ 7,_ 7,_ 1_",""],["2 2_ 2 2_ 2 4_ 5_ 4_ 3_ 2_ 1_ 7,_ 1_",""],["2 2_ 2 1_ 7, 1---",""]]},
+{"id":"madekdek","t":"Madekdek Magambiri","r":"Sumatera Utara · Batak Toba","c":"nus","lv":1,"bpm":100,"m":3,"pk":0,"key":2,"d":"Lagu permainan anak Batak Toba dalam birama tiga. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5,_ 3. 3_ 3_ 1_ 2_ 2 2_ 2_ 7,_ 1--. 1_ 3_",""],["4_ 5. 5_ 5_ 3_ 4_ 4 4_ 4_ 2_ 3--- 0",""],["5 1'. 1'_ 1'_ 1'_ 1'. 1'_ 7_ 6_ 5. 5_ 6_ 6_ 5. 5,_ 1_",""],["2_ 3. 3_ 3_ 1 2 2_ 2_ 7,_ 1--- 0",""],["5 1'. 1'_ 1'_ 1'_ 1'. 1'_ 7_ 6_ 5. 5_ 6_ 6_ 5. 5,_ 1_",""],["2_ 3. 3_ 3_ 1 2 2_ 2_ 7,_ 1----_",""]]},
+{"id":"lenggang","t":"Lenggang Kangkung","r":"Betawi · Melayu","c":"nus","lv":2,"bpm":120,"m":4,"pk":1,"key":0,"d":"Lagu rakyat Melayu-Betawi yang santai. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5 3. 5_ 3_ 5_ 6_ 5_ 5-. 5",""],["6 5_ 6_ 7. 6_ 5-. 5",""],["3. 5_ 3_ 5_ 6_ 5_ 5-. 5",""],["6 5_ 6_ 7. 6_ 5-. 3_ 2_",""],["1 1_ 5,_ 1_ 5,_ 1_ 2_ 3 3_ 3_ 5 3",""],["2 1_ 2_ 3. 2_ 1-. 3_ 2_",""],["1 1_ 5,_ 1_ 5,_ 1_ 2_ 3 3_ 3_ 5 3",""],["2 1_ 2_ 3. 2_ 1---",""]]},
+{"id":"kemayoran","t":"Keroncong Kemayoran","r":"DKI Jakarta · keroncong","c":"nus","lv":1,"bpm":120,"m":4,"pk":0,"key":0,"d":"Keroncong tua Betawi yang lahir di Kemayoran. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["3. 5_ 4_ 5_ 6_ 5_ 1'-. 1_ 3_",""],["6_ 5 3_ 7,_ 1 6,_ 5,-. 7,_ 1_",""],["2_ 2 2_ 2_ 2 2_ 5---",""],["5,_. 6,__ 7,_ 1_ 2_ 3_ 4_ 5_ 6---- 0 7_ 6 5_",""],["1'_ 5- 3_ 4_ 5_ 7_ 6 3_ 5_ 4 7,_ 1-. 3_ 3_",""],["3- 3_ 4_ 5_ 4_ 3- 3_ 4_ 5_ 3_",""],["2- 7,_ 1_ 2_ 7,_ 1---",""],["3. 5_ 4_ 5_ 6_ 5_ 1'-. 1'_ 7_",""],["2'_ 1' 7_ 6_ 5 3_ 7---",""],["1'. 6_ 1' 6 5---",""],["5,_. 6,__ 7,_ 1_ 2_ 3_ 4_ 5_ 6---- 0 7_ 6 5_",""],["3'_ 1'- 3_ 4_ 5_ 7_ 6 3_ 5_ 4 7,_ 1-. 3_ 3_",""],["3---",""]]},
+{"id":"dondong","t":"Dhondhong Apa Salak","r":"Jawa Tengah · tembang dolanan","c":"nus","lv":1,"bpm":120,"m":4,"pk":1,"key":0,"d":"Tembang dolanan Jawa tentang buah kedondong dan salak. Melodi dari aransemen MIDI, iramanya dirapikan.","L":[["5 1'. 1'_ 1' 1' 7- 0 5",""],["6. 6_ 7 6 5- 0 3",""],["4. 4_ 5 4 3- 0 1",""],["2. 3_ 4 6 5- 0 5",""],["1'. 1'_ 1' 1' 7- 0 5",""],["6. 6_ 7 6 5- 0 3",""],["4. 4_ 5 4 3- 0 1",""],["2. 2_ 1 7, 1- 0 5",""],["1'. 5_ 3 4 5- 0 3",""],["4. 4_ 5 3 2- 0 3",""],["4. 3_ 2 3 4- 0 5",""],["7. 6_ 5 4 3- 0 5",""],["1'. 5_ 3 4 5- 0 1'",""],["1'. 1'_ 2' 3' 2'- 0 6",""],["2'. 1'_ 7 6 5- 0 5",""],["7. 5_ 4 7, 1---",""]]},
+{"id":"manyar","t":"Lancaran Manyar Sewu","r":"Gending Jawa · slendro manyura","c":"gen","lv":1,"bpm":150,"m":4,"pk":11,"key":2,"d":"Lancaran balungan nibani yang biasa dipelajari pertama kali. Gong berbunyi tiap 16 ketukan.","L":[["0 1' 0 6 0 1' 0 6 0 5 0 3","Buka · bonang"],["0 5 0 3 0 5 0 3 0 5 0 3 0 6 0 5","Gongan A · sèlèh 5"],["0 6 0 5 0 6 0 5 0 6 0 5 0 3 0 2","Gongan B · sèlèh 2"],["0 3 0 2 0 3 0 2 0 3 0 2 0 1' 0 6","Gongan C · sèlèh 6"],["0 1' 0 6 0 1' 0 6 0 1' 0 6 0 5 0 3","Gongan D · sèlèh 3"],["0 5 0 3 0 5 0 3 0 5 0 3 0 6 0 5","Gongan A · sèlèh 5"],["0 6 0 5 0 6 0 5 0 6 0 5 0 3 0 2","Gongan B · sèlèh 2"],["0 3 0 2 0 3 0 2 0 3 0 2 0 1' 0 6","Gongan C · sèlèh 6"],["0 1' 0 6 0 1' 0 6 0 1' 0 6 0 5 0 3","Gongan D · suwuk"]],"laras":"slendro","form":"lancaran"},
+{"id":"ricik","t":"Lancaran Ricik-Ricik","r":"Gending Jawa · pelog barang","c":"gen","lv":1,"bpm":150,"m":4,"pk":15,"key":0,"d":"Lancaran riang laras pelog barang yang sering mengiringi adegan perjalanan dalam wayang.","L":[["0 0 0 6 0 3 5 6 0 5 3 2 0 3 5 6","Buka · bonang"],["0 3 0 5 0 6 0 5 0 6 0 5 0 7 0 6","Gongan A"],["0 3 0 5 0 6 0 5 0 6 0 5 0 7 0 6","Gongan A"],["0 3 0 2 0 3 0 2 0 3 0 2 0 7 0 6","Gongan B"],["0 3 0 2 0 3 0 2 0 3 0 2 0 7 0 6","Gongan B"],["0 3 0 5 0 6 0 5 0 6 0 5 0 7 0 6","Gongan A"],["0 3 0 5 0 6 0 5 0 6 0 5 0 7 0 6","Gongan A"],["0 3 0 2 0 3 0 2 0 3 0 2 0 7 0 6","Gongan B"],["0 3 0 2 0 3 0 2 0 3 0 2 0 7 0 6","Gongan B · suwuk"]],"laras":"pelog","form":"lancaran"},
+{"id":"kodhog","t":"Lancaran Kodhog Ngorek","r":"Gending Jawa · slendro manyura","c":"gen","lv":1,"bpm":140,"m":4,"pk":3,"key":2,"d":"Gending upacara yang tua dan sakral. Buka dimulai kendang, lalu balungan bergantian 1 tinggi dan 6.","L":[["0 0 0 6","Buka · kendang"],["1' 0 1' 6 1' 0 1' 6 1' 0 1' 6 1' 0 1' 6","Gongan A"],["1' 0 1' 6 1' 0 1' 6 1' 0 1' 6 1' 0 1' 6","Gongan A"],["2 6 2 6 2 3 5 6 2 3 2 1 3 2 1 6","Gongan B · irama lancar"],["2 6 2 6 2 3 5 6 2 3 2 1 3 2 1 6","Gongan B"],["1' 0 1' 6 1' 0 1' 6 1' 0 1' 6 1' 0 1' 6","Gongan A · suwuk"]],"laras":"slendro","form":"lancaran"},
+{"id":"tropongan","t":"Lancaran Tropongan","r":"Gending Jawa · pelog lima","c":"gen","lv":1,"bpm":140,"m":4,"pk":11,"key":0,"d":"Lancaran balungan mlaku: tiap ketukan berisi nada, jadi lebih rapat untuk ditabuh.","L":[["0 3 2 1 0 3 1 2 3 5 6 5","Buka · bonang"],["5 3 2 1 5 3 2 1 5 3 1 2 3 5 6 5","Gongan 1"],["5 3 2 1 5 3 2 1 5 3 1 2 3 5 6 5","Gongan 2"],["5 3 2 1 5 3 2 1 5 3 1 2 3 5 6 5","Gongan 3"],["5 3 2 1 5 3 2 1 5 3 1 2 3 5 6 5","Gongan 4 · suwuk"]],"laras":"pelog","form":"lancaran"},
+{"id":"wilujeng","t":"Ladrang Wilujeng","r":"Gending Jawa · slendro manyura","c":"gen","lv":2,"bpm":80,"m":4,"pk":7,"key":2,"d":"Ladrang pembuka acara yang namanya berarti selamat. Gong tiap 32 ketukan; buka di sini memakai dua gatra terakhir gongan.","L":[["2 1 2 3 2 1 2 6","Buka"],["2 1 2 3 2 1 2 6 3 3 0 0 6 5 3 2","Ompak · setengah gongan pertama"],["5 6 5 3 2 1 2 6 2 1 2 3 2 1 2 6","Ompak · sèlèh 6 (gong)"],["2 1 2 3 2 1 2 6 3 3 0 0 6 5 3 2","Ompak · setengah gongan pertama"],["5 6 5 3 2 1 2 6 2 1 2 3 2 1 2 6","Ompak · sèlèh 6 (gong)"],["2 1 2 3 2 1 2 6 3 3 0 0 6 5 3 2","Ompak · setengah gongan pertama"],["5 6 5 3 2 1 2 6 2 1 2 3 2 1 2 6","Ompak · suwuk"]],"laras":"slendro","form":"ladrang"},
+{"id":"asmaradana","t":"Ladrang Asmaradana","r":"Gending Jawa · slendro manyura","c":"gen","lv":2,"bpm":80,"m":4,"pk":15,"key":2,"d":"Ladrang yang namanya diambil dari tembang macapat Asmaradana, tembang tentang asmara.","L":[["0 3 0 2 0 3 0 2 3 3 2 2 6 6 6 6","Buka"],["2 1 2 6 2 1 2 3 5 3 2 1 3 2 3 1","Gongan · setengah pertama"],["3 2 3 1 3 2 1 6 5 3 2 1 3 2 1 6","Gongan · sèlèh 6 (gong)"],["2 1 2 6 2 1 2 3 5 3 2 1 3 2 3 1","Gongan · setengah pertama"],["3 2 3 1 3 2 1 6 5 3 2 1 3 2 1 6","Gongan · sèlèh 6 (gong)"],["2 1 2 6 2 1 2 3 5 3 2 1 3 2 3 1","Gongan · setengah pertama"],["3 2 3 1 3 2 1 6 5 3 2 1 3 2 1 6","Gongan · suwuk"]],"laras":"slendro","form":"ladrang"},
+{"id":"eling","t":"Ladrang Eling-Eling","r":"Gending Jawa · pelog barang","c":"gen","lv":2,"bpm":84,"m":4,"pk":15,"key":0,"d":"Ladrang pelog barang yang dimainkan sebagai lanjutan Gendhing Bandhelori. Buka di sini memakai setengah gongan terakhir.","L":[["5 5 0 0 5 6 7 2' 7 6 7 5 7 6 3 2","Buka"],["3 2 7 6, 5, 6, 7 2 3 2 7 6, 5, 6, 7 2","Gongan · setengah pertama"],["5 5 0 0 5 6 7 2' 7 6 7 5 7 6 3 2","Gongan · sèlèh 2 (gong)"],["3 2 7 6, 5, 6, 7 2 3 2 7 6, 5, 6, 7 2","Gongan · setengah pertama"],["5 5 0 0 5 6 7 2' 7 6 7 5 7 6 3 2","Gongan · sèlèh 2 (gong)"],["3 2 7 6, 5, 6, 7 2 3 2 7 6, 5, 6, 7 2","Gongan · setengah pertama"],["5 5 0 0 5 6 7 2' 7 6 7 5 7 6 3 2","Gongan · suwuk"]],"laras":"pelog","form":"ladrang"},
+{"id":"puspawarna","t":"Ketawang Puspawarna","r":"Gending Jawa · slendro manyura","c":"gen","lv":1,"bpm":88,"m":4,"pk":15,"key":2,"d":"Karya Mangkunegara IV (abad ke-19) yang rekamannya ikut dikirim ke luar angkasa di Voyager Golden Record. Di sini bagian ompaknya.","L":[["6 1 2 3 0 2 0 1 3 3 1 2 0 1 2 6","Buka"],["0 2 0 3 0 2 0 1 0 3 0 2 0 1 0 6","Ompak · gongan 1"],["0 2 0 3 0 2 0 1 0 3 0 2 0 1 0 6","Ompak · gongan 2"],["0 2 0 3 0 2 0 1 0 3 0 2 0 1 0 6","Ompak · gongan 3"],["0 2 0 3 0 2 0 1 0 3 0 2 0 1 0 6","Ompak · suwuk"]],"laras":"slendro","form":"ketawang"},
+{"id":"pangkur","t":"Ladrang Pangkur","r":"Gending Jawa · slendro manyura","c":"gen","lv":2,"bpm":96,"m":4,"pk":7,"key":2,"d":"Ladrang paling populer di Jawa Tengah, dimainkan di irama tanggung dengan balungan mlaku. Buka di sini memakai dua gatra terakhir gongan.","L":[["5 3 2 1 3 2 1 6","Buka"],["3 2 3 1 3 2 1 6 1 6 3 2 5 3 2 1","Gongan · setengah pertama"],["3 5 3 2 6 5 3 2 5 3 2 1 3 2 1 6","Gongan · sèlèh 6 (gong)"],["3 2 3 1 3 2 1 6 1 6 3 2 5 3 2 1","Gongan · setengah pertama"],["3 5 3 2 6 5 3 2 5 3 2 1 3 2 1 6","Gongan · sèlèh 6 (gong)"],["3 2 3 1 3 2 1 6 1 6 3 2 5 3 2 1","Gongan · setengah pertama"],["3 5 3 2 6 5 3 2 5 3 2 1 3 2 1 6","Gongan · suwuk"]],"laras":"slendro","form":"ladrang"},
+{"id":"srepeg","t":"Srepegan Pathet Nem","r":"Gending Jawa · slendro nem","c":"gen","lv":3,"bpm":132,"m":4,"pk":3,"key":2,"d":"Gending wayang yang rapat dan cepat untuk adegan tegang. Kenong dan kempul berbunyi bergantian tiap dua ketukan, dan gong jatuh di akhir frasa.","L":[["0 0 0 5","Buka · kendang"],["6 5 6 5 2 3 5 3 5 3 5 3 5 2 3 5","Ompak"],["1 6 5 3 6 5 3 2 3 2 3 2 3 5 6 5","Ompak · gong"],["2 1 2 1 3 2 3 2 5 6 1 6","Ngelik"],["1 6 5 3 2 3 2 1 3 2 6 5 3 2 3 5","Ngelik · gong"],["6 5 6 5 2 3 5 3 5 3 5 3 5 2 3 5","Ompak"],["1 6 5 3 6 5 3 2 3 2 3 2 3 5 6 5","Ompak · suwuk"]],"laras":"slendro","form":"srepeg","gb":[3.0,35.0,63.0,95.0]},
+{"id":"kembangpacar","t":"Bubaran Kembang Pacar","r":"Gending Jawa · pelog nem","c":"gen","lv":2,"bpm":120,"m":4,"pk":15,"key":0,"d":"Bubaran, gending penutup yang dimainkan saat penonton pulang. Empat gongan dengan sèlèh berganti 2, 6, 2, lalu 5.","L":[["5 3 5 0 2 3 5 6 2 4 5 4 2 1 6 5","Buka · bonang"],["3 6 3 5 3 6 3 5 3 6 3 5 6 5 3 2","Gongan 1 · sèlèh 2"],["6 5 3 2 6 5 3 2 6 5 3 2 5 3 5 6","Gongan 2 · sèlèh 6"],["2 1 2 6 2 1 2 6 2 1 2 6 3 5 3 2","Gongan 3 · sèlèh 2"],["5 3 5 0 2 3 5 6 2 4 5 4 2 1 6 5","Gongan 4 · sèlèh 5"],["3 6 3 5 3 6 3 5 3 6 3 5 6 5 3 2","Gongan 1 · sèlèh 2"],["6 5 3 2 6 5 3 2 6 5 3 2 5 3 5 6","Gongan 2 · sèlèh 6"],["2 1 2 6 2 1 2 6 2 1 2 6 3 5 3 2","Gongan 3 · sèlèh 2"],["5 3 5 0 2 3 5 6 2 4 5 4 2 1 6 5","Gongan 4 · suwuk"]],"laras":"pelog","form":"lancaran"},
+{"id":"yuyake","t":"Yūyake Koyake (夕焼小焼)","r":"Jepang · Kusakawa Shin, 1923","c":"jpn","lv":2,"bpm":100,"m":4,"pk":2,"key":0,"d":"Lagu senja yang di banyak kota Jepang diputar sebagai tanda pukul lima sore. Hanya melodi, karena liriknya masih berhak cipta.","L":[["5_ 5_ 5_ 6_ 5_ 5_ 5_ 3_ 1_ 1_ 2_ 3_ 2 0 3 3_ 5_",""],["6_ 1'_ 1'_ 6_ 5_ 5_ 6_ 5_ 1'-",""],["1'--__ 2'__ 1'_ 6_ 1'_ 1'_ 5_ 5_ 6_ 5_ 6_ 5_ 3-",""],["5_ 3_ 2_ 1_ 2_ 2_ 1_ 2_ 3_ 5_ 6_ 5_ 1'-",""],["5_ 5_ 5_ 6_ 5_ 5_ 5_ 3_ 1_ 1_ 2_ 3_ 2 0 3 3_ 5_",""],["6_ 1'_ 1'_ 6_ 5_ 5_ 6_ 5_ 1'-",""],["1'--__ 2'__ 1'_ 6_ 1'_ 1'_ 5_ 5_ 6_ 5_ 6_ 5_ 3-",""],["5_ 3_ 2_ 1_ 2_ 2_ 1_ 2_ 3_ 5_ 6_ 5_ 1'--_",""]]},
+{"id":"harugakita","t":"Haru ga Kita (春が来た)","r":"Jepang · Okano Teiichi, 1910","c":"jpn","lv":1,"bpm":95,"m":4,"pk":0,"key":0,"d":"Lagu sekolah tentang musim semi yang datang ke gunung, desa, dan ladang.","L":[["5 3_ 4_ 5 6 5 3_ 4_ 5 1' 6 5 3--_ 1_ 2-- 0","はるが きた、はるが きた、どこに きた。"],["5 6_ 5_ 3 5 1' 2'_ 1'_ 6 1' 5 3' 2'--_ 5_ 1'-- 0","やまに きた、さとに きた、のにも きた。"],["5 3_ 4_ 5 6 5 3_ 4_ 5 1' 6 5 3--_ 1_ 2-- 0","はなが さく、はなが さく、どこに さく。"],["5 6_ 5_ 3 5 1' 2'_ 1'_ 6 1' 5 3' 2'--_ 5_ 1'-- 0","やまに さく、さとに さく、のにも さく。"],["5 3_ 4_ 5 6 5 3_ 4_ 5 1' 6 5 3--_ 1_ 2-- 0","とりが なく、とりが なく。どこで なく。"],["5 6_ 5_ 3 5 1' 2'_ 1'_ 6 1' 5 3' 2'--_ 5_ 1'--","やまで なく、さとで なく、のでも なく。"]]},
+{"id":"momiji","t":"Momiji (紅葉)","r":"Jepang · Okano Teiichi, 1911","c":"jpn","lv":1,"bpm":92,"m":4,"pk":0,"key":5,"d":"Daun maple musim gugur yang memerah di kaki gunung.","L":[["3 2_ 1_ 2 3 1- 5, 0 1 7,_ 1_ 2 5 3 2_","あきのゆうひにてるやまもみじ"],["1_ 2 0 3 2_ 1_ 2 3 1- 5, 0 1 7,_ 1_ 2 5","こいもうすいも かずあるなかに"],["3 2 1 0 5 3_ 4_ 5 6 5- 3 0 5 6_ 5_ 3","まつをいろどるかえでやつたは"],["2_ 1_ 2 3 2 0 5 6_ 5_ 3 2 1- 5, 0","やまのふもとのすそもよう"],["1 7,_ 1_ 3 2 1-- 0 3 2_ 1_ 2 3 1- 5, 0 1","たにのながれにちりうくもみじ"],["7,_ 1_ 2 5 3 2_ 1_ 2 0 3 2_ 1_ 2 3 1-",""],["5, 0 1 7,_ 1_ 2 5 3 2 1 0 5 3_ 4_ 5 6 5-",""],["3 0 5 6_ 5_ 3 2_ 1_ 2 3 2 0 5 6_ 5_ 3 2 1-",""],["5, 0 1 7,_ 1_ 3 2 1--",""]]},
+{"id":"oborozukiyo","t":"Oborozukiyo (朧月夜)","r":"Jepang · Okano Teiichi, 1914","c":"jpn","lv":2,"bpm":100,"m":3,"pk":1,"key":2,"d":"Ladang bunga sawi di bawah bulan berkabut musim semi.","L":[["3_ 3_ 1--_ 2_ 3_ 5_ 5_ 6_ 5 2 3--_ 1_ 2_ 5_","なのはなばたけに いりひうすれ"],["3- 5_ 5_ 3--_ 4_ 5_ 1'_ 1'_ 2'_ 1' 5 6--_ 3_ 2_","みわたすやまのは かすみふかし"],["2_ 1- 5_ 5_ 1'--_ 1'_ 1'_ 2'_ 1'_ 6_ 5 5_ 3_ 5--_","はるかぜそよふく そらをみれば"],["6_ 3_ 3_ 2- 1_ 2_ 3--_ 1_ 3_ 4_ 5_ 1'_ 6 5","ゆうづきかかりて においあわし"],["6--_ 3_ 2_ 2_ 1- 3_ 3_ 1--_ 2_ 3_ 5_ 5_ 6_ 5","さとわのほかげも もりのいろも"],["2 3--_ 1_ 2_ 5_ 3-",""],["5_ 5_ 3--_ 4_ 5_ 1'_ 1'_ 2'_ 1' 5 6--_",""],["3_ 2_ 2_ 1- 5_ 5_ 1'--_",""],["1'_ 1'_ 2'_ 1'_ 6_ 5 5_ 3_ 5--_",""],["6_ 3_ 3_ 2- 1_ 2_ 3--_",""],["1_ 3_ 4_ 5_ 1'_ 6 5 6--_",""],["3_ 2_ 2_ 1-",""]]},
+{"id":"harunoogawa","t":"Haru no Ogawa (春の小川)","r":"Jepang · Okano Teiichi, 1912","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Sungai kecil musim semi yang mengalir gemericik. Hanya melodi, karena lirik yang kini dinyanyikan adalah revisi yang masih berhak cipta.","L":[["3 5 6 5 3 5 1' 1' 6 6 5 3 1 2 3 0 3",""],["5 6 5 3 5 1' 1' 6 6 5 3 2 3 1 0 2 3",""],["2 5 6 6 5 6 1' 1' 7 6 5 5 3 0 3 5 6",""],["5 3 5 1' 1' 6 6 5 3 2 3 1 0 3 5 6 5",""],["3 5 1' 1' 6 6 5 3 1 2 3 0 3 5 6 5 3",""],["5 1' 1' 6 6 5 3 2 3 1 0 2 3 2 5 6 6",""],["5 6 1' 1' 7 6 5 5 3 0 3 5 6 5 3 5 1'",""],["1' 6 6 5 3 2 3 1 0 3 5 6 5 3 5 1' 1'",""]]},
+{"id":"shabondama","t":"Shabondama (シャボン玉)","r":"Jepang · Nakayama Shinpei, 1922","c":"jpn","lv":2,"bpm":80,"m":4,"pk":3,"key":2,"d":"Gelembung sabun yang terbang sampai ke atap.","L":[["5,_ 1_ 1_ 2_ 3_ 5_ 5 6_ 4_ 1'_ 6_ 5_ 6_ 5 3_","しゃぼんだまとんだ やねまでとんだ"],["3_ 2_ 1_ 2_ 5_ 5 6_ 6_ 5_ 1_ 3_ 2_ 1 5,_","やねまでとんで こわれてきえた"],["1_ 1_ 2_ 3_ 5_ 5 6_ 4_ 1'_ 6_ 5_ 6_ 5 3_ 3_","しゃぼんだまきえた とばずにきえた"],["2_ 1_ 2_ 5_ 5 6_ 6_ 5_ 1_ 3_ 2_ 1 1'--__ 1'__ 1'_ 1'_",""],["1'_ 6_ 5 1_ 1__ 2__ 3_ 5_ 3_ 2_ 1_",""]]},
+{"id":"nanatsunoko","t":"Nanatsu no Ko (七つの子)","r":"Jepang · Motoori Nagayo, 1921","c":"jpn","lv":1,"bpm":80,"m":4,"pk":0,"key":-5,"d":"Gagak yang pulang ke gunung karena tujuh anaknya menunggu.","L":[["3' 2'_ 1'_ 2'- 3'_ 1'_ 6_ 1'_ 5- 6_ 5_ 3_ 5_ 6 1'","からすなぜなくの からすはやまに"],["2'-- 0 3'--_ 4'_ 5' 3' 5' 6'_ 5'_ 3' 1' 2'_ 2'_ 3'_ 1'_","かわいななつの こがあるからよ"],["6 5 1'-- 0 2' 2' 2'- 2'--_ 2'_ 2' 3' 4' 3' 2' 2' 2'","かわい かわいいと からすはなくの"],["3' 6- 5 5 5- 1'--_ 1'_ 1' 2' 3' 4' 6 1' 2'--- 3'","やまのふるすへ いってみてごらん"],["2'_ 1'_ 2'- 3'_ 1'_ 6_ 1'_ 5-",""],["6_ 5_ 3_ 5_ 6 1' 2'--",""],["0 3'--_ 4'_ 5' 3' 5' 6'_ 5'_ 3' 1' 2' 3'_ 1'_ 6 5 1'--",""]]},
+{"id":"akaikutsu","t":"Akai Kutsu (赤い靴)","r":"Jepang · Motoori Nagayo, 1922","c":"jpn","lv":1,"bpm":92,"m":4,"pk":0,"key":3,"d":"Gadis bersepatu merah yang dibawa ke negeri seberang. Bernada minor.","L":[["6,_ 7,_ 1_ 2_ 3- 3 4_ 2_ 3- 3 6 1' 6 7-- 0","あかいくつ はいてた おんなのこ"],["6 6 4 4 3 3 2 4 3 4 3 3 6,-- 0 6,_ 7,_ 1_","いじんさんにつれられて いっちゃった"],["2_ 3- 3 4_ 2_ 3- 3 6 1' 6 7-- 0 6 6 4 4 3","よこはまの はとばから ふねにのって"],["3 2 4 3 4 3 3 6,-- 0 6,_ 7,_ 1_ 2_ 3- 3 4_ 2_","いじんさんにつれられて いっちゃった"],["3- 3 6 1' 6 7--",""],["0 6 6 4 4 3 3 2 4 3 4 3 3 6,--",""],["0 6,_ 7,_ 1_ 2_ 3- 3 4_ 2_ 3-",""],["3 6 1' 6 7-- 0 6 6 4 4 3 3 2 4 3 4 3",""],["3 6,--",""]]},
+{"id":"kutsuganaru","t":"Kutsu ga Naru (靴が鳴る)","r":"Jepang · Hirota Ryūtarō, 1919","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Bergandengan tangan menyusuri jalan desa sambil sepatu berbunyi.","L":[["1 1_ 2_ 3 0 5 5_ 6_ 5 0 3 3_ 2_ 1 1_ 2_","おててつないで のみちをゆけば"],["3 2_ 1_ 2 0 3 3_ 5_ 6- 1' 6_ 1'_ 5 0 6--_ 6_","みんなかわいい ことりになって"],["5 3_ 5_ 6- 6 0 1'- 6 1' 5 6_ 5_ 3","うたをうたえば くつがなる"],["1 3 2_ 1_ 2--_ 5_ 5-- 0 1'- 6 1' 5 6_","はれたみそらに くつがなる"],["5_ 3 1 2 1_ 2_ 3--_ 2_ 1-- 0 1 1_ 2_ 3 0 5","はなをつんでは おつむにさせば"],["5_ 6_ 5 0 3 3_ 2_ 1 1_ 2_ 3 2_ 1_ 2 0 3 3_ 5_",""],["6- 1' 6_ 1'_ 5 0 6--_",""],["6_ 5 3_ 5_ 6- 6 0 1'-",""],["6 1' 5 6_ 5_ 3 1 3 2_ 1_ 2--_",""],["5_ 5-- 0 1'- 6 1' 5 6_ 5_ 3 1 2 1_ 2_ 3--_",""],["2_ 1--",""]]},
+{"id":"amefuri","t":"Amefuri (あめふり)","r":"Jepang · Nakayama Shinpei, 1925","c":"jpn","lv":2,"bpm":100,"m":4,"pk":2,"key":0,"d":"Ibu menjemput dengan payung di hari hujan. Iramanya melompat-lompat.","L":[["1--__ 1__ 1--__ 2__ 3--__ 2__ 5--__ 3__ 1'--__ 6__ 5--__ 3__ 5-",""],["1--__ 1__ 1--__ 2__ 3--__ 5__ 6--__ 6__ 3--__ 3__ 3--__ 2__ 1-",""],["1'--__ 6__ 1'--__ 6__ 5--__ 3__ 5--__ 3__ 5 1' 1'-",""],["1--__ 1__ 1--__ 2__ 3--__ 2__ 5--__ 3__ 1'--__ 6__ 5--__ 3__ 5-",""],["1--__ 1__ 1--__ 2__ 3--__ 5__ 6--__ 6__ 3--__ 3__ 3--__ 2__ 1-",""],["1'--__ 6__ 1'--__ 6__ 5--__ 3__ 5--__ 3__ 5 1' 1'-",""],["1--__ 1__ 1--__ 2__ 3--__ 2__ 5--__ 3__ 1'--__ 6__ 5--__ 3__ 5-",""],["1--__ 1__ 1--__ 2__ 3--__ 5__ 6--__ 6__ 3--__ 3__ 3--__ 2__ 1-",""],["1'--__ 6__ 1'--__ 6__ 5--__ 3__ 5--__ 3__ 5 1' 1'-",""],["1--__ 1__ 1--__ 2__ 3--__ 2__ 5--__ 3__ 1'--__ 6__ 5--__ 3__ 5-",""],["1--__ 1__ 1--__ 2__ 3--__ 5__ 6--__ 6__ 3--__ 3__ 3--__ 2__ 1-",""],["1'--__ 6__ 1'--__ 6__ 5--__ 3__ 5--__ 3__ 5 1' 1'-",""],["1--__ 1__ 1--__ 2__ 3--__ 2__ 5--__ 3__ 1'--__ 6__ 5--__ 3__ 5-",""],["1--__ 1__ 1--__ 2__ 3--__ 5__ 6--__ 6__ 3--__ 3__ 3--__ 2__ 1-",""],["1'--__ 6__ 1'--__ 6__ 5--__ 3__ 5--__ 3__ 5 1' 1'--_",""]]},
+{"id":"shojoji","t":"Shōjōji no Tanuki-bayashi (證城寺の狸囃子)","r":"Jepang · Nakayama Shinpei, 1925","c":"jpn","lv":2,"bpm":100,"m":4,"pk":0,"key":0,"d":"Para tanuki berpesta musik di halaman kuil Shōjōji.","L":[["1 3 5_ 3_ 1 5_ 3_ 2_ 1_","しょう しょう しょうじょうじ"],["2_ 3_ 5 3 5 1'_ 3'_ 2'_ 1'_","しょうじょうじのにわは"],["5 6_ 5_ 1'_ 1'_ 1'","ツ ツ つきよだ"],["4_ 3_ 2_ 1_ 2_ 3_ 5_ 5_ 1'_ 6_ 3_","みんなでて こいこいこい"],["2_ 1 0 1 3_ 2_ 3_ 5_ 6_","おいらのともだちァ"],["5_ 1'_ 6_ 5_ 5_ 6 6_ 5_ 3","ぽんぽこ ぽんの ぽん"],["2_ 1_ 2_ 3_ 5 3 6_ 5_ 1'_ 1'_ 1' 1 3 5_ 3_ 1",""],["5_ 3_ 2_ 1_ 2_ 3_ 5 3 5 1'_ 3'_ 2'_ 1'_ 5 6_ 5_",""],["1'- 4_ 3_ 2_ 1_ 2_ 3_ 5_ 5_ 1'_ 6_ 3_ 2_ 1",""]]},
+{"id":"momotaro","t":"Momotarō (桃太郎)","r":"Jepang · Okano Teiichi, 1911","c":"jpn","lv":2,"bpm":100,"m":4,"pk":2,"key":2,"d":"Bocah dari buah persik yang berangkat menaklukkan raksasa.","L":[["5--_ 6_ 5_ 5_ 3 5_ 5_ 3_ 1_ 2- 1_ 1_ 2_ 2_","ももたろうさん ももたろうさん"],["3_ 3_ 2 3_ 3_ 6_ 6_ 5- 1'_ 1'_ 5 3_","おこしにつけたきびだんご"],["3_ 6_ 6_ 5_ 5_ 3_ 2_ 1- 5--_ 6_ 5_ 5_","ひとつわたしにくださいな"],["3 5_ 5_ 3_ 1_ 2- 1_ 1_ 2_ 2_","やりましょう やりましょう"],["3_ 3_ 2 3_ 3_ 6_ 6_ 5- 1'_ 1'_ 5 3_","これからおにのせいばいに"],["3_ 6_ 6_ 5_ 5_ 3_ 2_ 1- 5--_ 6_ 5_ 5_","ついていくならやりましょう"],["3 5_ 5_ 3_ 1_ 2- 1_ 1_ 2_ 2_","いきましょういきましょう"],["3_ 3_ 2 3_ 3_ 6_ 6_ 5- 1'_ 1'_ 5 3_","あなたについてどこまでも"],["3_ 6_ 6_ 5_ 5_ 3_ 2_ 1- 5--_ 6_ 5_ 5_","けらいになっていきましょう"],["3 5_ 5_ 3_ 1_ 2-",""],["1_ 1_ 2_ 2_ 3_ 3_ 2 3_ 3_ 6_ 6_ 5-",""],["1'_ 1'_ 5 3_ 3_ 6_ 6_ 5_ 5_ 3_ 2_ 1-",""],["5--_ 6_ 5_ 5_ 3 5_ 5_ 3_ 1_ 2-",""],["1_ 1_ 2_ 2_ 3_ 3_ 2 3_ 3_ 6_ 6_ 5-",""],["1'_ 1'_ 5 3_ 3_ 6_ 6_ 5_ 5_ 3_ 2_ 1-",""],["5--_ 6_ 5_ 5_ 3 5_ 5_ 3_ 1_ 2-",""],["1_ 1_ 2_ 2_ 3_ 3_ 2 3_ 3_ 6_ 6_ 5-",""]]},
+{"id":"hato","t":"Hato (鳩)","r":"Jepang · lagu sekolah, 1911","c":"jpn","lv":2,"bpm":100,"m":4,"pk":2,"key":5,"d":"Burung merpati dipanggil untuk makan kacang.","L":[["1 2 3- 5_ 3_ 1 2- 1 2_ 3_","ぽっぽっぽ、はとぽっぽ、"],["5_ 5_ 3_ 3_ 5_ 3_ 1_ 2_ 3- 5_ 5_ 5_","まめがほしいか、そらやるぞ。"],["3_ 6_ 6_ 6_ 5_ 3_ 3_ 3_ 2_ 1- 1 2 3-","みんなでなかよく たべにこい。"],["5_ 3_ 1 2- 1 2_ 3_ 5_ 5_ 3_ 3_ 5_ 3_ 1_ 2_ 3-",""],["5_ 5_ 5_ 3_ 6_ 6_ 6_ 5_ 3_ 3_ 3_ 2_ 1-",""]]},
+{"id":"usagi","t":"Usagi (うさぎ)","r":"Jepang · lagu anak tradisional","c":"jpn","lv":2,"bpm":80,"m":4,"pk":0,"key":0,"d":"Kelinci melompat sambil memandang bulan purnama. Tangga nadanya khas Jepang.","L":[["4 4_ 6_ 7_ 6_ 7 4_ 4_ 4_ 6_ 7_ 6_ 7","うさぎ うさぎ なにみて はねる"],["6_ 7_ 1'_ 1'_ 7_ 6_ 4_ 3_ 6_ 4_ 3 4_ 3_ 2","じゅうごや おつきさま みてはねる"],["3",""]]},
+{"id":"kagome","t":"Kagome Kagome (かごめかごめ)","r":"Jepang · lagu permainan tradisional","c":"jpn","lv":2,"bpm":90,"m":4,"pk":3,"key":3,"d":"Lagu permainan menebak siapa yang berdiri tepat di belakang.","L":[["6 6_ 7_ 6_ 6_ 6","かごめ かごめ"],["6_ 6__ 6__ 6_ 5__ 5__ 6_ 6__ 5__","かごのなかのとりは"],["3 6_ 5_ 6_ 5_ 6_ 6__","いついつでやる"],["5__ 3 6_ 6_ 6_ 7_ 6_","よあけのばんに"],["6_ 6 6_ 5__ 5__ 6_ 5__ 5__ 6_ 6__ 5__ 3 6__ 6__ 6__ 6__",""],["6_ 7_ 6--__ 5__ 6_",""]]},
+{"id":"hotarukoi","t":"Hotaru Koi (ほたるこい)","r":"Jepang · lagu anak tradisional","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Lagu memanggil kunang-kunang di malam musim panas.","L":[["6 0 6 0 6 5_ 5_ 6 0 6 6_ 6_ 6 7_ 7_ 6 6_ 5_ 3",""],["0 6 6_ 6_ 6 7_ 7_ 6 6_ 5_ 3 0 6 0 6 0 6 5_ 5_ 6",""]]},
+{"id":"fujinoyama","t":"Fuji no Yama (富士の山)","r":"Jepang · lagu sekolah, 1910","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":2,"d":"Gunung Fuji yang kepalanya menjulang di atas awan.","L":[["5--_ 5_ 6 5 3 1_ 2_ 3- 2--_ 5_ 5 4_","あたまをくものうえにだし"],["3_ 2-- 0 5--_ 5_ 3 1 6--_ 7_ 1' 6 5--_ 6_","しほうのやまをみおろして"],["5_ 4_ 3_ 2_ 1-- 0 2--_ 2_ 2 2 1_ 2_ 3_","かみなりさまをしたにきく"],["4_ 5- 6--_ 7_ 1' 6 5--",""],["0 1'- 6 4 3--_ 3_ 6 5 4--_",""],["3_ 2--_ 1_ 1--",""]]},
+{"id":"yuki","t":"Yuki (雪)","r":"Jepang · lagu sekolah, 1911","c":"jpn","lv":2,"bpm":100,"m":4,"pk":2,"key":5,"d":"Salju turun: anjing berlari riang, kucing meringkuk di kotatsu.","L":[["5--__ 6__ 5--__ 6__ 5 3","ゆきやこんこ"],["3--__ 4__ 3--__ 4__ 3 1 3","あられやこんこ。"],["1_ 2_ 3 1_ 2_ 3--__ 4__ 5_","ふつてはふつては"],["5_ 2--__ 3__ 2 5--__ 6__ 5--__","ずんずんつもる。"],["6__ 5_ 5_ 3_ 3_ 3--__ 4__","やまものはらも"],["3--__ 4__ 3_ 3_ 1 6 5_ 3_","わたぼうしかぶり、"],["5_ 5_ 3_ 1_ 3_ 3_ 2--__","かれきのこらず"],["2__ 1- 5--__ 6__ 5--__","はながさく。"],["6__ 5 3 3--__ 4__ 3--__ 4__ 3 1 3 1_ 2_ 3 1_ 2_ 3--__",""],["4__ 5_ 5_ 2--__ 3__ 2 5--__ 6__ 5--__ 6__ 5_ 5_ 3_ 3_ 3--__ 4__",""],["3--__ 4__ 3_ 3_ 1 6 5_ 3_ 5_ 5_ 3_ 1_ 3_ 3_ 2--__ 2__",""],["1--_",""]]},
+{"id":"chatsumi","t":"Chatsumi (茶摘)","r":"Jepang · lagu sekolah, 1912","c":"jpn","lv":1,"bpm":106,"m":4,"pk":3,"key":-5,"d":"Lagu memetik teh menjelang musim panas, sering dinyanyikan sambil bermain tepuk tangan.","L":[["5, 1 2 3--_ 3_ 3 3 5--_",""],["5_ 5 3 2 1 2 0-",""],["3 3 5 3--_ 3_ 3 2 3--_",""],["3_ 2 1 6, 6, 5, 0-",""],["5, 1 2 3--_ 3_ 3 3 5--_",""],["5_ 5 3 2 1 2 0-",""],["5 5 3 2--_ 2_ 1 6, 5, 1 2--_",""],["3_ 1-- 0- 5, 1 2 3--_",""],["3_ 3 3 5--_ 5_ 5 3 2 1 2 0-",""],["3 3 5 3--_ 3_ 3 2 3--_",""],["3_ 2 1 6, 6, 5, 0-",""],["5, 1 2 3--_ 3_ 3 3 5--_",""],["5_ 5 3 2 1 2 0-",""],["5 5 3 2--_ 2_ 1 6, 5, 1 2--_",""],["3_ 1--",""]]},
+{"id":"soran","t":"Sōran Bushi (ソーラン節)","r":"Jepang · lagu rakyat Hokkaido","c":"jpn","lv":2,"bpm":100,"m":4,"pk":0,"key":0,"d":"Lagu nelayan ikan haring dengan seruan panjang di awalnya.","L":[["3'----------__ 2'__ 5'_ 5'_ 3'_ 3'__ 2'__ 3'_","ヤーレン ソーラン"],["3'_ 2' 1'_ 6__ 5--__ 3'_ 3'_ 3'_","ソーラン ソーラン"],["2' 1'_ 6__ 5__ 6 6 6 6_ 0----__","ソーラン ソーラン"],["2'__ 3'_ 3'_ 3'_","ハイ ハイ"],["5'_ 3'_ 3'__ 2'__ 3'_ 5'_ 3'_ 3'_ 2'_ 2'_ 1'_ 6__ 5 3__","おきのかもめに しおどきとえば"],["5_ 3_ 5_ 6_ 1'_ 1'_ 6_ 2'_ 2'_ 1'_ 1' 6_ 5_ 6 5_ 5_",""],["6_ 1'_ 3' 5' 2' 1'_ 6_ 2'_ 2'_ 1'_ 6__ 5__ 6_ 6_ 6 6",""],["6_ 6_ 6 6_ 6_ 6",""]]},
+{"id":"kokiriko","t":"Kokiriko Bushi (こきりこ節)","r":"Jepang · lagu rakyat Toyama","c":"jpn","lv":2,"bpm":123,"m":4,"pk":0,"key":-2,"d":"Salah satu lagu rakyat tertua di Jepang, diiringi kayu ketuk kokiriko.","L":[["6 6_ 5_ 6 1'- 2' 3' 3' 3' 2'_ 1'_ 6 1'_ 2'_ 1' 6_",""],["5_ 6 0 3 5_ 6_ 1' 6_ 5_ 3 5 2 3_ 5_ 6 1' 1'",""],["6_ 5_ 6-- 0 1' 2'_ 3'_ 1' 6_ 5_ 6_ 6_ 6_ 5_ 6 0 1' 2'_",""],["3'_ 1' 6_ 5_ 6_ 6_ 6_ 5_ 6",""]]},
+{"id":"seikurabe","t":"Sei Kurabe (背くらべ)","r":"Jepang · Nakayama Shinpei, 1923","c":"jpn","lv":1,"bpm":92,"m":3,"pk":0,"key":2,"d":"Bekas goresan di tiang rumah yang mencatat tinggi badan adik.","L":[["1_ 1_ 2 3 5_ 6_ 5 3 6_ 6_ 1' 6","はしらのきずは おととしの"],["5- 0 1' 6 1' 5_ 6_ 5 1 3_ 4_ 3 2","ごがついつかの せいくらべ"],["1- 0 1' 1' 1' 2'_ 1'_ 6 5 3_ 2_ 1 2","ちまきたべたべ にいさんが"],["3- 0 5_ 6_ 5 5 6 1' 1' 5_ 3_ 2 3","はかってくれた せいのたけ"],["1- 0 2 2 2 3_ 4_ 3 2 1_ 2_ 3 2_","きのうくらべりゃ なんのこと"],["3_ 5- 0 3 5 6 1'_ 2'_ 1' 6 5_ 5_ 6","やっとはおりの ひものたけ"],["5_ 6_ 1'- 0 1_ 1_ 2 3 5_ 6_ 5 3 6_ 6_","はしらにもたれりゃ すぐみえる"],["1' 6 5- 0 1' 6 1' 5_ 6_ 5 1 3_ 4_ 3 2 1-",""],["0 1' 1' 1' 2'_ 1'_ 6 5 3_ 2_ 1 2 3-",""],["0 5_ 6_ 5 5 6 1' 1' 5_ 3_ 2 3 1-",""],["0 2 2 2 3_ 4_ 3 2 1_ 2_ 3 2_ 3_ 5-",""]]},
+{"id":"koganemushi","t":"Koganemushi (黄金虫)","r":"Jepang · Nakayama Shinpei, 1922","c":"jpn","lv":3,"bpm":80,"m":4,"pk":3,"key":5,"d":"Kumbang emas yang kaya raya. Nadanya cepat dan rapat.","L":[["6__ 7__ 1'__ 7__ 6_ 3_ 6__ 7__ 1'__ 7__ 6 6__ 7__ 1'__ 2'__ 3'_",""],["4'__ 4'__ 3'__ 2'__ 1'__ 7__ 6 6'_ 6'_ 6'_ 4'_ 3'_ 3'_ 3'_ 1'__ 7__",""],["3'_ 3'_ 3'_ 1'__ 7__ 6-",""],["6__ 7__ 1'__ 7__ 6_ 3_ 6__ 7__ 1'__ 7__ 6 6__ 7__ 1'__ 2'__ 3'_",""],["4'__ 4'__ 3'__ 2'__ 1'__ 7__ 6 6'_ 6'_ 6'_ 4'_ 3'_ 3'_ 3'_ 1'__ 7__",""],["3'_ 3'_ 3'_ 1'__ 7__ 6--_",""]]},
+{"id":"amefuriotsuki","t":"Amefuri Otsukisan (雨降りお月さん)","r":"Jepang · Nakayama Shinpei, 1925","c":"jpn","lv":1,"bpm":92,"m":3,"pk":0,"key":0,"d":"Pengantin yang berangkat di bawah bulan berselimut hujan.","L":[["1_ 2_ 3 6 5_ 3_ 1 2 3_ 2_ 1_ 2_ 3_ 6_ 5--",""],["3_ 5_ 6 1' 2'_ 2'_ 3' 1' 2'_ 1'_ 5 6_ 1'_ 2'-",""],["0 1'_ 3'_ 2'_ 1'_ 6 5_ 6_ 1' 5 6_ 5_ 3 2 1--",""],["2_ 2_ 5 2 3_ 2_ 1 2 3_ 2_ 1 2_ 3_ 5-",""],["0 6_ 5_ 6_ 1'_ 2'_ 3'_ 2'_ 1'_ 6 5 1'_ 1'_ 1' 6_ 5_ 3-",""],["0 1_ 2_ 3 5 3_ 5_ 1' 6_ 5_ 3_ 3_ 3 2 1--",""],["1_ 2_ 3 6 5_ 3__ 2__ 1 2 3_ 2_ 1_ 2_ 3_ 6_ 5--",""],["3_ 5_ 6 1' 2'_ 2'_ 3' 1' 2'_ 1'_ 5 6_ 1'_ 2'-",""],["0 1'_ 3'_ 2'_ 1'_ 6 5_ 6_ 1' 5 6_ 5_ 3 2 1--",""],["2_ 2_ 5 2 3_ 2_ 1 2 3_ 2_ 1 2_ 3_ 5-",""],["0 6_ 5_ 6_ 1'_ 2'_ 3'_ 2'_ 1'_ 6 5 1'_ 1'_ 1' 6_ 5_ 3-",""]]},
+{"id":"fuyugeshiki","t":"Fuyugeshiki (冬景色)","r":"Jepang · lagu sekolah, 1913","c":"jpn","lv":1,"bpm":80,"m":3,"pk":0,"key":-5,"d":"Pemandangan musim dingin: kabut pagi di pelabuhan dan ladang yang sunyi.","L":[["1 3 5 5--_ 4_ 3 2--_ 3_ 2_ 7,_ 5,- 0","さぎりきゆるみなとえの"],["5, 7, 2 3--_ 2_ 1 3--_ 2_ 1_ 7,_ 1- 0","ふねにしろし あさのしも"],["2- 5, 1_ 2_ 3_ 4_ 5 6--_ 5_ 4_ 3_ 2- 0","ただみずどりのこえはして"],["3 2 1 5,--_ 6,_ 5, 3--_ 2_ 1_ 7,_ 1- 0","いまださめず きしのいえ"],["1 3 5 5--_ 4_ 3 2--_ 3_ 2_ 7,_ 5,- 0","からすなきてきにたかく"],["5, 7, 2 3--_ 2_ 1 3--_ 2_ 1_ 7,_ 1- 0","ひとははたにむぎをふむ"],["2- 5, 1_ 2_ 3_ 4_ 5 6--_ 5_ 4_ 3_ 2- 0","げに(こはるびののどけしや"],["3 2 1 5,--_ 6,_ 5, 3--_ 2_ 1_ 7,_ 1- 0","かえりざきのはなもみゆ"],["1 3 5 5--_ 4_ 3 2--_ 3_ 2_ 7,_ 5,- 0","あらしふきてくもはおち"],["5, 7, 2 3--_ 2_ 1 3--_ 2_ 1_ 7,_ 1- 0","しぐれふりてひはくれぬ"],["2- 5, 1_ 2_ 3_ 4_ 5 6--_ 5_ 4_ 3_ 2- 0","もしともしびのもれこずば"]]},
+{"id":"koinobori","t":"Koinobori (鯉のぼり)","r":"Jepang · lagu sekolah, 1913","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":5,"d":"Bendera ikan koi yang berenang tinggi di angin pagi Hari Anak.","L":[["1--__ 2__ 3--__ 4__ 5--_ 4_ 3--__ 4__ 2--__ 4__ 3 0 1--__","いらかのなみとくものなみ"],["2__ 3--__ 4__ 3 1 2-- 0 1--__ 2__ 3--__ 4__ 5--_ 4_","かさなるなみのなかぞらを"],["3--__ 4__ 2--__ 4__ 3 0 1--__ 2__ 3--__ 4__ 5 6 5-- 0","たちばなかおるあさかぜに"],["3 3 3--_ 2_ 1--__ 3__ 2--__ 1__ 6, 0 5, 1--__ 2__","たかくおよぐや こいのぼり"],["1 2 3-- 0 6- 5 4 3--__ 4__ 2--__ 4__ 3 1","ひらけるひろきそのくちに"],["5, 1_ 2_ 3--_ 2_ 1-- 0 1--__ 2__ 3--__ 4__ 5--_ 4_","ふねをものまん さまみえて"],["3--__ 4__ 2--__ 4__ 3 0 1--__ 2__ 3--__ 4__ 3 1 2-- 0","ゆたかにふるうおひれには"],["1--__ 2__ 3--__ 4__ 5--_ 4_ 3--__ 4__ 2--__ 4__ 3 0 1--__","ものにどうぜぬすがたあり"],["2__ 3--__ 4__ 5 6 5-- 0 3 3 3--_ 2_ 1--__ 3__","ももせのたきをのぼりなば"],["2--__ 1__ 6, 0 5, 1--__ 2__ 1 2 3--",""],["0 6- 5 4 3--__ 4__ 2--__ 4__ 3 1 5, 1_ 2_ 3--_",""],["2_ 1-- 0 1--__ 2__ 3--__ 4__ 5--_",""]]},
+{"id":"uminoko","t":"Ware wa Umi no Ko (われは海の子)","r":"Jepang · lagu sekolah, 1910","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":3,"d":"Anak pesisir yang dibesarkan ombak dan angin laut.","L":[["1- 5, 5, 1--_ 7,_ 1 2 3--_",""],["2_ 3 6 5-- 0 6--_ 5_ 6 7 1'--_",""],["1'_ 5 3 2 4 3--_",""],["2_ 1-- 0 2- 2 2 3--_",""],["4_ 5 5 6 1' 7--_",""],["6_ 5-- 0 6--_ 5_ 6 7 1'-",""],["5 3 2 4 3--_ 2_ 1--",""]]},
+{"id":"antagata","t":"Antagata Dokosa (あんたがたどこさ)","r":"Jepang · lagu permainan tradisional","c":"jpn","lv":3,"bpm":120,"m":4,"pk":1,"key":-2,"d":"Lagu bermain bola; kaki dilompatkan di atas bola setiap kali terdengar “sa”.","L":[["3--__ 3__ 3--__ 5__ 6--__ 5__ 6 7--__ 5__ 6 7--__ 7__ 6--__ 5__ 3 3--__","あんたがたどこさ ひごさ ひごどこさ"],["5__ 5--__ 5__ 6 5--__ 6__ 7--__ 7__ 6--__ 5__ 3 6--__ 5__ 3_ 0----__ 3__ 7--__","くまもとさ くまもとどこさ せんばさ"],["7__ 7--__ 7__ 5--__ 5__ 6--__ 6__ 7--__ 7__ 6--__ 5__ 3_ 0----__ 3__ 7--__ 7__","せんばやまには たぬきがおってさ"],["7--__ 7__ 5--__ 5__ 6--__ 6__ 7--__ 7__ 6--__ 5__ 3 3--__ 5__ 6 3--__ 5__",""],["6 7_ 5__ 5__ 6_ 0----__ 3__ 7--__ 7__ 7--__ 7__ 5--__ 5__ 6--__ 5__ 3 5",""],["6",""]]},
+{"id":"oshogatsu","t":"Oshōgatsu (お正月)","r":"Jepang · Taki Rentarō, 1901","c":"jpn","lv":1,"bpm":100,"m":4,"pk":0,"key":5,"d":"Menghitung hari menuju Tahun Baru. Hanya melodi, karena liriknya masih berhak cipta.","L":[["1- 2 1_ 2_ 3 5 3-",""],["2 2 1 2 3--- 1_ 1_ 6,_ 6,_ 5,_ 5,_ 5, 1_ 1_ 2_ 2_",""],["3- 3_ 3_ 2 1_ 1_ 1_ 1_ 2_ 2_ 3_ 3_ 5-",""],["1- 2 1_ 2_ 3 5 3 3 2 2 3 2 1--",""]]},
+{"id":"soshunfu","t":"Sōshunfu (早春賦)","r":"Jepang · Nakada Akira, 1913","c":"jpn","lv":2,"bpm":120,"m":3,"pk":2,"key":5,"d":"Musim semi yang terlambat datang ke pegunungan Azumino.","L":[["5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5 3_ 4_ 2_ 5_ 3----_",""],["5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5 3_ 5_ 4_ 2_ 1----_",""],["5,_ 2 5,_ 3 5,_ 4 3_ 2 2_ 2 3_ 4_ 2_ 6_ 5--_",""],["3 5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5_ 3_ 1_ 5,_ 2_ 3_ 1----_",""],["5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5 3_ 4_ 2_ 5_ 3----_",""],["5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5 3_ 5_ 4_ 2_ 1----_",""],["5,_ 2 5,_ 3 5,_ 4 3_ 2 2_ 2 3_ 4_ 2_ 6_ 5--_",""],["3 5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5_ 3_ 1_ 5,_ 2_ 3_ 1----_",""],["5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5 3_ 4_ 2_ 5_ 3----_",""],["5,_ 1 3_ 5 1'_ 1'--_",""],["6 6_ 5 3_ 5_ 4_ 2_ 1----_",""],["5,_ 2 5,_ 3 5,_ 4 3_ 2 2_ 2 3_ 4_ 2_ 6_ 5--_",""],["3 5,_ 1 3_ 5 1'_ 1'--_",""]]},
+{"id":"katatsumuri","t":"Katatsumuri (かたつむり)","r":"Jepang · lagu sekolah, 1911","c":"jpn","lv":2,"bpm":100,"m":4,"pk":2,"key":2,"d":"Siput diminta menjulurkan tanduknya.","L":[["5--__ 5__ 5_ 3_ 1--__ 1__ 1_ 2_ 3--__ 3__ 2_ 1_ 2 0","でんでんむしむし かたつむり"],["3--__ 4__ 5_ 6_ 5--__ 5__ 5_ 3_ 2--__ 2__ 1_ 2_ 3 0","おまえのあたまは どこにある"],["5_ 1'_ 1'_ 5_ 3_ 5_ 5_ 3_ 1_ 3_ 3--__ 2__ 1 0","つのだせやりだせ あたまだせ"],["5--__ 5__ 5_ 3_ 1--__ 1__ 1_ 2_ 3--__ 3__ 2_ 1_ 2 0","でんでんむしむし かたつむり"],["3--__ 4__ 5_ 6_ 5--__ 5__ 5_ 3_ 2--__ 2__ 1_ 2_ 3 0","おまえのめだまは どこにある"],["5_ 1'_ 1'_ 5_ 3_ 5_ 5_ 3_ 1_ 3_ 3--__ 2__ 1","つのだせやりだせ めだまだせ"]]},
+{"id":"itsuki","t":"Itsuki no Komoriuta (五木の子守唄)","r":"Jepang · lagu rakyat Kumamoto","c":"jpn","lv":2,"bpm":100,"m":3,"pk":0,"key":-5,"d":"Lagu nina bobo para pengasuh anak dari desa Itsuki. Bernada sendu.","L":[["3_ 6--_ 7_ 1'_ 3'_ 6--_ 7_ 1'_ 3'_ 3'--_ 1'_","おどまぼんぎり ぼんぎり"],["3'_ 4'_ 3'----_ 1'_ 3'_ 4'_ 6' 4' 3'_ 4'__","ぼんからさきゃ おらんど"],["3'__ 1'_ 7_ 6 1'_ 7_ 6 4_ 3_ 6----_ 3_ 6--_","ぼんがはよくりゃ はよもどる"],["7_ 1'_ 3'_ 6--_ 7_ 1'_ 3'_ 3'--_ 1'_ 3'_ 4'_","おどまかんじん かんじん"],["3'----_ 1'_ 3'_ 4'_ 6' 4' 3'_ 4'__","あんたちゃ よかしゅう"],["3'__ 1'_ 7_ 6 1'_ 7_ 6 4_ 3_ 6----_ 3_ 6--_","よかしゃよかおび よかきもん"],["7_ 1'_ 3'_ 6--_ 7_ 1'_ 3'_ 3'--_",""],["1'_ 3'_ 4'_ 3'----_ 1'_ 3'_ 4'_ 6' 4' 3'_ 4'__ 3'__ 1'_ 7_ 6 1'_",""],["7_ 6 4_ 3_ 6----_ 3_ 6--_",""],["7_ 1'_ 3'_ 6--_ 7_ 1'_ 3'_ 3'--_",""],["1'_ 3'_ 4'_ 3'----_ 1'_ 3'_ 4'_ 6' 4' 3'_ 4'__ 3'__ 1'_ 7_ 6 1'_",""],["7_ 6 4_ 3_ 6-",""]]},
+{"id":"hiraita","t":"Hiraita Hiraita (ひらいたひらいた)","r":"Jepang · lagu permainan tradisional","c":"jpn","lv":2,"bpm":100,"m":4,"pk":0,"key":0,"d":"Lagu permainan melingkar tentang bunga teratai yang mekar lalu menguncup.","L":[["6 6_ 5_ 6_ 6_ 3 6_ 5__ 5__ 6_ 7_ 6_ 6_ 3 6_ 6_",""],["6_ 7_ 6_ 6_ 3 6_ 6_ 5_ 5_ 5_ 5_ 5_ 5_ 7_ 7_ 2'_",""],["7_ 6 7_ 6_ 5 6_ 0----_",""],["6 6_ 5_ 6_ 6_ 3 6_ 5__ 5__ 6_ 7_ 6_ 6_ 3 6_ 6_",""],["6_ 7_ 6_ 6_ 3 6_ 6_ 5_ 5_ 5_ 5_ 5_ 5_ 7_ 7_ 2'_",""],["7_ 6 7_ 6_ 5 6_",""]]},
+{"id":"natsuwakinu","t":"Natsu wa Kinu (夏は来ぬ)","r":"Jepang · Koyama Sakunosuke, 1896","c":"jpn","lv":1,"bpm":90,"m":4,"pk":0,"key":0,"d":"Datangnya awal musim panas. Hanya melodi, karena liriknya masih berhak cipta.","L":[["5 3_ 4_ 5--_ 5_ 6_ 1'_ 5_ 2'_ 1'_ 6_ 5 6 1'_ 6_ 5--_",""],["5_ 6_ 2_ 2_ 5_ 3_ 1_ 2 1 3 5--_",""],["5_ 6_ 5_ 6_ 1'_ 5--_",""],["5_ 1'--_ 3'_ 2' 2' 1'--",""],["0 5 3_ 4_ 5--_ 5_ 6_ 1'_ 5_ 2'_ 1'_ 6_ 5 6 1'_ 6_ 5--_",""],["5_ 6_ 2_ 2_ 5_ 3_ 1_ 2 1 3 5--_",""],["5_ 6_ 5_ 6_ 1'_ 5--_",""],["5_ 1'--_ 3'_ 2' 2' 1'--",""],["0 5 3_ 4_ 5--_ 5_ 6_ 1'_ 5_ 2'_ 1'_ 6_ 5 6 1'_ 6_ 5--_",""],["5_ 6_ 2_ 2_ 5_ 3_ 1_ 2 1 3 5--_",""],["5_ 6_ 5_ 6_ 1'_ 5--_",""],["5_ 1'--_ 3'_ 2' 2' 1'--",""],["0 5 3_ 4_ 5--_ 5_ 6_ 1'_ 5_ 2'_ 1'_ 6_ 5 6 1'_ 6_ 5--_",""],["5_ 6_ 2_ 2_ 5_ 3_ 1_ 2 1 3 5--_",""],["5_ 6_ 5_ 6_ 1'_ 5--_",""],["5_ 1'--_ 3'_ 2' 2' 1'--",""]]},
+{"id":"kintaro","t":"Kintarō (きんたろう)","r":"Jepang · Tamura Torazō, 1900","c":"jpn","lv":2,"bpm":100,"m":4,"pk":0,"key":5,"d":"Bocah kuat dari gunung yang menunggang beruang.","L":[["1 1_ 2_ 3 1_ 1_ 2 2_ 3_ 5-",""],["3 2 5 5_ 3_ 5 3_ 2_ 3_ 2_ 1 5, 1_ 1_ 3_ 1_",""],["1 5 5_ 3_ 2_ 1_ 1 1--__ 5,__ 1_ 2_ 3--__ 2__ 1_ 1_ 2--__",""],["1__ 2_ 3_ 5- 3--__ 3__ 2--__ 3__ 5--__ 6__ 5_ 3_ 5--__ 5__ 3_ 2_",""],["3_ 2_ 1 5,--__ 1__ 1_ 1_ 3_ 1_ 1 5--__ 6__ 5_ 3_ 2_ 1_",""],["1_",""]]},
+{"id":"aogeba","t":"Aogeba Tōtoshi (仰げば尊し)","r":"Jepang · melodi Amerika 1871, lirik 1884","c":"jpn","lv":1,"bpm":100,"m":3,"pk":2,"key":4,"d":"Lagu wisuda klasik untuk berterima kasih kepada guru.","L":[["3_ 3 4_ 5","あおげば"],["5_ 6 6_ 5","とうとし"],["3_ 2 3_ 4 6_ 5----_","わがしのおん"],["3_ 3 4_ 5 5_ 6 6_ 5","おしえのにわにも"],["3_ 2 6_ 5 7,_ 1----_","はやいくとせ"],["1_ 6 6_ 4","おもえば"],["6_ 5 3_ 5","いととし"],["5_ 6 1'_ 7 6_ 5----_","このとしつき"],["4_ 3 4_ 5","いまこそ"],["1'_ 1' 6_ 6","わかれめ"],["4_ 2 4_ 3 2_","いざさらば"],["1----_ 3_ 3 4_ 5 5_ 6 6_","たがいにむつみし"],["5 3_ 2 3_ 4 6_","ひごろのおん"],["5----_ 3_ 3 4_ 5 5_ 6 6_","わかるるのちにも"],["5 3_ 2 6_ 5 7,_","やよわするな"],["1----_ 1_ 6 6_","みをたて"],["4 6_ 5 3_ 5 5_ 6 1'_ 7 6_ 5----_",""],["4_ 3 4_ 5 1'_ 1' 6_ 6 4_ 2 4_ 3 2_ 1----_",""],["3_ 3 4_ 5 5_ 6 6_ 5 3_ 2 3_ 4 6_ 5----_",""],["3_ 3 4_ 5 5_ 6 6_ 5 3_ 2 6_ 5 7,_ 1----_",""],["1_ 6 6_ 4 6_ 5 3_ 5 5_ 6 1'_ 7 6_ 5----_",""]]},
+{"id":"suzume","t":"Suzume no Gakkō (雀の学校)","r":"Jepang · Hirota Ryūtarō, 1921","c":"jpn","lv":1,"bpm":100,"m":4,"pk":2,"key":2,"d":"Sekolah burung pipit dengan guru yang mengayunkan cambuk kecil.","L":[["4 4 1 1 4 1 1 0 4_ 4_ 4_ 5_ 6","チイチイパッパ チイパッパ"],["6_ 6_ 6 4 5 0 6 1'_ 1'_ 6_ 6_ 5_ 5_ 4 1","すずめのがっこうの せんせいは"],["1 0 4_ 4_ 4_ 5_ 6_ 6_ 6_ 6_ 6_ 6_ 4","むちをふりふり チイパッパ"],["5 0 6_ 6_ 1'_ 1'_ 6_ 6_ 5_ 5_ 4 1 1 0 4_","せいとのすずめは わになって"],["4_ 4_ 5_ 6_ 6_ 5_ 5_ 4 1 1 0 4_ 4_ 4_ 5_ 6 5_",""],["5_ 4 1 1 0 4 4 1 1 4 1 1",""]]},
+{"id":"twinkle","t":"Twinkle Twinkle Little Star","r":"Prancis · abad ke-18","c":"ank","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Melodi “Ah! vous dirai-je, maman” yang mendunia lewat lagu anak.","L":[["1 1 5 5 6 6 5-","Twinkle, twinkle, little star"],["4 4 3 3 2 2 1-","How I wonder what you are"],["5 5 4 4 3 3 2-","Up above the world so high"],["5 5 4 4 3 3 2-","Like a diamond in the sky"],["1 1 5 5 6 6 5-","Twinkle, twinkle, little star"],["4 4 3 3 2 2 1-","How I wonder what you are"]]},
+{"id":"frere","t":"Frère Jacques","r":"Prancis · abad ke-18","c":"ank","lv":1,"bpm":112,"m":4,"pk":0,"key":0,"d":"Lagu kanon tentang biarawan yang kesiangan membunyikan lonceng pagi.","L":[["1 2 3 1 1 2 3 1","Frère Jacques, frère Jacques"],["3 4 5- 3 4 5-","Dormez-vous? Dormez-vous?"],["5_ 6_ 5_ 4_ 3 1 5_ 6_ 5_ 4_ 3 1","Sonnez les matines, sonnez les matines"],["1 5, 1- 1 5, 1-","Ding, dang, dong. Ding, dang, dong."]],"x":2},
+{"id":"london","t":"London Bridge Is Falling Down","r":"Inggris · abad ke-18","c":"ank","lv":1,"bpm":112,"m":4,"pk":0,"key":0,"d":"Lagu permainan anak tentang jembatan London yang runtuh dan dibangun lagi.","L":[["5. 6_ 5 4 3 4 5-","London Bridge is falling down,"],["2 3 4- 3 4 5-","falling down, falling down."],["5. 6_ 5 4 3 4 5-","London Bridge is falling down,"],["2- 5- 3 1--","my fair lady."],["5. 6_ 5 4 3 4 5-","Build it up with iron bars,"],["2 3 4- 3 4 5-","iron bars, iron bars."],["5. 6_ 5 4 3 4 5-","Build it up with iron bars,"],["2- 5- 3 1--","my fair lady."]]},
+{"id":"rowboat","t":"Row, Row, Row Your Boat","r":"Amerika Serikat · 1852","c":"ank","lv":2,"bpm":168,"m":6,"pk":0,"key":0,"d":"Lagu kanon berirama enam per delapan yang bergoyang seperti perahu.","L":[["1-- 1-- 1- 2 3--","Row, row, row your boat"],["3- 2 3- 4 5-----","gently down the stream."],["1' 1' 1' 5 5 5 3 3 3 1 1 1","Merrily, merrily, merrily, merrily,"],["5- 4 3- 2 1-----","life is but a dream."]],"x":2},
+{"id":"mary","t":"Mary Had a Little Lamb","r":"Amerika Serikat · 1830","c":"ank","lv":1,"bpm":112,"m":4,"pk":0,"key":0,"d":"Kisah domba kecil yang mengikuti Mary sampai ke sekolah.","L":[["3 2 1 2 3 3 3-","Mary had a little lamb,"],["2 2 2- 3 5 5-","little lamb, little lamb."],["3 2 1 2 3 3 3 3","Mary had a little lamb, its"],["2 2 3 2 1---","fleece was white as snow."],["3 2 1 2 3 3 3-","Everywhere that Mary went,"],["2 2 2- 3 5 5-","Mary went, Mary went,"],["3 2 1 2 3 3 3 3","everywhere that Mary went, the"],["2 2 3 2 1---","lamb was sure to go."]]},
+{"id":"macdonald","t":"Old MacDonald Had a Farm","r":"Inggris dan Amerika · 1917","c":"ank","lv":2,"bpm":120,"m":4,"pk":0,"key":0,"d":"Lagu tentang peternakan dan suara hewan-hewannya.","L":[["1 1 1 5, 6, 6, 5,-","Old MacDonald had a farm,"],["3 3 2 2 1-- 5,","E-I-E-I-O! And"],["1 1 1 5, 6, 6, 5,-","on his farm he had a cow,"],["3 3 2 2 1-- 5,_ 5,_","E-I-E-I-O! With a"],["1 1 1 5,_ 5,_ 1 1 1-","moo-moo here and a moo-moo there,"],["1_ 1_ 1 1_ 1_ 1 1_ 1_ 1_ 1_ 1 1","here a moo, there a moo, everywhere a moo-moo,"],["1 1 1 5, 6, 6, 5,-","Old MacDonald had a farm,"],["3 3 2 2 1---","E-I-E-I-O!"]]},
+{"id":"yankee","t":"Yankee Doodle","r":"Amerika Serikat · abad ke-18","c":"ank","lv":2,"bpm":120,"m":4,"pk":0,"key":-5,"d":"Lagu jenaka dari masa Revolusi Amerika.","L":[["1' 1' 2' 3' 1' 3' 2' 5","Yankee Doodle went to town"],["1' 1' 2' 3' 1'- 7-","a-riding on a pony,"],["1' 1' 2' 3' 4' 3' 2' 1'","stuck a feather in his cap and"],["7 5 6 7 1'- 1'-","called it macaroni."],["6 7 6 5 6 7 1'-","Yankee Doodle, keep it up,"],["5 6 5 4 3- 5-","Yankee Doodle dandy,"],["6 7 6 5 6 7 1' 6","mind the music and the step, and"],["5 1' 7 2' 1'- 1'-","with the girls be handy."]]},
+{"id":"hotcross","t":"Hot Cross Buns","r":"Inggris · abad ke-18","c":"ank","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Teriakan pedagang roti yang jadi lagu latihan pertama di banyak sekolah musik.","L":[["3 2 1- 3 2 1-","Hot cross buns! Hot cross buns!"],["1_ 1_ 1_ 1_ 2_ 2_ 2_ 2_ 3 2 1-","One a penny, two a penny, hot cross buns!"]],"x":3},
+{"id":"oldman","t":"This Old Man","r":"Inggris · 1906","c":"ank","lv":2,"bpm":116,"m":4,"pk":0,"key":0,"d":"Lagu berhitung: tiap bait, si kakek mengetuk benda yang berbeda.","L":[["5 3 5- 5 3 5-","This old man, he played one,"],["6 5 4 3 2 3 4 3_ 4_","he played knick-knack on my thumb, with a"],["5 1 1_ 1_ 1 1_ 2_ 3_ 4_ 5-","knick-knack paddywhack, give the dog a bone,"],["5 2 2_ 4_ 3_ 2_ 1---","this old man came rolling home."],["5 3 5- 5 3 5-","This old man, he played two,"],["6 5 4 3 2 3 4 3_ 4_","he played knick-knack on my shoe, with a"],["5 1 1_ 1_ 1 1_ 2_ 3_ 4_ 5-","knick-knack paddywhack, give the dog a bone,"],["5 2 2_ 4_ 3_ 2_ 1---","this old man came rolling home."]]},
+{"id":"entchen","t":"Alle meine Entchen","r":"Jerman · abad ke-19","c":"ank","lv":1,"bpm":108,"m":4,"pk":0,"key":0,"d":"Lagu anak Jerman tentang anak-anak bebek yang berenang. Nadanya naik turun berurutan, cocok untuk pemula.","L":[["1 2 3 4 5- 5-","Alle meine Entchen"],["6 6 6 6 5---","schwimmen auf dem See,"],["6 6 6 6 5---","schwimmen auf dem See,"],["4 4 4 4 3- 3-","Köpfchen in das Wasser,"],["2 2 2 2 1---","Schwänzchen in die Höh."]],"x":2},
+{"id":"haenschen","t":"Hänschen klein","r":"Jerman · abad ke-19","c":"ank","lv":1,"bpm":116,"m":4,"pk":0,"key":0,"d":"Hans kecil pergi merantau; dikenal juga dengan judul Inggris “Lightly Row”.","L":[["5 3 3- 4 2 2-","Hänschen klein ging allein"],["1 2 3 4 5 5 5-","in die weite Welt hinein."],["5 3 3- 4 2 2-","Stock und Hut steht ihm gut,"],["1 3 5 5 1---","ist gar wohlgemut."],["2 2 2 2 2 3 4-","Aber Mutter weinet sehr,"],["3 3 3 3 3 4 5-","hat ja nun kein Hänschen mehr."],["5 3 3- 4 2 2-","Da besinnt sich das Kind,"],["1 3 5 5 1---","kehrt nach Haus geschwind."]]},
+{"id":"clair","t":"Au clair de la lune","r":"Prancis · abad ke-18","c":"ank","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Pierrot diminta meminjamkan pena di bawah cahaya bulan.","L":[["1 1 1 2 3- 2-","Au clair de la lune,"],["1 3 2 2 1---","mon ami Pierrot,"],["1 1 1 2 3- 2-","prête-moi ta plume"],["1 3 2 2 1---","pour écrire un mot."],["2 2 2 2 6,- 6,-","Ma chandelle est morte,"],["2 1 7, 6, 5,---","je n’ai plus de feu."],["1 1 1 2 3- 2-","Ouvre-moi ta porte"],["1 3 2 2 1---","pour l’amour de Dieu."]]},
+{"id":"weasel","t":"Pop! Goes the Weasel","r":"Inggris · abad ke-19","c":"ank","lv":2,"bpm":168,"m":6,"pk":0,"key":0,"d":"Monyet mengejar musang mengelilingi pohon murbei, lalu “pop!”.","L":[["1- 1 2- 2 3 5 3 1- 5,","All around the mulberry bush, the"],["1- 1 2- 2 3-- 1- 5,","monkey chased the weasel. The"],["1- 1 2- 2 3 5 3 1--","monkey thought ’twas all in fun."],["6-- 2- 4 3-- 1--","Pop! goes the weasel."]],"x":2},
+{"id":"ultah","t":"Selamat Ulang Tahun","r":"Amerika Serikat · 1893","c":"ray","lv":1,"bpm":100,"m":3,"pk":1,"key":2,"d":"Melodi “Good Morning to All” yang kini dinyanyikan di hampir setiap ulang tahun.","L":[["5,_. 5,__ 6, 5, 1 7,-","Happy birthday to you"],["5,_. 5,__ 6, 5, 2 1-","Happy birthday to you"],["5,_. 5,__ 5 3 1 7, 6,-","Happy birthday, dear friend"],["4_. 4__ 3 1 2 1--","Happy birthday to you"]]},
+{"id":"jingle","t":"Jingle Bells","r":"Amerika Serikat · 1857","c":"ray","lv":2,"bpm":132,"m":4,"pk":0,"key":0,"d":"Lagu kereta salju karya James Lord Pierpont yang kini identik dengan Natal.","L":[["5, 3 2 1 5,-- 5,_ 5,_","Dashing through the snow in a"],["5, 3 2 1 6,---","one-horse open sleigh,"],["6, 4 3 2 7,---","o’er the fields we go,"],["5 5 4 2 3---","laughing all the way."],["5, 3 2 1 5,---","Bells on bobtail ring,"],["5, 3 2 1 6,-- 6,","making spirits bright. What"],["6, 4 3 2 5 5 5 5","fun it is to ride and sing a"],["6 5 4 2 1---","sleighing song tonight!"],["3 3 3- 3 3 3-","Jingle bells, jingle bells,"],["3 5 1. 2_ 3---","jingle all the way!"],["4 4 4. 4_ 4 3 3 3_ 3_","Oh, what fun it is to ride in a"],["3 2 2 3 2- 5-","one-horse open sleigh, hey!"],["3 3 3- 3 3 3-","Jingle bells, jingle bells,"],["3 5 1. 2_ 3---","jingle all the way!"],["4 4 4. 4_ 4 3 3 3_ 3_","Oh, what fun it is to ride in a"],["5 5 4 2 1---","one-horse open sleigh!"]]},
+{"id":"silent","t":"Silent Night","r":"Austria · Franz Gruber, 1818","c":"ray","lv":2,"bpm":144,"m":6,"pk":0,"key":-2,"d":"“Stille Nacht” pertama kali dinyanyikan di Oberndorf dengan iringan gitar.","L":[["5. 6_ 5 3-- 5. 6_ 5 3--","Silent night, holy night,"],["2'- 2' 7-- 1'- 1' 5--","all is calm, all is bright"],["6- 6 1'. 7_ 6 5. 6_ 5 3--","’round yon virgin mother and child."],["6- 6 1'. 7_ 6 5. 6_ 5 3--","Holy infant so tender and mild,"],["2'- 2' 4'. 2'_ 7 1'-- 3'--","sleep in heavenly peace,"],["1'. 5_ 3 5. 4_ 2 1-----","sleep in heavenly peace."]]},
+{"id":"wewish","t":"We Wish You a Merry Christmas","r":"Inggris · lagu rakyat","c":"ray","lv":2,"bpm":132,"m":3,"pk":1,"key":-5,"d":"Lagu carol dari West Country Inggris, dinyanyikan dari rumah ke rumah.","L":[["5 1' 1'_ 2'_ 1'_ 7_ 6 4 6","We wish you a merry Christmas, we"],["2' 2'_ 3'_ 2'_ 1'_ 7 5 7","wish you a merry Christmas, we"],["3' 3'_ 4'_ 3'_ 2'_ 1' 6 5_ 5_","wish you a merry Christmas and a"],["6 2' 7 1'- 5","happy New Year! Good"],["1' 1' 1' 7- 7","tidings we bring to"],["1' 7 6 5- 2'","you and your kin. Good"],["3' 2' 1' 5' 5 5_ 5_","tidings for Christmas and a"],["6 2' 7 1'--","happy New Year!"]]},
+{"id":"deck","t":"Deck the Halls","r":"Wales · abad ke-16","c":"ray","lv":2,"bpm":120,"m":4,"pk":0,"key":0,"d":"Melodi Wales “Nos Galan” dengan seruan fa-la-la yang riang.","L":[["5. 4_ 3 2 1 2 3 1","Deck the halls with boughs of holly,"],["2_ 3_ 4_ 2_ 3. 2_ 1 7, 1-","fa-la-la-la-la, la-la-la-la."],["5. 4_ 3 2 1 2 3 1","’Tis the season to be jolly,"],["2_ 3_ 4_ 2_ 3. 2_ 1 7, 1-","fa-la-la-la-la, la-la-la-la."],["2. 3_ 4 2 3. 4_ 5 2","Don we now our gay apparel,"],["3_ 4_ 5 6_ 7_ 1' 7 6 5-","fa-la-la, la-la-la, la-la-la."],["5. 4_ 3 2 1 2 3 1","Troll the ancient Yuletide carol,"],["6_ 6_ 6_ 6_ 5. 4_ 3 2 1-","fa-la-la-la-la, la-la-la-la."]]},
+{"id":"wenceslas","t":"Good King Wenceslas","r":"Melodi abad ke-13 · lirik 1853","c":"ray","lv":1,"bpm":108,"m":4,"pk":0,"key":0,"d":"Melodi musim semi “Tempus adest floridum” yang diberi lirik tentang raja dermawan.","L":[["1 1 1 2 1 1 5,-","Good King Wenceslas looked out"],["6, 5, 6, 7, 1- 1-","on the Feast of Stephen,"],["1 1 1 2 1 1 5,-","when the snow lay round about,"],["6, 5, 6, 7, 1- 1-","deep and crisp and even."],["5 4 3 2 3 2 1-","Brightly shone the moon that night,"],["6, 5, 6, 7, 1- 1-","though the frost was cruel,"],["5, 5, 6, 7, 1 1 2-","when a poor man came in sight,"],["5 4 3 2 1- 4- 1---","gath’ring winter fuel."]]},
+{"id":"noel","t":"The First Noel","r":"Inggris · 1823","c":"ray","lv":2,"bpm":120,"m":3,"pk":1,"key":0,"d":"Carol Inggris lama yang refrainnya mengulang “Noel” empat kali.","L":[["3_ 2_ 1. 2_ 3_ 4_ 5- 6_ 7_ 1' 7 6","The first Noel the angel did say"],["5- 6_ 7_ 1' 7 6 5 6 7 1' 5 4 3- 3_ 2_","was to certain poor shepherds in fields as they lay; in"],["1. 2_ 3_ 4_ 5- 6_ 7_ 1' 7 6","fields where they lay keeping their sheep,"],["5- 6_ 7_ 1' 7 6 5 6 7 1' 5 4 3- 3_ 2_","on a cold winter’s night that was so deep. No-"],["1. 2_ 3_ 4_ 5- 1'_ 7_ 6- 6 5--","el, Noel, Noel, Noel,"],["1' 7 6 5 6 7 1' 5 4 3--","born is the King of Israel."]]},
+{"id":"auldlang","t":"Auld Lang Syne","r":"Skotlandia · Robert Burns, 1788","c":"ray","lv":2,"bpm":96,"m":4,"pk":1,"key":0,"d":"Dinyanyikan saat pergantian tahun untuk mengenang sahabat lama.","L":[["5, 1. 1_ 1 3 2. 1_ 2 3","Should auld acquaintance be forgot"],["1. 1_ 3 5 6-- 6","and never brought to mind? Should"],["5. 3_ 3 1 2. 1_ 2 3","auld acquaintance be forgot"],["1. 6,_ 6, 5, 1-- 6","and days of auld lang syne? For"],["5. 3_ 3 1 2. 1_ 2 6","auld lang syne, my dear, for"],["5. 3_ 3 5 6-- 1'","auld lang syne, we’ll tak’ a"],["5. 3_ 3 1 2. 1_ 2 3","cup o’ kindness yet, for"],["1. 6,_ 6, 5, 1---","auld lang syne."]]},
+{"id":"joyworld","t":"Joy to the World","r":"Inggris dan Amerika · 1719 dan 1839","c":"ray","lv":3,"bpm":80,"m":2,"pk":0,"key":2,"d":"Lirik Isaac Watts pada melodi “Antioch” susunan Lowell Mason. Ada deret nada cepat di “and heaven and nature sing”.","L":[["1' 7_. 6__ 5. 4_ 3 2 1. 5_","Joy to the world! The Lord is come; let"],["6. 6_ 7. 7_ 1'. 1'_","earth receive her King; let"],["1'_ 7_ 6_ 5_ 5_. 4__ 3_ 1'_","every heart prepare Him room, and"],["1'_ 7_ 6_ 5_ 5_. 4__ 3_ 3_","heaven and nature sing, and"],["3_ 3_ 3_ 3__ 4__ 5. 4__ 3__","heaven and nature sing, and"],["2_ 2_ 2_ 2__ 3__ 4. 3__ 2__","heaven and nature sing, and"],["1_ 1' 6_ 5_. 4__ 3_ 4_ 3 2 1-","heaven, and heaven and nature sing."]]},
+{"id":"sakura","t":"Sakura Sakura","r":"Jepang · lagu rakyat","c":"rak","lv":2,"bpm":72,"m":4,"pk":0,"key":0,"d":"Tangga nadanya pentatonis, terdengar akrab di bilah gamelan.","L":[["6 6 7- 6 6 7-","Sakura, sakura"],["6 7 1' 7 6 7_ 6_ 4-","Yayoi no sora wa"],["3 1 3 4 3 3_ 1_ 7,-","Miwatasu kagiri"],["6 7 1' 7 6 7_ 6_ 4-","Kasumi ka kumo ka"],["3 1 3 4 3 3_ 1_ 7,-","Nioi zo izuru"],["6 6 7- 6 6 7-","Iza ya, iza ya"],["3 4 7_ 6_ 4 3---","Mi ni yukan"]]},
+{"id":"koro","t":"Korobeiniki","r":"Rusia · lagu rakyat abad ke-19","c":"rak","lv":3,"bpm":140,"m":4,"pk":0,"key":0,"d":"Lagu rakyat yang dikenal dunia sebagai musik gim Tetris.","L":[["3 7,_ 1_ 2 1_ 7,_ 6, 6,_ 1_ 3 2_ 1_",""],["7,. 1_ 2 3 1 6, 6,-",""],["0_ 2 4_ 6 5_ 4_ 3. 1_ 3 2_ 1_",""],["7, 7,_ 1_ 2 3 1 6, 6, 0",""],["3 7,_ 1_ 2 1_ 7,_ 6, 6,_ 1_ 3 2_ 1_",""],["7,. 1_ 2 3 1 6, 6,-",""],["0_ 2 4_ 6 5_ 4_ 3. 1_ 3 2_ 1_",""],["7, 7,_ 1_ 2 3 1 6, 6, 0",""]]},
+{"id":"grace","t":"Amazing Grace","r":"Amerika Serikat · melodi 1829","c":"rak","lv":1,"bpm":80,"m":3,"pk":1,"key":0,"d":"Lirik John Newton (1779) pada melodi “New Britain”, salah satu lagu paling sering dinyanyikan di dunia.","L":[["5, 1- 3_ 1_ 3- 2 1- 6, 5,- 5,","Amazing grace! How sweet the sound that"],["1- 3_ 1_ 3- 2 5-- 5- 3","saved a wretch like me! I once"],["5- 3_ 1_ 3- 2 1- 6, 5,- 5,","was lost, but now am found, was"],["1- 3_ 1_ 3- 2 1--","blind, but now I see."]]},
+{"id":"saints","t":"When the Saints Go Marching In","r":"Amerika Serikat · spiritual","c":"rak","lv":1,"bpm":132,"m":4,"pk":0,"key":0,"d":"Lagu spiritual yang jadi andalan band jazz New Orleans.","L":[["0 1 3 4 5---","Oh, when the saints"],["0 1 3 4 5---","go marching in,"],["0 1 3 4 5- 3- 1- 3- 2---","oh, when the saints go marching in,"],["0 3 3 2 1-- 1 3- 5 5 4---","oh Lord, I want to be in that number"],["0 3 4 5- 3- 1- 2- 1----","when the saints go marching in."]]},
+{"id":"auralee","t":"Aura Lee","r":"Amerika Serikat · 1861","c":"rak","lv":1,"bpm":92,"m":4,"pk":0,"key":0,"d":"Balada Perang Saudara Amerika yang melodinya kelak dipakai ulang di banyak lagu pop.","L":[["5, 1 7, 1 2 6, 2- 1 7, 6, 7, 1---","As the blackbird in the spring, ’neath the willow tree,"],["5, 1 7, 1 2 6, 2- 1 7, 6, 7, 1---","sat and piped, I heard him sing, sing of Aura Lee."],["3 3 3- 3 3 3- 3 2 1 2 3---","Aura Lee, Aura Lee, maid of golden hair,"],["3 3 4 3 2 6, 2- 1 7, 6, 7, 1---","sunshine came along with thee, and swallows in the air."]]},
+{"id":"bonnie","t":"My Bonnie Lies over the Ocean","r":"Skotlandia · 1881","c":"rak","lv":2,"bpm":132,"m":3,"pk":1,"key":0,"d":"Lagu rakyat Skotlandia tentang kekasih yang berada di seberang lautan.","L":[["5 3' 2' 1' 2' 1' 6 5 3--- 5","My Bonnie lies over the ocean, my"],["3' 2' 1' 1' 7 1' 2'---- 5","Bonnie lies over the sea. My"],["3' 2' 1' 2' 1' 6 5 3--- 5","Bonnie lies over the ocean, oh"],["6 2' 1' 7 6 7 1'-----","bring back my Bonnie to me."]]},
+{"id":"clementine","t":"Oh My Darling, Clementine","r":"Amerika Serikat · 1884","c":"rak","lv":2,"bpm":104,"m":3,"pk":1,"key":0,"d":"Balada jenaka dari masa demam emas California.","L":[["1_. 1__ 1 5, 3_. 3__ 3 1 1_. 3__","In a cavern, in a canyon, ex-"],["5 5 4_ 3_ 2- 2_. 3__","cavating for a mine, dwelt a"],["4 4 3_. 2__ 3 1 1_. 3__","miner forty-niner and his"],["2 5, 7,_ 2_ 1- 1_. 1__","daughter Clementine. Oh my"],["1 5, 3_. 3__ 3 1 1_. 3__","darling, oh my darling, oh my"],["5 5 4_ 3_ 2- 2_. 3__","darling Clementine! Thou art"],["4 4 3_. 2__ 3 1 1_. 3__","lost and gone forever, dreadful"],["2 5, 7,_ 2_ 1--","sorry, Clementine."]]},
+{"id":"susanna","t":"Oh! Susanna","r":"Amerika Serikat · Stephen Foster, 1848","c":"rak","lv":2,"bpm":120,"m":4,"pk":1,"key":0,"d":"Salah satu lagu pop pertama Amerika, populer di masa demam emas.","L":[["1_ 2_ 3 5 5. 6_ 5 3 1. 2_ 3 3 2 1 2-- 1_ 2_","I come from Alabama with a banjo on my knee, I’m"],["3 5 5. 6_ 5 3 1. 2_ 3 3 2 2 1---","going to Louisiana, my true love for to see."],["4- 4- 6 6--","Oh! Susanna,"],["5 5 3 1 2-- 1_ 2_","oh, don’t you cry for me, for I"],["3 5 5. 6_ 5 3 1. 2_ 3 3 2 2 1---","come from Alabama with my banjo on my knee."]]},
+{"id":"camptown","t":"Camptown Races","r":"Amerika Serikat · Stephen Foster, 1850","c":"rak","lv":1,"bpm":132,"m":4,"pk":0,"key":0,"d":"Lagu pacuan kuda dengan seruan “doo-dah” yang mudah diikuti. Bagian refrain perkiraan.","L":[["5 5 3 5 6 5 3-","The Camptown ladies sing this song,"],["3 2-- 3 2--","doo-dah! doo-dah!"],["5 5 3 5 6 5 3-","The Camptown racetrack’s five miles long,"],["2- 3 2 1---","oh, doo-dah day!"],["1. 1_ 3 5 1'---","Goin’ to run all night,"],["6. 6_ 1' 6 5---","goin’ to run all day,"],["5 5 3 3 5 5 3 3","I’ll bet my money on the bobtail nag,"],["2 2 3 2 1---","somebody bet on the bay."]]},
+{"id":"swanee","t":"Old Folks at Home (Swanee River)","r":"Amerika Serikat · Stephen Foster, 1851","c":"rak","lv":2,"bpm":84,"m":4,"pk":0,"key":0,"d":"Lagu rindu kampung halaman yang loncatan nadanya khas pada kata “Swanee”.","L":[["3. 2_ 1 3 2 1 1' 6 1'---","Way down upon the Swanee River,"],["5- 3 1 2---","far, far away,"],["3. 2_ 1 3 2 1 1' 6 1'---","there’s where my heart is turning ever,"],["5 3 1 2. 2_ 1--","there’s where the old folks stay."],["3. 2_ 1 3 2 1 1' 6 1'---","All the world is sad and dreary"],["5- 3 1 2---","everywhere I roam,"],["3. 2_ 1 3 2 1 1' 6 1'---","oh, how my heart grows weary,"],["5 3 1 2. 2_ 1--","far from the old folks at home."]]},
+{"id":"cucaracha","t":"La Cucaracha","r":"Meksiko · lagu rakyat","c":"rak","lv":2,"bpm":132,"m":4,"pk":0,"key":0,"d":"Lagu rakyat Meksiko tentang kecoak yang tak bisa berjalan lagi.","L":[["1_ 1_ 1_ 4. 6 1_ 1_ 1_ 4. 6","La cucaracha, la cucaracha,"],["4 4 3 3 2 2 1-","ya no puede caminar,"],["1_ 1_ 1_ 3. 5 1_ 1_ 1_ 3. 5","porque no tiene, porque le falta"],["1' 2' 1' 7 6 5 4-","las dos patitas de atrás."]],"x":2},
+{"id":"molihua","t":"Mo Li Hua (Bunga Melati)","r":"Tiongkok · lagu rakyat Jiangsu","c":"rak","lv":2,"bpm":76,"m":4,"pk":0,"key":2,"d":"Lagu rakyat abad ke-18 yang juga dikutip Puccini dalam opera Turandot. Nadanya pentatonis seperti slendro.","L":[["3 3_ 5_ 6_ 1'_ 1'_ 6_ 5 5_ 6_ 5-","Hǎo yì duǒ mòlìhuā"],["3 3_ 5_ 6_ 1'_ 1'_ 6_ 5 5_ 6_ 5-","Hǎo yì duǒ mòlìhuā"],["5 5 5 3_ 5_ 6 6 5-","Mǎn yuán huā kāi"],["3 2_ 3_ 5 3_ 2_ 1 1_ 2_ 1-","xiāng yě xiāng bù guò tā"],["3_ 2_ 1_ 3_ 2 3_ 5_ 6_ 1'_ 5--","Wǒ yǒu xīn cǎi yì duǒ dài"],["2 3_ 5_ 2_ 3_ 1_ 6,_ 5,-- 0","yòu pà kàn huā de rén ér mà"],["6,_ 1_ 2_ 3_ 1_ 2_ 1_ 6,_ 5,---",""]]},
+{"id":"michael","t":"Michael, Row the Boat Ashore","r":"Amerika Serikat · spiritual, 1860-an","c":"rak","lv":1,"bpm":100,"m":4,"pk":0,"key":0,"d":"Lagu spiritual dari Kepulauan Laut di pesisir Carolina Selatan.","L":[["1 3 5. 3_ 5 6 5-","Michael, row the boat ashore,"],["3 5 6- 5---","Hallelujah!"],["3 5 5. 3_ 4 3 2-","Michael, row the boat ashore,"],["1 2 3- 2 1--","Hallelujah!"],["1 3 5. 3_ 5 6 5-","Sister, help to trim the sail,"],["3 5 6- 5---","Hallelujah!"],["3 5 5. 3_ 4 3 2-","Sister, help to trim the sail,"],["1 2 3- 2 1--","Hallelujah!"]]},
+{"id":"wearing","t":"The Wearing of the Green","r":"Irlandia · balada 1798","c":"rak","lv":2,"bpm":76,"m":4,"pk":1,"key":-5,"d":"Balada jalanan Irlandia dari masa pemberontakan 1798.","L":[["1--__ 2__ 3_ 3_ 3--__ 2__ 3__ 5--__ 5--__ 3__ 3_ 2_ 2--__ 1__ 2 3_ 5_",""],["6_ 4--__ 7__ 6_ 5--__ 1__ 2_ 1_ 1--__ 1__ 1 1--__ 2__ 3_ 3_",""],["3--__ 2__ 3__ 5--__ 5--__ 3__ 3_ 2_ 2--__ 1__ 2 3_ 5_ 6_ 4--__ 7__ 6_ 5--__ 1__ 2_ 1_ 1--__ 1__",""],["1 1'--__ 7__ 6_ 6_ 5_ 3_ 5_ 5_ 1_ 2_ 3_ 4_ 3--__ 2__",""],["3 1'--__ 7__ 6_ 6_ 5_ 3_ 5_ 5_ 1_ 3_ 2_ 1_ 7,_ 6,_",""],["5, 1_ 2_ 3_ 3_ 3--__ 2__ 3__ 5--__ 5--__ 3__ 3_ 2_ 2--__ 1__",""],["2 3_ 5_ 6_ 4--__ 7__ 6_ 5--__ 1__ 2_ 1_ 1--__ 1__ 1",""]]},
+{"id":"molly","t":"Sweet Molly Malone","r":"Irlandia · O’Neill, 1903","c":"rak","lv":1,"bpm":96,"m":3,"pk":1,"key":-5,"d":"Lagu tentang penjual kerang di jalanan Dublin.","L":[["5, 1 1 1 1_ 3--_ 1 2 2 2 2_ 4--_ 4",""],["3 5 5 5 3 1 7, 2 2 2- 5,",""],["1--_ 1_ 1 1_ 3--_ 1 2 2 2 2_ 4--_ 2",""],["3_ 5--_ 1 3_ 5--_ 7, 2--_ 1_ 1 1-",""]]},
+{"id":"ode","t":"Ode to Joy","r":"Jerman · Beethoven, 1824","c":"kla","lv":2,"bpm":112,"m":4,"pk":0,"key":0,"d":"Tema “Freude” dari Simfoni No. 9 Beethoven.","L":[["3 3 4 5 5 4 3 2","Freude, schöner Götterfunken"],["1 1 2 3 3. 2_ 2-","Tochter aus Elysium"],["3 3 4 5 5 4 3 2","Wir betreten feuertrunken"],["1 1 2 3 2. 1_ 1-","Himmlische, dein Heiligtum!"],["2 2 3 1 2 3_ 4_ 3 1","Deine Zauber binden wieder"],["2 3_ 4_ 3 2 1 2 5,-","Was die Mode streng geteilt"],["3 3 4 5 5 4 3 2","Alle Menschen werden Brüder"],["1 1 2 3 2. 1_ 1-","Wo dein sanfter Flügel weilt"]]},
+{"id":"canon","t":"Canon in D","r":"Jerman · Johann Pachelbel, sekitar 1680","c":"kla","lv":2,"bpm":92,"m":4,"pk":0,"key":2,"d":"Kanon yang berputar di atas delapan nada bas berulang, mirip gongan yang terus berputar.","L":[["3'- 2'- 1'- 7-",""],["6- 5- 6- 7-",""],["1'- 7- 6- 5-",""],["4- 3- 4- 2-",""],["1 3 5 4 3 1 3 2",""],["1 6, 1 5 4 6 5 4",""],["3 1 2 7 1' 3' 5' 5",""],["6 4 5 3 1 1' 1' 7",""],["1'---",""]]},
+{"id":"largo","t":"Going Home (Largo)","r":"Ceko · Antonín Dvořák, 1893","c":"kla","lv":1,"bpm":60,"m":4,"pk":0,"key":1,"d":"Tema Largo dari Simfoni “Dari Dunia Baru”; lirik “Goin’ Home” ditulis muridnya pada 1922.","L":[["3. 5_ 5- 3. 2_ 1-","Goin’ home, goin’ home,"],["2. 3_ 5. 3_ 2---","I’m a-goin’ home;"],["3. 5_ 5- 3. 2_ 1-","quiet-like, some still day,"],["2. 3_ 2. 1_ 1---","I’m jes’ goin’ home."]],"x":2},
+{"id":"bridal","t":"Bridal Chorus","r":"Jerman · Richard Wagner, 1850","c":"kla","lv":1,"bpm":76,"m":4,"pk":1,"key":-2,"d":"Paduan suara pengantin dari opera Lohengrin, iringan klasik saat pengantin masuk.","L":[["5, 1. 1_ 1-","Treulich geführt"],["5, 2 7, 1--- 5,","ziehet dahin,"],["1 4. 4_ 3 2 1 7, 1 2-- 5,","wo euch der Segen der Liebe bewahr’!"],["1. 1_ 1- 5, 2 7, 1----","Siegreicher Mut, Minnegewinn"]]},
+{"id":"minuet","t":"Minuet in G","r":"Jerman · Christian Petzold, 1725","c":"kla","lv":2,"bpm":120,"m":3,"pk":0,"key":-5,"d":"Dari buku musik Anna Magdalena Bach; dulu dikira karya J. S. Bach.","L":[["5 1_ 2_ 3_ 4_ 5 1 1",""],["6 4_ 5_ 6_ 7_ 1' 1 1",""],["4 5_ 4_ 3_ 2_ 3 4_ 3_ 2_ 1_",""],["7, 1_ 2_ 3_ 1_ 2--",""],["5 1_ 2_ 3_ 4_ 5 1 1",""],["6 4_ 5_ 6_ 7_ 1' 1 1",""],["4 5_ 4_ 3_ 2_ 3 4_ 3_ 2_ 1_",""],["2 3_ 2_ 1_ 7,_ 1--",""]]},
+{"id":"nacht","t":"Eine kleine Nachtmusik","r":"Austria · W. A. Mozart, 1787","c":"kla","lv":2,"bpm":120,"m":4,"pk":0,"key":-5,"d":"Pembuka serenade Mozart yang langsung dikenali dari nada-nada patahnya.","L":[["1 0_ 5,_ 1 0_ 5,_ 1_ 5,_ 1_ 3_ 5-",""],["4 0_ 2_ 4 0_ 2_ 4_ 2_ 7,_ 2_ 5,-",""],["1 0_ 5,_ 1 0_ 5,_ 1_ 5,_ 1_ 3_ 5-",""],["4 0_ 2_ 4 0_ 2_ 4_ 2_ 7,_ 2_ 5,-",""],["1---",""]]},
+{"id":"brahms","t":"Wiegenlied (Lullaby)","r":"Jerman · Johannes Brahms, 1868","c":"kla","lv":1,"bpm":84,"m":3,"pk":1,"key":0,"d":"Lagu nina bobo Brahms, “Guten Abend, gut’ Nacht”.","L":[["3_ 3_ 5- 3_ 3_ 5- 3_ 5_","Guten Abend, gut’ Nacht,"],["1' 7. 6_ 6 5 2_ 3_","mit Rosen bedacht,"],["4 2 2_ 3_ 4- 2_ 4_","mit Näglein besteckt,"],["7_ 6_ 5 7 1'- 1_ 1_","schlupf unter die Deck."],["1'- 6_ 4_ 5- 3_ 1_ 4 5 6 5- 1_ 1_","Morgen früh, wenn Gott will,"],["1'- 6_ 4_ 5- 3_ 1_ 4 3 2 1--","wirst du wieder geweckt."]]},
+{"id":"morning","t":"Morning Mood","r":"Norwegia · Edvard Grieg, 1875","c":"kla","lv":2,"bpm":150,"m":6,"pk":0,"key":4,"d":"Suasana fajar dari musik Peer Gynt. Melodinya pentatonis, jadi terdengar akrab di bilah gamelan.","L":[["5- 3 2- 1 2- 3 5- 3",""],["2- 1 2- 3 2- 3 5- 3",""],["5- 6 3- 6 5- 3 2- 1",""],["5- 3 2- 1 2- 3 5- 3",""],["2- 1 2- 3 2- 3 5- 3",""],["5- 6 3- 6 5- 3 2- 1",""],["1-----",""]]},
+{"id":"cancan","t":"Galop Infernal (Can-can)","r":"Prancis · Jacques Offenbach, 1858","c":"kla","lv":3,"bpm":76,"m":4,"pk":0,"key":0,"d":"Galop dari operet Orphée aux enfers yang jadi musik tari can-can. Cepat dan rapat.","L":[["1 2__ 4__ 3__ 2__ 5_ 5_ 5__ 6__ 3__ 4__",""],["2_ 2_ 2__ 4__ 3__ 2__ 1__ 1'__ 7__ 6__ 5__ 4__ 3__ 2__",""],["1 2__ 4__ 3__ 2__ 5_ 5_ 5__ 6__ 3__ 4__",""],["2_ 2_ 2__ 4__ 3__ 2__ 1__ 5__ 2__ 3__ 1",""]],"x":2},
+{"id":"prelude","t":"Prelude in C (BWV 846)","r":"Jerman · J. S. Bach, 1722","c":"kla","lv":3,"bpm":60,"m":4,"pk":0,"key":0,"d":"Empat birama pembuka Prelude No. 1 dari Das wohltemperierte Klavier. Pola arpeggionya mirip imbal gamelan.","L":[["1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__ 1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__",""],["1__ 2__ 6__ 2'__ 4'__ 6__ 2'__ 4'__ 1__ 2__ 6__ 2'__ 4'__ 6__ 2'__ 4'__",""],["7,__ 2__ 5__ 2'__ 4'__ 5__ 2'__ 4'__ 7,__ 2__ 5__ 2'__ 4'__ 5__ 2'__ 4'__",""],["1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__ 1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__",""],["1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__ 1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__",""],["1__ 2__ 6__ 2'__ 4'__ 6__ 2'__ 4'__ 1__ 2__ 6__ 2'__ 4'__ 6__ 2'__ 4'__",""],["7,__ 2__ 5__ 2'__ 4'__ 5__ 2'__ 4'__ 7,__ 2__ 5__ 2'__ 4'__ 5__ 2'__ 4'__",""],["1__ 3__ 5__ 1'__ 3'__ 5__ 1'__ 3'__ 1'---",""]]},
+{"id":"fannypower","t":"Planxty Fanny Power","r":"Irlandia · Turlough O’Carolan, sekitar 1700","c":"kla","lv":2,"bpm":168,"m":6,"pk":0,"key":-3,"d":"Lagu harpa karya O’Carolan, pemain harpa buta paling terkenal di Irlandia.","L":[["1- 5, 1 2 3 3 1 6, 5, 6, 5, 1 4 3 2 1 3",""],["4 5 2 2- 1 7, 6, 5, 5, 6, 7, 1-- 1- 0 1- 5, 1 2 3",""],["3 1 6, 5, 6, 5, 1 4 3 2 1 3 4 5 2 2- 1",""],["7, 6, 5, 5, 6, 7, 1-- 1- 0 5 3_ 4_ 5 5 3_ 4_ 5",""],["1- 1 1- 1 6 4_ 5_ 6 6 4_ 5_ 6 2- 2 2- 2",""],["3 4 5 6 7 1' 7 1' 2' 5 6 5 3 2 1 2 3 2",""],["1-- 1- 0",""]]},
+{"id":"soldiersjoy","t":"Soldier's Joy","r":"Skotlandia · Aird, 1782","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":2,"d":"Reel tua yang jadi lagu wajib pemain biola, dari Skotlandia sampai Appalachia.","L":[["3_ 4_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 5 1'- 7_ 6_",""],["5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 4 2- 3_ 4_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_",""],["5 1'- 3'_ 4'_ 5'_ 3'_ 1'_ 3'_ 4'_ 2'_ 7_ 2'_ 1' 1'- 3_ 4_",""],["5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 5 1'- 7_ 6_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_",""],["4 2- 3_ 4_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 5 1'- 3'_ 4'_",""],["5'_ 3'_ 1'_ 3'_ 4'_ 2'_ 7_ 2'_ 1' 1'- 2' 3'_ 2'_ 3'_ 4'_ 3'_ 5'_ 4'_ 3'_",""],["2'_ 1'_ 7_ 1'_ 2'_ 3'_ 4'_ 2'_ 3'_ 2'_ 3'_ 4'_ 3'_ 5'_ 4'_ 3'_",""],["2'_ 1'_ 7_ 6_ 5 5 3'_ 2'_ 3'_ 4'_ 3'_ 5'_ 4'_ 3'_",""],["2'_ 1'_ 7_ 1'_ 2'_ 3'_ 4'_ 2'_ 5'_ 3'_ 1'_ 3'_ 4'_ 2'_ 7_ 2'_",""],["1' 1'- 3_ 4_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 5 1'- 7_ 6_",""],["5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 4 2- 3_ 4_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_",""],["5 1'- 3'_ 4'_ 5'_ 3'_ 1'_ 3'_ 4'_ 2'_ 7_ 2'_ 1' 1'- 3_ 4_",""],["5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 5 1'- 7_ 6_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_",""],["4 2- 3_ 4_ 5_ 3_ 1_ 3_ 5_ 3_ 1_ 3_ 5 1'- 3'_ 4'_",""],["5'_ 3'_ 1'_ 3'_ 4'_ 2'_ 7_ 2'_ 1' 1'- 2' 3'_ 2'_ 3'_ 4'_ 3'_ 5'_ 4'_ 3'_",""],["2'_ 1'_ 7_ 1'_ 2'_ 3'_ 4'_ 2'_ 3'_ 2'_ 3'_ 4'_ 3'_ 5'_ 4'_ 3'_",""],["2'_ 1'_ 7_ 6_ 5 5 3'_ 2'_ 3'_ 4'_ 3'_ 5'_ 4'_ 3'_",""],["2'_ 1'_ 7_ 1'_ 2'_ 3'_ 4'_ 2'_ 5'_ 3'_ 1'_ 3'_ 4'_ 2'_ 7_ 2'_",""],["1' 1'-",""]]},
+{"id":"arkansas","t":"Arkansas Traveler","r":"Amerika Serikat · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":2,"d":"Tune biola Amerika yang melompat-lompat di nada rendah dan tinggi.","L":[["0_ 5,__ 7,__ 1__ 3__ 2__ 1__ 6,_ 6,_ 5,_ 5,_ 1 2__ 2__ 2_ 3__ 3__ 3_",""],["1__ 3__ 2__ 1__ 6,_ 5,_ 1__ 3__ 2__ 1__ 6,_ 6,_ 5,_ 5,_ 1",""],["1'__ 7__ 1'__ 5__ 6__ 1'__ 5__ 4__ 3__ 2__ 1__ 7,__ 1_ 0_ 5,__ 7,__ 1__ 3__ 2__ 1__ 6,_",""],["6,_ 5,_ 5,_ 1 2__ 2__ 2_ 3__ 3__ 3_ 1__ 3__ 2__ 1__ 6,_",""],["5,_ 1__ 3__ 2__ 1__ 6,_ 6,_ 5,_ 5,_ 1 1'__ 7__ 1'__ 5__ 6__ 1'__",""],["5__ 4__ 3__ 2__ 1__ 7,__ 1_ 0_ 5'__ 4'__ 3'__ 5'__ 4'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__",""],["7__ 5__ 1'__ 7__ 1'__ 3'__ 2'__ 1'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'_",""],["3'__ 4'__ 5'__ 4'__ 3'__ 5'__ 4'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__",""],["7__ 5__ 1'__ 7__ 1'__ 5__ 6__ 1'__ 5__ 4__ 3__ 2__ 1__ 7,__ 1 5,__ 7,__ 1__ 3__ 2__ 1__",""],["6,_ 6,_ 5,_ 5,_ 1 2__ 2__ 2_ 3__ 3__ 3_ 1__ 3__ 2__ 1__",""],["6,_ 5,_ 1__ 3__ 2__ 1__ 6,_ 6,_ 5,_ 5,_ 1 1'__ 7__ 1'__ 5__",""],["6__ 1'__ 5__ 4__ 3__ 2__ 1__ 7,__ 1_ 0_ 5,__ 7,__ 1__ 3__ 2__ 1__ 6,_ 6,_ 5,_",""],["5,_ 1 2__ 2__ 2_ 3__ 3__ 3_ 1__ 3__ 2__ 1__ 6,_ 5,_ 1__ 3__",""],["2__ 1__ 6,_ 6,_ 5,_ 5,_ 1 1'__ 7__ 1'__ 5__ 6__ 1'__ 5__ 4__ 3__ 2__",""],["1__ 7,__ 1_ 0_ 5'__ 4'__ 3'__ 5'__ 4'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__ 7__ 5__ 1'__ 7__",""],["1'__ 3'__ 2'__ 1'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'_ 3'__ 4'__ 5'__ 4'__",""],["3'__ 5'__ 4'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__ 7__ 5__ 1'__ 7__",""],["1'__ 5__ 6__ 1'__ 5__ 4__ 3__ 2__ 1__ 7,__ 1",""]]},
+{"id":"masonsapron2","t":"The Mason's Apron","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":-3,"d":"Reel yang terkenal sebagai ajang pamer kecepatan.","L":[["5_ 4_ 3--__ 1__ 1_ 1_ 1_ 2_ 1_ 6,_ 5,_ 6,_ 1_ 3_ 4_ 3_ 2_ 1_",""],["4--__ 2__ 2_ 2_ 2_ 3_ 2_ 1_ 2_ 3_ 4_ 5_ 6_ 5_ 6_ 7_",""],["1'--__ 1__ 1_ 1_ 1_ 2_ 1_ 6,_ 5,_ 6,_ 1_ 3_ 4_ 3_ 2_ 1_",""],["2_ 3_ 4_ 5_ 6_ 5_ 6_ 1'_ 1_ 1_ 3_ 2_ 1 5",""],["3_ 1_ 5_ 1_ 6_ 1_ 5_ 1_ 3_ 1_ 5_ 1_ 6_ 5_ 4_ 3_",""],["4_ 2_ 6_ 2_ 2'_ 2_ 6_ 2_ 4_ 5_ 6_ 7_ 1'_ 6_ 5_ 4_",""],["3_ 1_ 5_ 1_ 6_ 1_ 5_ 1_ 5,_ 6,_ 1_ 3_ 4_ 3_ 2_ 1_",""],["2_ 3_ 4_ 5_ 6_ 5_ 6_ 1'_ 1_ 1_ 3_ 2_ 1",""]]},
+{"id":"flowersedin","t":"Flowers of Edinburgh","r":"Skotlandia · Ryan, 1883","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":-5,"d":"Reel Skotlandia dari pertengahan abad ke-18.","L":[["1_ 6,_ 5, 5,_ 7,_ 1 1_ 2_ 3_ 1_ 3_ 5_ 4_ 3_ 2_ 1_",""],["1_ 7,_ 6,_ 5,_ 5,_ 6,_ 7,_ 1_ 2_ 7,_ 3_ 1_ 6, 1_ 6,_",""],["5, 5,_ 7,_ 1 2_ 4_ 3_ 1_ 3_ 5_ 6_ 7_ 1'_ 6_",""],["5_ 4_ 3_ 2_ 1_ 7,_ 1_ 2_ 3 1 1 1_ 6,_ 5, 5,_ 7,_ 1 1_ 2_",""],["3_ 1_ 3_ 5_ 4_ 3_ 2_ 1_ 1_ 7,_ 6,_ 5,_ 5,_ 6,_ 7,_ 1_",""],["2_ 7,_ 3_ 1_ 6, 1_ 6,_ 5, 5,_ 7,_ 1 2_ 4_ 3_ 1_ 3_ 5_ 6_ 7_ 1'_ 6_",""],["5_ 4_ 3_ 2_ 1_ 7,_ 1_ 2_ 3 1 1 5 1' 1' 1'_ 3'_ 2'_ 1'_",""],["7_ 6_ 7_ 1'_ 7_ 2'_ 1'_ 7_ 6_ 5_ 6_ 7_ 1'_ 7_ 6_ 5_",""],["3 6 6_ 7_ 1'_ 6_ 5_ 3_ 1_ 3_ 5 3_ 5_ 6_ 5_ 6_ 7_ 1' 7_ 6_",""],["5_ 4_ 3_ 2_ 1_ 7,_ 1_ 2_ 3 1 1 5 1' 1' 1'_ 3'_ 2'_ 1'_",""],["7_ 6_ 7_ 1'_ 7_ 2'_ 1'_ 7_ 6_ 5_ 6_ 7_ 1'_ 7_ 6_ 5_",""],["3 6 6_ 7_ 1'_ 6_ 5_ 3_ 1_ 3_ 5 3_ 5_ 6_ 5_ 6_ 7_ 1' 7_ 6_",""],["5_ 4_ 3_ 2_ 1_ 7,_ 1_ 2_ 3 1 1",""]]},
+{"id":"haste","t":"Haste to the Wedding","r":"Irlandia dan Inggris · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":2,"d":"Jig pesta pernikahan dengan loncatan ke nada tinggi.","L":[["5 5 3 4 5 4' 3' 2' 1' 2' 3' 1' 6 5 3 5 5 1' 3",""],["2 3 2 2- 3_ 4_ 5 3 4 5 5' 3' 2' 1' 2' 3' 1' 6",""],["5 3 5 3' 5' 3' 1' 1' 1' 1'- 5 5 3 4 5 4' 3'",""],["2' 1' 2' 3' 1' 6 5 3 5 5 1' 3 2 3 2 2- 3_ 4_",""],["5 3 4 5 5' 3' 2' 1' 2' 3' 1' 6 5 3 5 3' 5' 3'",""],["1' 1' 1' 1'- 3'_ 4'_ 5' 3' 5' 5' 3' 5' 6' 4' 6' 6' 5' 4'",""],["3' 4' 5' 5' 4' 3' 2' 3' 2' 2' 3' 4' 5'-- 3'--",""],["2' 1' 2' 3' 1' 6 5 3 5 3' 5' 3' 1' 1' 1' 1'- 3'_ 4'_",""],["5' 3' 5' 5' 3' 5' 6' 4' 6' 6' 5' 4' 3' 4' 5' 5' 4' 3'",""],["2' 3' 2' 2' 3' 4' 5'-- 3'-- 2' 1' 2' 3' 1' 6",""],["5 3 5 3' 5' 3' 1' 1' 1' 1'-",""]]},
+{"id":"rakes","t":"The Rakes of Mallow","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":66,"m":2,"pk":0,"key":-5,"d":"Polka riang tentang para pemuda kota Mallow.","L":[["1_ 3_ 1_ 3_ 1_ 3_ 4__ 3__ 2__ 1__ 7,_ 2_ 7,_ 2_",""],["7,_ 2_ 5__ 4__ 3__ 2__ 1_ 3_ 1_ 3_ 1_ 3_ 5_ 3_",""],["4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__ 3_ 1_ 1_ 0_ 1__ 3__ 3__ 3__ 1__ 3__ 3__ 3__",""],["1__ 3__ 3__ 3__ 4__ 3__ 2__ 1__ 7,__ 2__ 2__ 2__ 7,__ 2__ 2__ 2__",""],["7,__ 2__ 2__ 2__ 5__ 4__ 3__ 2__ 1__ 3__ 3__ 3__ 1__ 3__ 3__ 3__",""],["1__ 3__ 3__ 3__ 5_ 3_ 4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__",""],["3_ 1_ 1_ 0_ 1'_ 7__ 6__ 5_ 4_ 3_ 4_ 5_ 3_ 1'_ 7__ 6__ 5_ 4_",""],["3_ 6_ 2_ 0_ 1'_ 7__ 6__ 5_ 4_ 3_ 4_ 5_ 3_ 4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__",""],["3_ 1_ 1_ 0_ 1'_ 7__ 6__ 5__ 6__ 5__ 4__ 3__ 2__ 3__ 4__ 5__ 4__ 3__ 4__",""],["1'_ 7__ 6__ 5__ 6__ 5__ 4__ 3__ 2__ 3__ 6__ 2_ 3__ 5__",""],["1'_ 7__ 6__ 5__ 6__ 5__ 4__ 3__ 2__ 3__ 4__ 5__ 4__ 3__ 5__",""],["4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__ 3_ 1_ 1_ 0_",""]]},
+{"id":"garryowen","t":"Garryowen","r":"Irlandia · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":-5,"d":"Jig abad ke-18 yang kemudian dipakai sebagai mars.","L":[["1'_ 7_ 6 5 4 3 2 1 3 4 3 3 1' 7",""],["6 5 4 3 2 1 2 3 2 2 1' 7 6 5 4 3 2 1",""],["3 4 3 3- 4 5 6 7 1' 5 3 2 3 2 2- 1'_ 7_",""],["6 5 4 3 2 1 3 4 3 3 1' 7 6 5 4 3 2 1",""],["2 3 2 2 1' 7 6 5 4 3 2 1 3 4 3 3- 4",""],["5 6 7 1' 5 3 2 3 2 2- 3_ 4_ 5- 3 5- 3",""],["5- 3 5 1' 7 6- 4 6- 4 6- 4 6- 7 1'- 2' 3'- 2'",""],["1' 7 6 5 4 3 5 6 7 1' 5 3 2 3 2 2- 3_ 4_",""],["5- 3 5- 3 5- 3 5 1' 7 6- 4 6- 4 6- 4 6- 7",""],["1'- 2' 3'- 2' 1' 7 6 5 4 3 5 6 7 1' 5 3",""],["2 3 2 2-",""]]},
+{"id":"stpatrick","t":"St. Patrick's Day","r":"Irlandia · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":-5,"d":"Jig untuk hari Santo Patrick, salah satu tune Irlandia tertua yang tercatat.","L":[["5, 1 2 1 1 3 4 5 6 5 5 3 1 2 1 2 3 1 5,",""],["6, 7, 6, 6,- 5, 1 2 1 1 3 4 5 6 5 5 3 1",""],["2 1 2 3 1 5, 6,- 7, 1- 5, 1 2 1 1 3 4",""],["5 6 5 5 3 1 2 1 2 3 1 5, 6, 7, 6, 6,- 5,",""],["1 2 1 1 3 4 5 6 5 5 3 1 2 1 2 3 1 5,",""],["6,- 7, 1- 5 5 6 7 1'- 1' 7 6 5 6 5 3",""],["5 6 7 1' 2' 1' 7 6 5 6-- 5 6 7 1'- 1'",""],["7 6 5 6 5 3 5 6 7 1' 2' 1' 7 6 5 6 7 1'",""]]},
+{"id":"mcleod","t":"Miss McLeod's Reel","r":"Skotlandia dan Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":-5,"d":"Reel yang sama populernya di Skotlandia, Irlandia, dan Amerika.","L":[["3_ 2_ 1 3_ 1_ 5,_ 1_ 3_ 1_ 3 3_ 2_ 3_ 4_ 3_ 2_",""],["1 3_ 1_ 5,_ 1_ 3_ 1_ 2 2_ 1_ 2_ 4_ 3_ 2_",""],["1 3_ 1_ 5,_ 1_ 3_ 1_ 3 3_ 2_ 3 5 6--_ 7_ 6_ 5_ 6_ 7_",""],["1'_ 6_ 5_ 3_ 2_ 4_ 3_ 2_ 1 1'_ 7_ 6_ 5_ 6_ 1'_",""],["3 3_ 2_ 3_ 4_ 3_ 2_ 1 1'_ 7_ 6_ 5_ 6_ 1'_",""],["2' 2'_ 1'_ 2'_ 4'_ 3'_ 2'_ 1' 1'_ 7_ 6_ 5_ 6_ 1'_",""],["3_ 4_ 3_ 2_ 3 5 6_ 7_ 6_ 5_ 4_ 5_ 6_ 7_",""],["1'_ 6_ 5_ 3_ 2",""]]},
+{"id":"moneymusk","t":"Money Musk","r":"Skotlandia · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":-3,"d":"Reel karya Daniel Dow (1776) yang rapat dengan nada enam belasan.","L":[["0--__ 6__ 5__ 1__ 3__ 1__ 5__ 1__ 4__ 6__ 5__ 1__ 3__ 1__ 2__ 3__ 4__ 6__",""],["5__ 1__ 3__ 1__ 3__ 4__ 5__ 1'__ 6__ 4__ 2__ 5__ 3__ 1__ 1__ 6__",""],["5__ 1__ 3__ 1__ 5__ 1__ 4__ 6__ 5__ 1__ 3__ 1__ 2__ 3__ 4__ 6__",""],["5__ 1__ 3__ 1__ 3__ 4__ 5__ 1'__ 6__ 4__ 2__ 4__ 3__ 1__ 1__ 7__",""],["1'__ 5__ 6__ 1'__ 5__ 1'__ 3__ 1'__ 1'__ 5__ 4__ 2'__ 3__ 1'__ 2__ 7__",""],["1'__ 5__ 6__ 1'__ 5__ 1'__ 3__ 1'__ 6__ 4__ 2__ 4__ 3__ 1__ 1__ 7__",""],["1'__ 5__ 6__ 1'__ 5__ 1'__ 3__ 1'__ 1'__ 5__ 4__ 2'__ 3__ 1'__ 2__ 7__",""],["1'__ 5__ 6__ 1'__ 5__ 1'__ 3__ 1'__ 6__ 4__ 2__ 5__ 3__ 1__ 1__ 5__",""],["7__ 1'__ 3__ 5__ 1'__ 5'__ 1'__ 2'__ 1'__ 7__ 2__ 5__ 7__ 2'__ 5__ 6__",""],["7__ 1'__ 3__ 5__ 1'__ 3'__ 1'__ 2'__ 1'__ 7__ 6__ 4__ 2__ 1__ 5__ 7__",""],["1'__ 3__ 5__ 1'__ 5'__ 1'__ 2'__ 1'__ 7__ 2__ 5__ 7__ 2'__ 5__ 6__ 7__",""],["1'__ 3__ 5__ 1'__ 3'__ 1'__ 2'__ 1'__ 7__ 6__ 4__ 2__ 1__ 5__ 7__ 1'__",""],["3'__ 5__ 1'__ 3'__ 5__ 5'__ 5__ 7__ 2'__ 5__ 7__ 2'__ 5__ 5'__ 5__ 1'__",""],["3'__ 5__ 1'__ 2'__ 5__ 5'__ 5__ 7__ 2'__ 5__ 7__ 1'__ 5__ 7__ 1'__ 3'__",""],["5__ 1'__ 3'__ 5__ 5'__ 5__ 7__ 2'__ 5__ 7__ 2'__ 5__ 5'__ 5__ 1'__ 3'__",""],["5__ 1'__ 2'__ 5__ 5'__ 5__ 7__ 2'__ 5__ 7__ 1'__",""]]},
+{"id":"speedplough","t":"Speed the Plough","r":"Inggris · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":-3,"d":"Reel dari akhir abad ke-18 dengan tangga nada naik yang cepat.","L":[["0_ 5,_ 1__ 2__ 3__ 4__ 5__ 6__ 5__ 3__ 5__ 6__ 5__ 3__ 5__ 1'__ 5__ 3__",""],["4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__ 2__ 4__ 2__ 1__ 7,__ 1__ 2__ 7,__",""],["1__ 2__ 3__ 4__ 5__ 6__ 5__ 3__ 5__ 6__ 5__ 3__ 5__ 1'__ 5__ 3__",""],["4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__ 2__ 1__ 7,__ 2__ 1_ 5,_",""],["1__ 2__ 3__ 4__ 5__ 6__ 5__ 3__ 5__ 6__ 5__ 3__ 5__ 1'__ 5__ 3__",""],["4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__ 2__ 4__ 2__ 1__ 7,__ 1__ 2__ 7,__",""],["1__ 2__ 3__ 4__ 5__ 6__ 5__ 3__ 5__ 6__ 5__ 3__ 5__ 1'__ 5__ 3__",""],["4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__ 2__ 1__ 7,__ 2__ 1_ 5__ 7__",""],["1'_ 1'__ 7__ 1'__ 5__ 3__ 5__ 1'_ 7_ 6_ 5_ 4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__",""],["2__ 4__ 2__ 1__ 7,__ 1__ 6__ 7__ 1'_ 1'__ 7__ 1'__ 5__ 3__ 5__",""],["1'__ 1__ 7__ 1__ 6__ 1__ 5__ 1__ 4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__",""],["2__ 1__ 7,__ 2__ 1_ 5__ 7__ 1'_ 1'__ 7__ 1'__ 5__ 3__ 5__",""],["1'_ 7_ 6_ 5_ 4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__ 2__ 4__ 2__ 1__ 7,__ 1__ 6__ 7__",""],["1'_ 1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 1__ 7__ 1__ 6__ 1__ 5__ 1__",""],["4__ 6__ 4__ 2__ 3__ 5__ 3__ 1__ 2__ 1__ 7,__ 2__ 1_",""]]},
+{"id":"girlleft","t":"The Girl I Left Behind Me","r":"Irlandia dan Inggris · Ryan, 1883","c":"dns","lv":3,"bpm":130,"m":2,"pk":1,"key":-5,"d":"Lagu perpisahan prajurit dari abad ke-18.","L":[["0_ 6_ 5_ 3_ 4__ 3__ 2__ 1__ 2_ 1_ 6,--__ 5,__ 1_ 1_ 1__ 2__ 3__ 4__",""],["5 3_ 6_ 5_ 3_ 4__ 3__ 2__ 1__ 2_ 1_ 6,--__ 1__ 7,_ 2_ 5,_ 6,__ 7,__",""],["1_ 0_ 1_ 6_ 5_ 3_ 4__ 3__ 2__ 1__ 2_ 1_ 6,--__ 5,__ 1_ 1_ 1__ 2__ 3__ 4__",""],["5 3_ 6_ 5_ 3_ 4__ 3__ 2__ 1__ 2_ 1_ 6,--__ 1__ 7,_ 2_ 5,_ 6,__ 7,__",""],["1_ 0_ 1_ 1_ 3_ 5_ 6_ 7_ 1'__ 7__ 6__ 5__ 4__ 3__ 2__ 1__",""],["3_ 5_ 6_ 7_ 1' 7_ 1'_ 6_ 5_ 4__ 3__ 2__ 1__ 2_ 1_ 6,--__ 1__",""],["7,_ 2_ 5,_ 6,__ 7,__ 1_ 0_ 1_ 1_ 3_ 5_ 6_ 7_ 1'__ 7__ 6__ 5__ 4__ 3__ 2__ 1__",""],["3_ 5_ 6_ 7_ 1' 7_ 1'_ 6_ 5_ 4__ 3__ 2__ 1__ 2_ 1_ 6,--__ 1__",""],["7,_ 2_ 5,_ 6,__ 7,__ 1_ 0_ 1_",""]]},
+{"id":"grenadiers","t":"The British Grenadiers","r":"Inggris · koleksi fife Amerika","c":"dns","lv":3,"bpm":130,"m":2,"pk":1,"key":2,"d":"Mars abad ke-18 untuk suling fife dan genderang.","L":[["5 1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_ 7 6_ 5_",""],["1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_ 7 5",""],["1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_ 7 6_ 5_",""],["1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_ 7 1'__ 7__ 6__ 5__",""],["5--__ 6__ 5_ 3_ 5 5_ 5_ 6_ 6_ 4'__ 3'__ 2'__ 1'__ 7 6_ 5_",""],["1'_ 7__ 1'__ 2'_ 1'__ 2'__ 3'_ 2'__ 3'__ 4'_ 3'__ 4'__ 5'_ 1'_ 3'__ 2'__ 1'__ 7__",""],["1' 5 1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_",""],["7 6_ 5_ 1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_",""],["7 5 1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_",""],["7 6_ 5_ 1'_ 7_ 1'_ 2'_ 3' 2'_ 3'_ 4'_ 3'_ 2'_ 1'_",""],["7 1'__ 7__ 6__ 5__ 5--__ 6__ 5_ 3_ 5 5_ 5_ 6_ 6_ 4'__ 3'__ 2'__ 1'__",""],["7 6_ 5_ 1'_ 7__ 1'__ 2'_ 1'__ 2'__ 3'_ 2'__ 3'__ 4'_ 3'__ 4'__",""],["5'_ 1'_ 3'__ 2'__ 1'__ 7__ 1'",""]]},
+{"id":"campbells","t":"The Campbells Are Coming","r":"Skotlandia · Aird, 1782","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":-5,"d":"Jig Skotlandia yang lincah.","L":[["1 3- 6 5 3 1 2--_ 3_ 2 2- 1 3- 6 5 3 1",""],["5--_ 3_ 3 3- 2 3- 6 5 3 1 2--_ 3_ 2 1'- 2'",""],["1'--_ 6_ 1' 5 3 1 3--_ 4_ 3 3- 1 3- 6 5 3 1",""],["2--_ 3_ 2 2- 1 3- 6 5 3 1 5--_ 3_ 3 3- 2",""],["3- 6 5 3 1 2--_ 3_ 2 1'- 2' 1'--_ 6_ 1' 5 3 1",""],["3--_ 4_ 3 3- 1 1'- 1' 1' 2' 3' 5--_ 6_ 5 5 3 1",""],["1'- 1' 1' 2' 3' 1'--_ 6_ 6 6- 5 5 6 7 1' 7 6",""],["5 6 7 1'--_ 2'_ 3' 1'--_ 6_ 1' 5 3 1 3--_ 4_ 3 3- 1",""],["3- 6 5 3 1 2--_ 3_ 2 2- 1 3- 6 5 3 1",""],["5--_ 3_ 3 3- 2 3- 6 5 3 1 2--_ 3_ 2 1'- 2'",""],["1'--_ 6_ 1' 5 3 1 3--_ 4_ 3 3- 1 3- 6 5 3 1",""],["2--_ 3_ 2 2- 1",""]]},
+{"id":"harvesthome","t":"Harvest Home","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":2,"d":"Hornpipe pesta panen dengan arpeggio yang naik turun.","L":[["5_ 3_ 1_ 5_ 3_ 5_ 1_ 5_ 3_ 5_ 1'_ 2'_ 3'_ 2'_ 1'_ 7_ 6_ 5_",""],["2'_ 5_ 3'_ 5_ 4'_ 5_ 3'_ 5_ 2'_ 1'_ 7_ 6_ 5_ 4_ 3_ 2_",""],["1_ 5_ 3_ 5_ 1_ 5_ 3_ 5_ 1'_ 2'_ 3'_ 2'_ 1'_ 7_ 6_ 5_",""],["1'_ 5_ 3_ 5_ 3'_ 4'_ 2'_ 7_ 1' 1' 1' 5_ 3_ 1_ 5_ 3_ 5_ 1_ 5_ 3_ 5_",""],["1'_ 2'_ 3'_ 2'_ 1'_ 7_ 6_ 5_ 2'_ 5_ 3'_ 5_ 4'_ 5_ 3'_ 5_",""],["2'_ 1'_ 7_ 6_ 5_ 4_ 3_ 2_ 1_ 5_ 3_ 5_ 1_ 5_ 3_ 5_",""],["1'_ 2'_ 3'_ 2'_ 1'_ 7_ 6_ 5_ 1'_ 5_ 3_ 5_ 3'_ 4'_ 2'_ 7_",""],["1' 1' 1' 7_ 1'_ 2'--__ 5__ 5_ 5_ 3'--__ 5__ 5_ 5_ 2'--__ 5__ 5_ 5_ 3'--__ 5__ 5_ 5_",""],["2'_ 5_ 3'_ 5_ 4'_ 5_ 3'_ 5_ 2'_ 2'_ 1'_ 6_ 5_ 5_ 4_ 2_",""],["1_ 5_ 3_ 5_ 1_ 5_ 3_ 5_ 1'_ 2'_ 3'_ 2'_ 1'_ 7_ 6_ 5_",""],["1'_ 5_ 3_ 5_ 3'_ 4'_ 2'_ 7_ 1' 1' 1' 7_ 1'_ 2'--__ 5__ 5_ 5_ 3'--__ 5__ 5_ 5_",""],["2'--__ 5__ 5_ 5_ 3'--__ 5__ 5_ 5_ 2'_ 5_ 3'_ 5_ 4'_ 5_ 3'_ 5_",""],["2'_ 2'_ 1'_ 6_ 5_ 5_ 4_ 2_ 1_ 5_ 3_ 5_ 1_ 5_ 3_ 5_",""],["1'_ 2'_ 3'_ 2'_ 1'_ 7_ 6_ 5_ 1'_ 5_ 3_ 5_ 3'_ 4'_ 2'_ 7_",""],["1' 1' 1'",""]]},
+{"id":"offshegoes","t":"Off She Goes","r":"Irlandia dan Inggris · O’Neill, 1903","c":"dns","lv":2,"bpm":240,"m":6,"pk":0,"key":2,"d":"Jig ceria dari sekitar 1800.","L":[["3- 5 4- 6 5 6 7 1'-- 3- 5 4- 6 5 3 1 2- 1",""],["3- 5 4- 6 5 6 7 1'- 2' 3'- 1' 4'- 3' 2' 1' 7 1'- 3- 5 4- 6 5",""],["6 7 1'-- 3- 5 4- 6 5 3 1 2- 1 3- 5 4- 6 5",""],["6 7 1'- 2' 3'- 1' 4'- 3' 2' 1' 7 1'- 2' 3'",""],["5' 3' 1' 2' 3' 4' 6' 4' 2' 3' 4' 3' 5' 3' 1' 2' 3' 2'",""],["7 5 5- 4' 3' 5' 3' 1' 2' 3' 4' 6' 4' 2' 3' 4' 3'- 1' 4'- 3' 2'",""],["1' 7 1'- 3- 5 4- 6 5 6 7 1'-- 3- 5 4- 6 5 3",""],["1 2- 1 3- 5 4- 6 5 6 7 1'- 2' 3'- 1' 4'- 3' 2' 1'",""],["7 1'- 3- 5 4- 6 5 6 7 1'-- 3- 5",""]]},
+{"id":"blacksmith","t":"The Merry Blacksmith","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":2,"d":"Reel yang iramanya seperti palu pandai besi.","L":[["1 1'--_ 5_ 6_ 5_ 3_ 5_ 5_ 6_ 1'_ 5_ 6_ 5_ 3_ 5_",""],["5_ 6_ 1'_ 2'_ 3'_ 1'_ 2'_ 1'_ 6_ 2'_ 2'_ 1'_ 2'_ 4'_ 3'_ 2'_",""],["1' 1'_ 5_ 6_ 5_ 3_ 5_ 5_ 6_ 1'_ 5_ 6_ 5_ 3_ 5_",""],["5_ 6_ 1'_ 2'_ 3'_ 1'_ 2'_ 7_ 1'_ 6_ 5_ 3_ 1 3'_ 4'_",""],["5'--_ 4'_ 3' 3'_ 2'_ 1' 1'_ 5_ 6_ 5_ 3_ 5_ 5_ 6_ 1'_ 2'_ 3'_ 1'_ 2'_ 1'_",""],["6_ 2'_ 2'_ 1'_ 2'_ 4'_ 3'_ 2'_ 5'_ 6'_ 5'_ 4'_ 3' 3'_ 2'_",""],["1'--_ 5_ 6_ 5_ 3_ 5_ 5_ 6_ 1'_ 2'_ 3'_ 1'_ 2'_ 7_",""],["1'_ 6_ 5_ 3_ 1",""]]},
+{"id":"fairydance","t":"The Fairy Dance","r":"Skotlandia · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":2,"d":"Reel karya Nathaniel Gow (1802).","L":[["0_ 1__ 2__ 3_ 3__ 1__ 3_ 3__ 1__ 4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__",""],["3_ 3__ 5__ 4__ 3__ 2__ 1__ 7,__ 5,__ 6,__ 7,__ 1_ 1__ 2__",""],["3_ 3__ 1__ 3_ 3__ 1__ 4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__",""],["3_ 3__ 5__ 4__ 3__ 2__ 1__ 7,__ 5,__ 6,__ 7,__ 1_ 1__ 2__",""],["3_ 3__ 1__ 3_ 3__ 1__ 4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__",""],["3_ 3__ 5__ 4__ 3__ 2__ 1__ 7,__ 5,__ 6,__ 7,__ 1_ 1__ 2__",""],["3_ 3__ 1__ 3_ 3__ 1__ 4__ 3__ 2__ 1__ 7,__ 1__ 2__ 4__",""],["3_ 3__ 5__ 4__ 3__ 2__ 1__ 7,__ 5,__ 6,__ 7,__ 1_ 3__ 4__",""],["5_ 5_ 6--__ 3__ 4_ 4_ 5--__ 4__ 3_ 3__ 5__ 4__ 3__ 2__ 1__",""],["7,__ 5,__ 6,__ 7,__ 1__ 2__ 3__ 4__ 5_ 5_ 6--__ 3__ 4_ 4_ 5--__ 4__",""],["3_ 3__ 5__ 4__ 3__ 2__ 1__ 7,__ 5,__ 6,__ 7,__ 1_ 3__ 4__",""],["5_ 5_ 6--__ 3__ 4_ 4_ 5--__ 4__ 3_ 3__ 5__ 4__ 3__ 2__ 1__",""],["7,__ 5,__ 6,__ 7,__ 1__ 2__ 3__ 4__ 5_ 5_ 6--__ 3__ 4_ 4_ 5--__ 4__",""],["3_ 3__ 5__ 4__ 3__ 2__ 1__ 7,__ 5,__ 6,__ 7,__ 1_",""]]},
+{"id":"windbarley","t":"The Wind That Shakes the Barley","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":130,"m":4,"pk":1,"key":2,"d":"Reel Irlandia yang terkenal.","L":[["0_ 6_ 5 5_ 6_ 5_ 3_ 2_ 1_ 6 6_ 5_ 6_ 7_ 1'_ 6_",""],["5 5_ 6_ 5_ 3_ 2_ 1_ 4'_ 3'_ 2'_ 1'_ 6_ 7_ 1'_ 6_",""],["5 5_ 6_ 5_ 3_ 2_ 1_ 6 6_ 5_ 6_ 7_ 1'_ 6_",""],["5 5_ 6_ 5_ 3_ 2_ 1_ 4'_ 3'_ 2'_ 1'_ 6 1'_ 2'_",""],["3' 3'_ 1'_ 4' 4'_ 2'_ 3' 3'_ 1'_ 6_ 7_ 1'_ 2'_ 3' 3'_ 1'_ 4' 3'_ 4'_",""],["5'_ 3'_ 2'_ 1'_ 6_ 7_ 1'_ 2'_ 3' 3'_ 1'_ 4' 4'_ 2'_",""],["3' 3'_ 1'_ 6_ 7_ 1'_ 2'_ 3'_ 5'_ 3'_ 1'_ 4'_ 6'_ 4'_ 2'_",""],["5'_ 3'_ 2'_ 1'_ 6_ 7_ 1'_",""]]},
+{"id":"bluehill","t":"The Boys of Bluehill","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":2,"d":"Hornpipe Irlandia yang sering dimainkan di sesi musik.","L":[["0_ 3__ 5__ 6__ 5__ 3__ 5__ 1_ 3__ 5__ 6__ 5__ 6__ 1'__ 2'_ 1'__ 2'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__ 6_ 1'__ 6__",""],["6__ 5__ 3__ 5__ 1_ 3__ 5__ 6__ 5__ 6__ 1'__ 2'_ 1'__ 2'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'_ 1'__ 1'__ 1'_ 3__ 5__",""],["6__ 5__ 3__ 5__ 1_ 3__ 5__ 6__ 5__ 6__ 1'__ 2'_ 1'__ 2'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__ 6_ 1'__ 6__",""],["6__ 5__ 3__ 5__ 1_ 3__ 5__ 6__ 5__ 6__ 1'__ 2'_ 1'__ 2'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'_ 1'__ 1'__ 1'_ 3'__ 4'__",""],["5'__ 3'__ 1'__ 3'__ 5'_ 4'__ 3'__ 4'__ 3'__ 4'__ 5'__ 6'_ 5'__ 4'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__ 6_ 1'__ 6__",""],["6__ 5__ 3__ 5__ 1_ 3__ 5__ 6__ 5__ 6__ 1'__ 2'_ 1'__ 2'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'_ 1'__ 1'__ 1'_ 3'__ 4'__",""],["5'__ 3'__ 1'__ 3'__ 5'_ 4'__ 3'__ 4'__ 3'__ 4'__ 5'__ 6'_ 5'__ 4'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'__ 3'__ 2'__ 1'__ 6_ 1'__ 6__",""],["6__ 5__ 3__ 5__ 1_ 3__ 5__ 6__ 5__ 6__ 1'__ 2'_ 1'__ 2'__",""],["3'__ 5'__ 5'__ 3'__ 2'__ 4'__ 3'__ 2'__ 1'_ 1'__ 1'__ 1'_",""]]},
+{"id":"lark","t":"The Lark in the Morning","r":"Irlandia · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":-5,"d":"Jig yang meniru burung lark menyambut pagi.","L":[["3_ 2_ 1 6, 6, 6, 1 2 3 2 3 3 5 3",""],["2 7, 5, 5, 7, 2 2 7, 2 2 3 4 3 6, 6, 6, 1 2",""],["3 2 3 3 6 6 5 3 3 3 2 3 1 6, 6, 6,- 3_ 2_",""],["1 6, 6, 6, 1 2 3 2 3 3 5 3 2 7, 5, 5, 7, 2",""],["2 7, 2 2 3 4 3 6, 6, 6, 1 2 3 2 3 3 6 6",""],["5 3 3 3 2 3 1 6, 6, 6,- 6 6 3 6 6 7 1'",""],["7 5 5 5- 6 5 2 5 5 6 5 3 2 2 2- 6",""],["6 3 6 6 7 1' 2' 1' 7 1' 7 6 5 3 3 3 2 3",""],["1 6, 6, 6,- 6 6 3 6 6 7 1' 7 5 5 5- 6",""],["5 2 5 5 6 5 3 2 2 2- 6 6 3 6 6 7 1'",""],["2' 1' 7 1' 7 6 5 3 3 3 2 3 1 6, 6, 6,-",""]]},
+{"id":"banish","t":"Banish Misfortune","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":2,"d":"Jig bermodus miksolidia, jadi terdengar agak “gamelan”.","L":[["5_ 4_ 3- 1 1 2 1 1 2 3 4 3 4 5-- 7 5 4",""],["5 6 7 1'_ 7_ 5 4 3- 1 1 2 1 1 2 3 4 3 4",""],["5 1' 6 7 1' 2' 1'-- 1'- 5_ 4_ 3- 1 1 2 1",""],["1 2 3 4 3 4 5-- 7 5 4 5 6 7 1'_ 7_ 5 4",""],["3- 1 1 2 1 1 2 3 4 3 4 5 1' 6 7 1' 2'",""],["1'-- 1'- 1'_ 2'_ 3'- 1'_ 1'_ 1' 7 1' 1' 3' 5' 5' 4' 3'",""],["2'- 7_ 7_ 7 6 7 2'_ 1'_ 2' 3' 4' 3' 2' 3'- 1'_ 1'_ 1' 7 1'",""],["1' 3' 5' 5' 4' 3' 4'_ 3'_ 2' 1' 7 1' 2' 1'-- 1'- 1'_ 2'_",""],["3'- 1'_ 1'_ 1' 7 1' 1' 3' 5' 5' 4' 3' 2'- 7_ 7_ 7 6 7",""],["2'_ 1'_ 2' 3' 4' 3' 2' 3' 4' 5' 4' 5' 6' 5' 3' 1' 2' 7 5",""],["3' 2' 1' 7 1' 2' 1'-- 1'- 1'_ 2'_ 3'_ 2'_ 1' 3' 2'_ 1'_ 7 2'",""],["1'_ 7_ 5 6 7 5 4",""]]},
+{"id":"highland","t":"Highland Laddie","r":"Skotlandia · Aird, 1782","c":"dns","lv":3,"bpm":130,"m":2,"pk":1,"key":-5,"d":"Tune Skotlandia lama yang juga dipakai sebagai mars.","L":[["0_ 6_ 5_ 1_ 3_ 1_ 5 3 6_ 2_ 2_ 3_ 6_ 2_ 2_ 6_",""],["5_ 3_ 1'_ 3_ 5 3 1__ 2__ 3__ 4__ 5_ 2_ 3_ 1_ 1_ 6_",""],["5_ 1_ 3_ 1_ 5 3 6_ 2_ 2_ 3_ 6_ 2_ 2_ 6_",""],["5_ 3_ 1'_ 3_ 5 3 1__ 2__ 3__ 4__ 5_ 2_ 3_ 1_ 1_ 1'_",""],["6_ 5_ 6_ 1'_ 6 5_ 3_ 6_ 2_ 2_ 3_ 6_ 2_ 2_ 6_",""],["5_ 1'_ 3_ 1'_ 5 3 1__ 2__ 3__ 4__ 5_ 2_ 3_ 1_ 1_ 6_",""],["5_ 1_ 3_ 1_ 5 3 6_ 2_ 2_ 3_ 6_ 2_ 2_ 6_",""],["5_ 3_ 1'_ 3_ 5 3 1__ 2__ 3__ 4__ 5_ 2_ 3_ 1_ 1_ 6_",""],["5_ 1_ 3_ 1_ 5 3 6_ 2_ 2_ 3_ 6_ 2_ 2_ 6_",""],["5_ 3_ 1'_ 3_ 5 3 1__ 2__ 3__ 4__ 5_ 2_ 3_ 1_ 1_ 1'_",""],["6_ 5_ 6_ 1'_ 6 5_ 3_ 6_ 2_ 2_ 3_ 6_ 2_ 2_ 6_",""],["5_ 1'_ 3_ 1'_ 5 3 1__ 2__ 3__ 4__ 5_ 2_ 3_ 1_ 1_",""]]},
+{"id":"californiaoff","t":"Off to California","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":-5,"d":"Hornpipe tentang merantau ke California saat demam emas.","L":[["0_ 5,__ 7,__ 1__ 7,__ 1__ 3__ 2__ 1__ 6,__ 5,__ 1__ 3__ 5__ 1'__ 6_ 5__ 7__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 1__ 6,_ 5,__ 7,__",""],["1__ 7,__ 1__ 3__ 2__ 1__ 6,__ 5,__ 1__ 3__ 5__ 1'__ 6_ 5__ 7__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 7,__ 1_ 5,__ 7,__",""],["1__ 7,__ 1__ 3__ 2__ 1__ 6,__ 5,__ 1__ 3__ 5__ 1'__ 6_ 5__ 7__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 1__ 6,_ 5,__ 7,__",""],["1__ 7,__ 1__ 3__ 2__ 1__ 6,__ 5,__ 1__ 3__ 5__ 1'__ 6_ 5__ 7__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 7,__ 1_ 5__ 7__",""],["1'__ 7__ 6__ 1'__ 7__ 6__ 5__ 7__ 6__ 5__ 6__ 7__ 6__ 5__ 3__ 5__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 1__ 6,_ 5,_",""],["1__ 1__ 3__ 1__ 2__ 1__ 6,__ 5,__ 1__ 3__ 5__ 1'__ 6_ 5__ 7__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 7,__ 1_ 5__ 7__",""],["1'__ 7__ 6__ 1'__ 7__ 6__ 5__ 7__ 6__ 5__ 6__ 7__ 6__ 5__ 3__ 5__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 1__ 6,_ 5,_",""],["1__ 1__ 3__ 1__ 2__ 1__ 6,__ 5,__ 1__ 3__ 5__ 1'__ 6_ 5__ 7__",""],["1'__ 7__ 1'__ 5__ 6__ 5__ 3__ 1__ 2__ 3__ 2__ 7,__ 1_",""]]},
+{"id":"rickett","t":"Rickett's Hornpipe","r":"Inggris dan Amerika · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":2,"d":"Hornpipe dari akhir abad ke-18 dengan loncatan oktaf.","L":[["0_ 5__ 7__ 1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 3'__ 2'__ 1'__ 7__ 6__ 5_ 4'_",""],["3'__ 4'__ 5'__ 3'__ 4'__ 3'__ 2'__ 1'__ 2'__ 1'__ 7__ 6__ 5__ 4'__ 3'__ 2'__",""],["1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 3'__ 2'__ 1'__ 7__ 6__ 5_ 4'_",""],["3'__ 5'__ 3'__ 1'__ 2'__ 4'__ 2'__ 7__ 1'_ 1'_ 1'_ 5__ 7__ 1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 3'__",""],["2'__ 1'__ 7__ 6__ 5_ 4'_ 3'__ 4'__ 5'__ 3'__ 4'__ 3'__ 2'__ 1'__",""],["2'__ 1'__ 7__ 6__ 5__ 4'__ 3'__ 2'__ 1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 3'__",""],["2'__ 1'__ 7__ 6__ 5_ 4'_ 3'__ 5'__ 3'__ 1'__ 2'__ 4'__ 2'__ 7__",""],["1'_ 1'_ 1'_ 3'__ 4'__ 5'__ 3'__ 5'__ 3'__ 1'_ 4'__ 5'__ 6'__ 4'__ 6'__ 4'__ 2'_ 3'__ 4'__",""],["5'__ 3'__ 6'__ 5'__ 4'__ 3'__ 2'__ 1'__ 2'__ 1'__ 7__ 6__ 5__ 4'__ 3'__ 2'__",""],["1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 3'__ 2'__ 1'__ 7__ 6__ 5_ 4'_",""],["3'__ 5'__ 3'__ 1'__ 2'__ 4'__ 2'__ 7__ 1'_ 1'_ 1'_ 3'__ 4'__ 5'__ 3'__ 5'__ 3'__ 1'_ 4'__ 5'__",""],["6'__ 4'__ 6'__ 4'__ 2'_ 3'__ 4'__ 5'__ 3'__ 6'__ 5'__ 4'__ 3'__ 2'__ 1'__",""],["2'__ 1'__ 7__ 6__ 5__ 4'__ 3'__ 2'__ 1'__ 7__ 1'__ 5__ 3__ 5__ 1'__ 3'__",""],["2'__ 1'__ 7__ 6__ 5_ 4'_ 3'__ 5'__ 3'__ 1'__ 2'__ 4'__ 2'__ 7__",""],["1'_ 1'_ 1'_",""]]},
+{"id":"rosetree","t":"The Rose Tree","r":"Irlandia · koleksi fife Amerika","c":"dns","lv":3,"bpm":130,"m":2,"pk":1,"key":2,"d":"Lagu Irlandia abad ke-18 yang ikut menyebar lewat suling fife.","L":[["0_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 2'_ 2'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 1'_ 1'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 2'_ 2'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 1'_ 1'_ 1'_ 3'_ 2'_ 3'_ 4'_ 5' 4'_ 3'_ 2'_ 6'_ 6'_ 5'_",""],["6'_ 2'_ 2'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 1'_ 1'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 2'_ 2'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 1'_ 1'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 2'_ 2'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 1'_ 1'_ 1'_ 3'_ 2'_ 3'_ 4'_ 5' 4'_ 3'_ 2'_ 6'_ 6'_ 5'_",""],["6'_ 2'_ 2'_ 3'__ 2'__ 1'_ 6_ 5_ 3_ 5--__ 6__ 5_ 6_ 1' 3'__ 2'__ 1'__ 2'__",""],["3'_ 1'_ 1'_",""]]},
+{"id":"rockyroad","t":"The Rocky Road to Dublin","r":"Irlandia · O’Neill, 1903","c":"dns","lv":3,"bpm":240,"m":9,"pk":0,"key":-3,"d":"Slip jig berbirama 9/8: tiga ketukan bertiga dalam satu birama.","L":[["5 6 5 4- 2 1- 1 5,- 1 1- 1 2 3 4",""],["5 6 5 4- 2 1- 3 2- 1 7,- 1 2 3 4",""],["5 6 5 4- 2 1- 1 5,- 1 1- 1 2 3 4",""],["5 6 5 4- 2 1- 3 2- 1 7,- 1 2 3 4",""],["5- 1' 1'- 6 7- 2' 5- 1' 1'- 1 2 3 4 5- 1' 1'- 6 7- 5",""],["4- 2 7,- 1 2 3 4 5- 1' 1'- 6 7- 4 5- 1' 1'- 1 2 3 4",""],["5 6 7 6 7 1' 7 6 5 4- 2 7,- 1 2 3 4",""],["5 3 1 5 3 1 1- 1' 5 3 1 5 3 1 2 3 4",""],["5 3 1 5 3 1 1'- 3 4- 2 7,- 1 2 3 4",""],["5 3 1 5 3 1 1- 1' 5 3 1 5 3 1 2 3 4",""],["5 6 7 6 7 1' 7 6 5",""]]},
+{"id":"roryomore","t":"Rory O'More","r":"Irlandia · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":-3,"d":"Jig dari lagu Samuel Lover (1836).","L":[["6 5 1 1 3 1 1 5 1 1 1- 6 5 4 3 3 2 1",""],["7, 2 2 2 3 4 5 1 1 3 1 1 5 1 1 6 5 4",""],["3 4 5 5 6 7 1' 1 1 1- 6 5 1 1 3 1 1",""],["5 1 1 1- 6 5 4 3 3 2 1 7, 2 2 2 3 4",""],["5 1 1 3 1 1 5 1 1 6 5 4 3 4 5 5 6 7",""],["1' 1 1 1- 1' 1' 7 6 6 3 3 4 3 2 1- 7,",""],["6, 7, 1 1 2 3 3 6 5 5--_ 6_ 7 1' 7 6 6 3 3",""],["4 3 2 1- 7, 6, 7, 1 1 2 3 3 6 5 5- 1'",""],["1' 7 6 6 3 3 4 3 2 1- 7, 6, 7, 1 1 2 3",""],["3 6 5 5--_ 6_ 7 1' 7 6 6 3 3 4 3 2 1- 7,",""],["6, 7, 1 1 2 3 3 6 5 5-",""]]},
+{"id":"morgan","t":"Morgan Rattler","r":"Irlandia · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":2,"d":"Jig yang biasa dimainkan dengan banyak variasi.","L":[["1' 5--_ 4_ 3 2 3 4 3 2 3 1- 1' 5 4 3 2 3 4",""],["6- 5 6 7 1' 5 4 3 2 3 4 3 2 3 1- 1'",""],["1' 7 6 2' 7 5 6- 5 6 7 1' 1- 1' 1' 7 1'",""],["2- 2' 2' 1' 2' 1- 1' 1' 7 1' 6- 5 6 7 1'",""],["1- 1' 1' 7 1' 2- 1' 2' 3' 4' 5' 4' 3' 2' 1' 7",""],["6- 5 6 7 1'",""]]},
+{"id":"roadboston","t":"Road to Boston","r":"Amerika Serikat · koleksi fife","c":"dns","lv":3,"bpm":130,"m":2,"pk":0,"key":2,"d":"Mars fife dari masa Revolusi Amerika.","L":[["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1'_ 5_ 3_ 5_",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1' 1'",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1'_ 5_ 3_ 5_",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1' 1'",""],["5' 5'_ 4'__ 5'__ 6'_ 5'_ 4'_ 3'_ 4' 4'_ 3'__ 4'__ 5'_ 4'_ 3'_ 2'_",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'__ 2'__ 1' 1'",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1'_ 5_ 3_ 5_",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1' 1'",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1'_ 5_ 3_ 5_",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'_ 1' 1'",""],["5' 5'_ 4'__ 5'__ 6'_ 5'_ 4'_ 3'_ 4' 4'_ 3'__ 4'__ 5'_ 4'_ 3'_ 2'_",""],["3' 3'_ 2'__ 3'__ 4'_ 3'_ 2'_ 1'_ 7_ 1'_ 2'_ 3'__ 2'__ 1' 1'",""]]},
+{"id":"greenfields","t":"Green Fields of America","r":"Irlandia · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":-5,"d":"Reel tentang perantau Irlandia ke Amerika.","L":[["0_ 2__ 3__ 4_ 6__ 4__ 3_ 5__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,__ 7,__",""],["1__ 2__ 1__ 6,__ 5,__ 6,__ 1__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,__ 3__",""],["4_ 6__ 4__ 3_ 5__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,__ 7,__",""],["1__ 2__ 1__ 6,__ 5,__ 6,__ 1__ 2__ 3__ 1__ 2__ 7,__ 1_ 2__ 3__",""],["4_ 6__ 4__ 3_ 5__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,__ 7,__",""],["1__ 2__ 1__ 6,__ 5,__ 6,__ 1__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,__ 3__",""],["4_ 6__ 4__ 3_ 5__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,__ 7,__",""],["1__ 2__ 1__ 6,__ 5,__ 6,__ 1__ 2__ 3__ 1__ 2__ 7,__ 1_ 5,_",""],["1__ 2__ 3__ 4__ 5_ 6__ 7__ 1'__ 7__ 1'__ 6__ 5__ 3__ 1__ 3__",""],["4_ 6__ 4__ 3_ 5__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,_ 1'__ 7__ 1'__ 6__ 5__ 3__ 1__ 3__",""],["4__ 2__ 3__ 1__ 2__ 1__ 6,__ 7,__ 1__ 2__ 1__ 6,__ 5,__ 6,__ 1__ 2__",""],["3__ 1__ 2__ 7,__ 1_ 5,_ 1__ 2__ 3__ 4__ 5_ 6__ 7__ 1'__ 7__ 1'__ 6__ 5__ 3__ 1__ 3__",""],["4_ 6__ 4__ 3_ 5__ 3__ 2__ 1__ 2__ 3__ 2__ 1__ 6,_ 1'__ 7__ 1'__ 6__ 5__ 3__ 1__ 3__",""],["4__ 2__ 3__ 1__ 2__ 1__ 6,__ 7,__ 1__ 2__ 1__ 6,__ 5,__ 6,__ 1__ 2__",""],["3__ 1__ 2__ 7,__ 1_",""]]},
+{"id":"dundee","t":"Dundee Hornpipe","r":"Skotlandia · Ryan, 1883","c":"dns","lv":3,"bpm":66,"m":2,"pk":1,"key":2,"d":"Hornpipe dengan arpeggio yang melebar ke nada tinggi.","L":[["0_ 3__ 4__ 5__ 3__ 1__ 3__ 5__ 3__ 1'__ 6__ 5__ 1'__ 3__ 5__ 3'__ 2'__ 1'__ 7__",""],["6__ 1'__ 4__ 6__ 4'__ 2'__ 3'__ 1'__ 2'__ 7__ 1'__ 6__ 5_ 3__ 4__",""],["5__ 3__ 1__ 3__ 5__ 3__ 1'__ 6__ 5__ 1'__ 3__ 5__ 3'__ 2'__ 1'__ 7__",""],["6__ 1'__ 4__ 6__ 4'__ 2'__ 3'__ 1'__ 2'__ 7__ 5'__ 7__ 1'_ 3__ 4__",""],["5__ 3__ 1__ 3__ 5__ 3__ 1'__ 6__ 5__ 1'__ 3__ 5__ 3'__ 2'__ 1'__ 7__",""],["6__ 1'__ 4__ 6__ 4'__ 2'__ 3'__ 1'__ 2'__ 7__ 1'__ 6__ 5_ 3__ 4__",""],["5__ 3__ 1__ 3__ 5__ 3__ 1'__ 6__ 5__ 1'__ 3__ 5__ 3'__ 2'__ 1'__ 7__",""],["6__ 1'__ 4__ 6__ 4'__ 2'__ 3'__ 1'__ 2'__ 7__ 5'__ 7__ 1'_ 1'__ 2'__",""],["3'__ 1'__ 7__ 1'__ 6__ 1'__ 5__ 1'__ 3__ 5__ 1'__ 2'__ 3'__ 1'__ 7__ 1'__",""],["2'__ 5__ 3'__ 5__ 4'__ 5__ 3'__ 5__ 2'__ 7__ 1'__ 6__ 5_ 1'__ 2'__",""],["3'__ 1'__ 7__ 1'__ 6__ 1'__ 5__ 1'__ 3__ 5__ 1'__ 2'__ 3'__ 1'__ 7__ 1'__",""],["2'__ 5__ 3'__ 5__ 4'__ 5__ 3'__ 5__ 2'__ 7__ 5__ 7__ 1'_ 1'__ 2'__",""],["3'__ 1'__ 7__ 1'__ 6__ 1'__ 5__ 1'__ 3__ 5__ 1'__ 2'__ 3'__ 1'__ 7__ 1'__",""],["2'__ 5__ 3'__ 5__ 4'__ 5__ 3'__ 5__ 2'__ 7__ 1'__ 6__ 5_ 1'__ 2'__",""],["3'__ 1'__ 7__ 1'__ 6__ 1'__ 5__ 1'__ 3__ 5__ 1'__ 2'__ 3'__ 1'__ 7__ 1'__",""],["2'__ 5__ 3'__ 5__ 4'__ 5__ 3'__ 5__ 2'__ 7__ 5__ 7__ 1'_",""]]},
+{"id":"tempest","t":"The Tempest","r":"Inggris · Ryan, 1883","c":"dns","lv":3,"bpm":240,"m":6,"pk":1,"key":-5,"d":"Jig dansa kontra yang cepat.","L":[["5_ 4_ 3- 3 3 1' 7 6- 6 6 7 1' 5 6 5 5 4 3",""],["3 2 2 2- 5_ 4_ 3- 3 3 1' 7 6- 6 6 7 1'",""],["5 6 5 4 3 2 2 1 1 1- 5_ 4_ 3- 3 3 1' 7",""],["6- 6 6 7 1' 5 6 5 5 4 3 3 2 2 2- 5_ 4_",""],["3- 3 3 1' 7 6- 6 6 7 1' 5 6 5 4 3 2",""],["2 1 1 1- 1'_ 2'_ 3'- 1' 2'- 7 1' 7 6 5- 4",""],["3 5 7 1' 5 3 4 2 2 2- 1'_ 2'_ 3'- 1' 2'- 7",""],["1' 7 6 2' 1' 7 3' 2' 1' 7 1' 6 5 1' 7 6 5 4",""]]}
+];
+const DEMO='TVRoZAAAAAYAAQAIAeBNVHJrAAAAVQD/Ay9DdWJsYWstQ3VibGFrIFN1d2VuZyAoY29udG9oIGFyYW5zZW1lbiBnYW1lbGFuKQD/WAQEAhgIAP9ZAgEAAP9RAwmJaIHdIP9RAwjNmwD/LwBNVHJrAAAFAAD/Aw5TYXJvbiAobWVsb2RpKQDADYsg/wUUQ3VibGFrLWN1YmxhayBzdXdlbmcAkEdgg1+ARwABkEpgg1+ASgABkEpgg1+ASgABkEVgg1+ARQABkEdgg1+ARwABkENghz+AQwAB/wUVU3V3ZW5nZSB0aW5nIGdlbGVudGVyAJBFYINfgEUAAZBHYINfgEcAAZBFYINfgEUAAZBKYINfgEoAAZBHYINfgEcAAZBFYINfgEUAAZBDYIc/gEMAAf8FF01hbWJ1IGtldHVuZGh1bmcgZ3VkaGVsAJBFYINfgEUAAZBHYINfgEcAAZBFYINfgEUAAZBKYINfgEoAAZBHYINfgEcAAZBFYINfgEUAAZBDYIc/gEMAAf8FFFBhayBFbXBvbmcgbGVyYS1sZXJlAJBDYINfgEMAAZA+YINfgD4AAZBAYINfgEAAAZBDYINfgEMAAZBFYINfgEUAAZBDYINfgEMAAZBDYINfgEMAAf8FFlNhcGEgbmdndXl1IG5kaGVsaWtha2UAkENgg1+AQwABkENgg1+AQwABkD5gg1+APgABkEBgg1+AQAABkENgg1+AQwABkEVgg1+ARQABkEBgg1+AQAABkENgg1+AQwAB/wUZU2lyLXNpciBwb25nIGRoZWxlIGdvc29uZwCQSmCDX4BKAINhkEpgg1+ASgABkEdgg1+ARwABkEVgg1+ARQABkENgg1+AQwABkEVgg1+ARQABkEdgg1+ARwAB/wUZU2lyLXNpciBwb25nIGRoZWxlIGdvc29uZwCQSmCDX4BKAINhkEpgg1+ASgABkEdgg1+ARwABkEVgg1+ARQABkENgg1+AQwABkEVgg1+ARQABkEdgix+ARwAB/wUUQ3VibGFrLWN1YmxhayBzdXdlbmcAkEdgg1+ARwABkEpgg1+ASgABkEpgg1+ASgABkEVgg1+ARQABkEdgg1+ARwABkENghz+AQwAB/wUVU3V3ZW5nZSB0aW5nIGdlbGVudGVyAJBFYINfgEUAAZBHYINfgEcAAZBFYINfgEUAAZBKYINfgEoAAZBHYINfgEcAAZBFYINfgEUAAZBDYIc/gEMAAf8FF01hbWJ1IGtldHVuZGh1bmcgZ3VkaGVsAJBFYINfgEUAAZBHYINfgEcAAZBFYINfgEUAAZBKYINfgEoAAZBHYINfgEcAAZBFYINfgEUAAZBDYIc/gEMAAf8FFFBhayBFbXBvbmcgbGVyYS1sZXJlAJBDYINfgEMAAZA+YINfgD4AAZBAYINfgEAAAZBDYINfgEMAAZBFYINfgEUAAZBDYINfgEMAAZBDYINfgEMAAf8FFlNhcGEgbmdndXl1IG5kaGVsaWtha2UAkENgg1+AQwABkENgg1+AQwABkD5gg1+APgABkEBgg1+AQAABkENgg1+AQwABkEVgg1+ARQABkEBgg1+AQAABkENgg1+AQwAB/wUZU2lyLXNpciBwb25nIGRoZWxlIGdvc29uZwCQSmCDX4BKAINhkEpgg1+ASgABkEdgg1+ARwABkEVgg1+ARQABkENgg1+AQwABkEVgg1+ARQABkEdgg1+ARwAB/wUZU2lyLXNpciBwb25nIGRoZWxlIGdvc29uZwCQSmCDX4BKAINhkEpgg1+ASgABkEdgg1+ARwABkEVgg1+ARQABkENgg1+AQwABkEVgg1+ARQABkEdgix+ARwAA/y8ATVRyawAAAe4A/wMGU3VsaW5nAMFJgd0gkVNQg1+BUwABkVZQg1+BVgABkVZQg1+BVgABkVFQg1+BUQABkVNQg1+BUwABkVFGd4FRAAGRT1SGR4FPAAGRUVCDX4FRAAGRU1CDX4FTAAGRUVCDX4FRAAGRVlCDX4FWAAGRU1CDX4FTAAGRUVCDX4FRAAGRUUZ3gVEAAZFPVIZHgU8AAZFRUINfgVEAAZFTUINfgVMAAZFRUINfgVEAAZFWUINfgVYAAZFTUINfgVMAAZFRUINfgVEAAZFRRneBUQABkU9UhkeBTwABkU9Qg1+BTwABkUpQg1+BSgABkUxQg1+BTAABkU9Qg1+BTwABkVFQg1+BUQABkU9Qg1+BTwABkU9Qg1+BTwABkU9Qg1+BTwABkU9Qg1+BTwABkUpQg1+BSgABkUxQg1+BTAABkU9Qg1+BTwABkVFQg1+BUQABkUxQg1+BTAABkU9Qg1+BTwABkVZQg1+BVgCDYZFWUINfgVYAAZFTUINfgVMAAZFRUINfgVEAAZFPUINfgU8AAZFRUINfgVEAAZFTUINfgVMAAZFWUINfgVYAg2GRVlCDX4FWAAGRU1CDX4FTAAGRUVCDX4FRAAGRT1CDX4FPAAGRUVCDX4FRAAGRVEZ3gVQAAZFTVIongVMAAP8vAE1UcmsAAAMPAP8DEURlbXVuZyAoYmFsdW5nYW4pAMILjwCSPliHP4I+AAGSOViHP4I5AAGSN1iHP4I3AAGSOViHP4I5AAGSOViHP4I5AAGSO1iHP4I7AAGSN1iHP4I3AAGSOViHP4I5AAGSOViHP4I5AAGSO1iHP4I7AAGSN1iHP4I3AAGSN1iHP4I3AAGSNFiHP4I0AAGSOViHP4I5AAGSN1iHP4I3AAGSN1iHP4I3AAGSNFiHP4I0AAGSOViHP4I5AAGSN1iHP4I3AAGSPliHP4I+AAGSO1iHP4I7AAGSN1iHP4I3AAGSO1iHP4I7AAGSPliHP4I+AAGSO1iHP4I7AAGSN1iHP4I3AAGSO1iHP4I7AAGSO1iDYDtYg1+COwAAOwABkj5Yg1+CPgABkj5Yg1+CPgABkjlYg1+COQABkjtYg1+COwABkjdYg1+CNwABkjdYg1+CNwABkjlYg1+COQABkjtYg1+COwABkjlYg1+COQABkj5Yg1+CPgABkjtYg1+COwABkjlYg1+COQABkjdYg1+CNwABkjdYg1+CNwABkjlYg1+COQABkjtYg1+COwABkjlYg1+COQABkj5Yg1+CPgABkjtYg1+COwABkjlYg1+COQABkjdYg1+CNwABkjdYg1+CNwABkjdYg1+CNwABkjJYg1+CMgABkjRYg1+CNAABkjdYg1+CNwABkjlYg1+COQABkjdYg1+CNwABkjdYg1+CNwABkjdYg1+CNwABkjdYg1+CNwABkjJYg1+CMgABkjRYg1+CNAABkjdYg1+CNwABkjlYg1+COQABkjRYg1+CNAABkjdYg1+CNwABkj5Yg1+CPgABkj5Yg1+CPgABkj5Yg1+CPgABkjtYg1+COwABkjlYg1+COQABkjdYg1+CNwABkjlYg1+COQABkjtYg1+COwABkj5Yg1+CPgABkj5Yg1+CPgABkj5Yg1+CPgABkjtYg1+COwABkjlYg1+COQABkjdYg1+CNwABkjlYg1+COQABkjtYg1+COwABkjtYg1+COwABkjtYg1+COwAA/y8ATVRyawAAB/kA/wMNQm9uYW5nIGJhcnVuZwDDDo8Ak0pSgW+DSgABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0dIgW+DRwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0pIgW+DSgABk0VSgW+DRQABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0pIgW+DSgABk0VSgW+DRQABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABkz5IgW+DPgABk0NSgW+DQwABkz5IgW+DPgABk0BSgW+DQAABk0NIgW+DQwABk0BSgW+DQAABk0NIgW+DQwABk0VSgW+DRQABk0NIgW+DQwABk0VSgW+DRQABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABkz5IgW+DPgABk0NSgW+DQwABkz5IgW+DPgABk0BSgW+DQAABk0NIgW+DQwABk0BSgW+DQAABk0NIgW+DQwABk0VSgW+DRQABk0BIgW+DQAABk0VSgW+DRQABk0BIgW+DQAABk0NSgW+DQwABk0pIgW+DSgABk0NSgW+DQwABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0dSgW+DRwABk0pIgW+DSgABk0dSgW+DRwABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0dSgW+DRwABk0dIgW+DRwABk0dSgW+DRwABk0dIgW+DRwABk0dSgW+DRwABk0dIgW+DRwABk0dSgW+DRwABk0dIgW+DRwABk0pSgW+DSgABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0dIgW+DRwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0pIgW+DSgABk0VSgW+DRQABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0dIgW+DRwABk0VSgW+DRQABk0pIgW+DSgABk0VSgW+DRQABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABkz5IgW+DPgABk0NSgW+DQwABkz5IgW+DPgABk0BSgW+DQAABk0NIgW+DQwABk0BSgW+DQAABk0NIgW+DQwABk0VSgW+DRQABk0NIgW+DQwABk0VSgW+DRQABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABk0NIgW+DQwABk0NSgW+DQwABkz5IgW+DPgABk0NSgW+DQwABkz5IgW+DPgABk0BSgW+DQAABk0NIgW+DQwABk0BSgW+DQAABk0NIgW+DQwABk0VSgW+DRQABk0BIgW+DQAABk0VSgW+DRQABk0BIgW+DQAABk0NSgW+DQwABk0pIgW+DSgABk0NSgW+DQwABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0dSgW+DRwABk0pIgW+DSgABk0dSgW+DRwABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0pSgW+DSgABk0pIgW+DSgABk0dSgW+DRwABk0VIgW+DRQABk0dSgW+DRwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0NSgW+DQwABk0VIgW+DRQABk0dSgW+DRwABk0dIgW+DRwABk0dSgW+DRwABk0dIgW+DRwABk0dSgW+DRwABk0dIgW+DRwABk0dSgW+DRwABk0dIgW+DRwAA/y8ATVRyawAAB/EA/wMGR2VuZGVyAMQLjwCUPkCBcEJAgW+EPgABlEVAgW+EQgABlEpAgW+ERQABlDlAgW+ESgABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDdAgW+ERQABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDlAgW+EQwABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDlAgW+ERQABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDtAgW+ERQABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDlAgW+EQwABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDlAgW+ERQABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDtAgW+ERQABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDdAgW+EQwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDRAgW+EQwABlDdAgW+ENAABlDtAgW+ENwABlEBAgW+EOwABlDlAgW+EQAABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDdAgW+ERQABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDdAgW+EQwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDRAgW+EQwABlDdAgW+ENAABlDtAgW+ENwABlEBAgW+EOwABlDlAgW+EQAABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDdAgW+ERQABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlD5AgW+EQwABlEJAgW+EPgABlEVAgW+EQgABlEpAgW+ERQABlDtAgW+ESgABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDtAgW+EQwABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlD5AgW+ERwABlEJAgW+EPgABlEVAgW+EQgABlEpAgW+ERQABlDtAgW+ESgABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDtAgW+EQwABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDtAgW+ERwABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlD5AgW+ERwABlEJAgW+EPgABlEVAgW+EQgABlEpAgW+ERQABlDlAgW+ESgABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDdAgW+ERQABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDlAgW+EQwABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDlAgW+ERQABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDtAgW+ERQABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDlAgW+EQwABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDlAgW+ERQABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDtAgW+ERQABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDdAgW+EQwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDRAgW+EQwABlDdAgW+ENAABlDtAgW+ENwABlEBAgW+EOwABlDlAgW+EQAABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDdAgW+ERQABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDdAgW+EQwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDRAgW+EQwABlDdAgW+ENAABlDtAgW+ENwABlEBAgW+EOwABlDlAgW+EQAABlDxAgW+EOQABlEBAgW+EPAABlEVAgW+EQAABlDdAgW+ERQABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlD5AgW+EQwABlEJAgW+EPgABlEVAgW+EQgABlEpAgW+ERQABlDtAgW+ESgABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDtAgW+EQwABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlD5AgW+ERwABlEJAgW+EPgABlEVAgW+EQgABlEpAgW+ERQABlDtAgW+ESgABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDdAgW+ERwABlDtAgW+ENwABlD5AgW+EOwABlENAgW+EPgABlDtAgW+EQwABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgABlDtAgW+ERwABlD5AgW+EOwABlEJAgW+EPgABlEdAgW+EQgCBcEcAAP8vAE1UcmsAAAEpAP8DDEtlbXB1bCAoYmFzKQDFIY8AlTJkjn+FMgCHQZUtWoc/hS0Ah0GVL1qHP4UvAIdBlS1ahz+FLQABlS1kjn+FLQCHQZUrWoc/hSsAh0GVLVqHP4UtAIdBlStahz+FKwABlShkjn+FKACHQZUyWoc/hTIAh0GVK1qHP4UrAIdBlTJahz+FMgABlS9kjn+FLwCHQZUvWoc/hS8Ah0GVLVqHP4UtAIdBlS1ahz+FLQABlS1kjn+FLQCHQZUtWoc/hS0Ah0GVL1qHP4UvAIdBlStahz+FKwABlShkjn+FKACHQZUrWoc/hSsAh0GVLVqHP4UtAIdBlTJahz+FMgABlS9kjn+FLwCHQZUyWoc/hTIAh0GVK1qHP4UrAIdBlS9ahz+FLwAA/y8ATVRyawAAB9gA/wMHS2VuZGFuZ48AmSRuADFud4kkAHmZKjdfiSoAgRAxAIFxmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbneJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG4AMW53iSQAeZkqN1+JKgCBEDEAgXGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbneJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbgAxbneJJAB5mSo3X4kqAIEQMQCBcZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbneJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRuADFud4kkAHmZKjdfiSoAgRAxAIFxmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbneJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG4AMW53iSQAeZkqN1+JKgCBEDEAgXGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbneJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbgAxbneJJAB5mSo3X4kqAIEQMQCBcZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbneJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRuADFud4kkAHmZKjdfiSoAgRAxAIFxmSZaACo3X4kqABgmAHmZLV93iS0AeZkqN1+JKgCBEZkmZHeJJgB5mS1GACo3X4kqABgtAHmZJG53iSQAeZkqN1+JKgCDAZkmWgAqN1+JKgAYJgB5mS1fd4ktAHmZKjdfiSoAgRGZJmR3iSYAeZktRgAqN1+JKgAYLQB5mSRud4kkAHmZKjdfiSoAgwGZJloAKjdfiSoAGCYAeZktX3eJLQB5mSo3X4kqAIERmSZkd4kmAHmZLUYAKjdfiSoAGC0AeZkkbgAxeHeJJAB5mSo3X4kqAIMBmSZaACo3X4kqABgmAHgxAAGZLV93iS0AeZkqN1+JKgAA/y8A';
+const LV=['','Mudah','Sedang','Sulit'];
+const KN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const RIC={
+ saron:{n:'Saron',oct:1,p:[[1,1,2.6],[2.76,.3,.8],[5.4,.13,.3],[8.93,.05,.14]],om:2.4,att:.0015,ck:.55,cf:3400,damp:true,lv:.95},
+ gender:{n:'Gendèr',oct:0,p:[[1,1,5],[2.72,.1,1.3],[5.2,.035,.45]],om:1.6,att:.007,ck:.12,cf:1400,damp:false,lv:1.1},
+ bonang:{n:'Bonang',oct:1,p:[[1,1,1.7],[2.02,.22,.9],[2.94,.16,.5],[4.3,.07,.25]],om:1.1,att:.003,ck:.3,cf:1900,bend:1.012,damp:false,lv:1},
+ gambang:{n:'Gambang',oct:1,p:[[1,1,.35],[3.93,.32,.1],[9.2,.08,.035]],om:0,att:.001,ck:.7,cf:2600,damp:true,lv:1.15}
+};
+/* ensemble voices for accompaniment and MIDI tracks: r = MIDI note range the part is folded into */
+const ORK={
+ saron:{n:'Saron',R:'saron',r:[60,84],rel:.25,lv:.8},
+ demung:{n:'Demung',R:'saron',r:[48,67],rel:.35,lv:.9},
+ peking:{n:'Peking',R:'saron',r:[72,96],rel:.15,lv:.5},
+ gender:{n:'Gendèr',R:'gender',r:[45,84],rel:.7,lv:.75,max:8},
+ bonang:{n:'Bonang',R:'bonang',r:[60,84],rel:.5,lv:.7},
+ gambang:{n:'Gambang',R:'gambang',r:[55,96],rel:0,lv:.75},
+ suling:{n:'Suling',r:[67,93]},
+ kempul:{n:'Kempul (bas)',C:'kempul',r:[43,60],rel:1.4,lv:1.2,max:3},
+ kendang:{n:'Kendang'},
+ off:{n:'Senyap'}
+};
+const PITCHED=['saron','demung','peking','gender','bonang','gambang','suling','kempul','off'];
+const LARAS={
+ diatonis:{n:'Diatonis',c:[0,200,400,500,700,900,1100],d:'Tangga nada do sampai si seperti piano. Semua lagu dimainkan di laras ini.'},
+ pelog:{n:'Pelog',c:[0,125,265,545,680,790,950],d:'Tujuh nada berjarak tak sama, nuansa gamelan Jawa yang agung (penalaan perkiraan).'},
+ slendro:{n:'Slendro',c:[0,240,480,null,720,960,null],d:'Lima nada berjarak hampir sama: 1 2 3 5 6. Bilah 4 dan 7 tidak dipakai.'}
+};
+const COLOT={
+ gong:{m:.25,p:[[1,1,7],[2.0,.32,4.2],[2.82,.14,2.6],[4.15,.05,1.4]],om:.85,att:.035,lv:1.15,lfo:2.1},
+ kempul:{m:.749,p:[[1,1,3.2],[2.01,.3,1.6],[2.9,.12,.8]],om:.7,att:.014,lv:.55},
+ kenong:{m:2,p:[[1,1,2.6],[2.01,.25,1.1],[3.04,.1,.5]],om:.9,att:.005,lv:.3},
+ kethuk:{m:.75,p:[[1,1,.17],[2.3,.25,.07]],om:0,att:.002,lv:.42},
+ kempyang:{m:3,p:[[1,1,.28],[2.7,.2,.08]],om:0,att:.001,lv:.32}
+};
+/* colotomic forms: gong every cyc beats, kenong every kn, kempul halfway between kenong (not right after the gong) */
+const FORMS={
+ lancaran:{n:'Lancaran',cyc:16,kn:4,kt:g=>g%2===1},
+ ladrang:{n:'Ladrang',cyc:32,kn:8,kt:g=>g%4===2},
+ ketawang:{n:'Ketawang',cyc:16,kn:8,kt:g=>g%4===2},
+ /* srepegan: gong only where the notation marks it (song.gb), kenong every 2 beats */
+ srepeg:{n:'Srepegan',cyc:0,kn:2,kt:()=>false}
+};
+const CATS=[['all','Semua'],['sulit','Sulit'],['nus','Nusantara'],['gen','Gending Jawa'],['jpn','Jepang'],['dns','Dansa rakyat'],['ank','Anak'],['ray','Perayaan'],['rak','Rakyat dunia'],['kla','Klasik'],['midi','MIDI']];
+const inCat=(s,f)=>f==='all'||(f==='sulit'?s.lv>=3:s.c===f);
+const S_MIN=-3,S_MAX=11,S_TOP=13; /* free play shows S_MIN..S_MAX; songs may reach two more bars */
+const deg=s=>((s%7)+7)%7+1, oc=s=>Math.floor(s/7);
+const KEYS={KeyB:-3,KeyN:-2,KeyM:-1,KeyA:0,KeyS:1,KeyD:2,KeyF:3,KeyG:4,KeyH:5,KeyJ:6,KeyQ:7,KeyW:8,KeyE:9,KeyR:10,KeyT:11,KeyY:12,KeyU:13,Digit1:0,Digit2:1,Digit3:2,Digit4:3,Digit5:4,Digit6:5,Digit7:6};
+const KL={'-3':'B','-2':'N','-1':'M',0:'A',1:'S',2:'D',3:'F',4:'G',5:'H',6:'J',7:'Q',8:'W',9:'E',10:'R',11:'T',12:'Y',13:'U'};
+const nHTML=s=>`<span class="nn">${oc(s)>0?'<i class="u"></i>':''}${deg(s)}${oc(s)<0?'<i class="d"></i>':''}</span>`;
+const fmt=n=>Math.round(n).toLocaleString('id-ID');
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const noteName=m=>KN[m%12]+(Math.floor(m/12)-1);
+
+function parse(str){
+  const out=[];
+  for(const tok of str.trim().split(/\s+/)){
+    const m=tok.match(/^([0-7])([',]*)([-_.]*)$/); if(!m) continue;
+    let o=0; for(const ch of m[2]) o+=ch==="'"?1:-1;
+    const md=m[3], dash=(md.match(/-/g)||[]).length, und=(md.match(/_/g)||[]).length;
+    out.push({s:+m[1]?o*7+(+m[1])-1:null,b:(1+dash)*Math.pow(.5,und)*(md.includes('.')?1.5:1)});
+  }
+  return out;
+}
+
+/* ---------- state ---------- */
+const st={mode:'free',ric:'saron',laras:'diatonis',jam:false,tempo:88,kbd:matchMedia('(hover:hover) and (pointer:fine)').matches,vol:80,acc:55,filter:'all',sel:'cublak',speed:1,iringan:true,guide:false};
+let best={}, cur=SONGS[0], run=null, paused=false, lastMode='play', lib=[];
+const save=()=>{try{localStorage.setItem('tabuh.v1',JSON.stringify({st,best}))}catch(e){}};
+
+/* ---------- audio ---------- */
+let ac=null,bus,accBus,master,noise;
+function audio(){
+  if(!ac){
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
+    ac=new AC();
+    const comp=ac.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3.5; comp.attack.value=.004; comp.release.value=.3;
+    master=ac.createGain(); master.gain.value=st.vol/100; master.connect(comp).connect(ac.destination);
+    const conv=ac.createConvolver(); conv.buffer=ir(2.8);
+    const wet=ac.createGain(); wet.gain.value=.24; conv.connect(wet).connect(master);
+    bus=ac.createGain(); bus.connect(master); bus.connect(conv);
+    accBus=ac.createGain(); accBus.gain.value=st.acc/100; accBus.connect(bus);
+    noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate); const d=noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }
+  if(ac.state==='suspended'&&!paused) ac.resume().catch(()=>{});
+  return ac;
+}
+function ir(sec){const r=ac.sampleRate,n=Math.floor(r*sec),b=ac.createBuffer(2,n,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=i<r*.012?0:(Math.random()*2-1)*Math.pow(1-i/n,3.2)}return b}
+const songKey=()=>st.mode==='song'?cur.key:0;
+/* laras of the bars right now: chosen laras in free play, the song's own laras (gending) in song mode */
+const curLar=()=>st.mode==='free'?st.laras:(st.mode==='song'&&cur&&cur.laras)||'diatonis';
+function freqOf(s,R){
+  const L=LARAS[curLar()], c=L.c[deg(s)-1]; if(c==null) return 0;
+  return 261.63*Math.pow(2,(songKey()+12*R.oct)/12+oc(s)+c/1200);
+}
+/* step down to the nearest degree that exists in the laras (slendro has no 4 and 7) */
+function snapL(s,lar){const c=LARAS[lar||'diatonis'].c;for(let k=0;k<7&&c[deg(s)-1]==null;k++)s--;return s}
+const fS=(s,key,lar)=>{const L=LARAS[lar||'diatonis'];s=snapL(s,lar);return 261.63*Math.pow(2,key/12+oc(s)+L.c[deg(s)-1]/1200)};
+function fold(f,r){let m=69+12*Math.log2(f/440);while(m<r[0]){f*=2;m+=12}while(m>r[1]){f/=2;m-=12}return f}
+function voice(R,f,when,vel,out){
+  const ds=Math.pow(330/f,.4);
+  for(let i=0;i<R.p.length;i++){
+    const [r,g,d]=R.p[i], dur=Math.max(.05,d*(R.lfo?1:ds));
+    const mk=(fr,amp)=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(fr*(R.bend||1),when);if(R.bend)o.frequency.exponentialRampToValueAtTime(fr,when+.07);gn.gain.setValueAtTime(0,when);gn.gain.linearRampToValueAtTime(amp*vel,when+R.att);gn.gain.exponentialRampToValueAtTime(.0001,when+R.att+dur);o.connect(gn).connect(out);o.start(when);o.stop(when+R.att+dur+.05)};
+    mk(f*r,g*.2); if(i===0&&R.om) mk(f*r+R.om,g*.12);
+  }
+  if(R.ck){const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;bp.type='bandpass';bp.frequency.value=R.cf;bp.Q.value=1.2;g.gain.setValueAtTime(R.ck*.25*vel,when);g.gain.exponentialRampToValueAtTime(.0001,when+.04);n.connect(bp).connect(g).connect(out);n.start(when);n.stop(when+.06)}
+}
+const ringing=new Map(); let lastV=null;
+const damp=(g,t)=>{try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.035)}catch(e){}};
+function strike(s,when,vel=1,guide=false){
+  if(!audio()) return; const R=RIC[st.ric], f=freqOf(s,R); if(!f) return;
+  when=Math.max(when,ac.currentTime);
+  const out=ac.createGain(); out.gain.value=R.lv*(guide?.32:1); out.connect(bus);
+  voice(R,f,when,vel,out);
+  const prev=ringing.get(s); if(prev&&prev.t<when) damp(prev.g,when);
+  if(R.damp&&!guide&&lastV&&lastV.s!==s&&lastV.t<when) damp(lastV.g,when+.07);
+  const v={g:out,t:when,s}; ringing.set(s,v); if(!guide) lastV=v;
+}
+function colot(type,when,s,direct){
+  if(!audio()) return; const C=COLOT[type]; when=Math.max(when,ac.currentTime);
+  let f=261.63*Math.pow(2,songKey()/12)*C.m;
+  if(s!=null&&(type==='kempul'||type==='kenong')) f=fold(fS(s,songKey(),st.mode==='song'&&cur.laras),type==='kempul'?[43,58]:[70,84]);
+  const out=ac.createGain(); out.gain.value=C.lv; out.connect(direct?bus:accBus);
+  if(C.lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=C.lfo;lg.gain.value=C.lv*.25;l.connect(lg).connect(out.gain);l.start(when);l.stop(when+8)}
+  voice(C,f,when,1,out);
+  if(type==='gong') visQ.push({t:when,k:'gong'});
+}
+const accV=new Map();
+function playAcc(e,at){
+  if(!audio()) return; const O=ORK[e.inst]; if(!O||e.inst==='off'||e.inst==='kendang') return;
+  at=Math.max(at,ac.currentTime); const f=fold(e.f,O.r);
+  if(e.inst==='suling'){suling(f,at,e.d,e.v);return}
+  const out=ac.createGain(); out.gain.value=(O.lv||1)*e.v; out.connect(accBus);
+  voice(O.C?COLOT[O.C]:RIC[O.R],f,at,1,out);
+  if(O.rel) damp(out,at+Math.max(.08,e.d)+O.rel);
+  const q=accV.get(e.inst)||[]; q.push(out); while(q.length>(O.max||6)) damp(q.shift(),at); accV.set(e.inst,q);
+}
+function suling(f,when,d,v){
+  const end=when+Math.max(.12,d), out=ac.createGain(); out.connect(accBus);
+  out.gain.setValueAtTime(0,when); out.gain.linearRampToValueAtTime(.17*v,when+.05); out.gain.setValueAtTime(.17*v,end); out.gain.linearRampToValueAtTime(0,end+.14);
+  const o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+  o.frequency.value=f; o2.frequency.value=f*2; g2.gain.value=.16; lfo.frequency.value=5.3;
+  lg.gain.setValueAtTime(0,when); lg.gain.linearRampToValueAtTime(f*.007,when+.3);
+  lfo.connect(lg); lg.connect(o.frequency); o.connect(out); o2.connect(g2).connect(out);
+  const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain(); n.buffer=noise; n.loop=true; bp.type='bandpass'; bp.frequency.value=f*1.5; bp.Q.value=2; ng.gain.value=.05; n.connect(bp).connect(ng).connect(out);
+  for(const x of [o,o2,lfo,n]){x.start(when);x.stop(end+.2)}
+}
+function drum(kind,when,v=1){
+  if(!audio()) return; when=Math.max(when,ac.currentTime);
+  const out=ac.createGain(); out.gain.value=v*.9; out.connect(accBus);
+  const tone=(f0,f1,dec,amp,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+dec*.6);g.gain.setValueAtTime(amp,when);g.gain.exponentialRampToValueAtTime(.0001,when+dec);o.connect(g).connect(out);o.start(when);o.stop(when+dec+.02)};
+  const nz=(type,f,q,dec,amp)=>{const n=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(amp,when);g.gain.exponentialRampToValueAtTime(.0001,when+dec);n.connect(fl).connect(g).connect(out);n.start(when);n.stop(when+dec+.02)};
+  if(kind==='dhah'){tone(120,58,.38,.9);nz('lowpass',500,.7,.06,.35)}
+  else if(kind==='tung'){tone(205,172,.32,.55);nz('bandpass',900,1,.03,.12)}
+  else if(kind==='tak'){nz('bandpass',2000,.9,.06,.55);tone(480,380,.05,.22,'triangle')}
+  else if(kind==='ceng'){nz('highpass',6500,.7,.09,.26);tone(3300,3240,.07,.04,'square')}
+  else tone(330,300,.07,.3,'triangle');
+}
+function drumKind(m){if(m===35||m===36)return 'dhah';if(m>=37&&m<=40)return 'tak';if(m===42||m===44||m===46)return 'ceng';if(m===49||m===52||m===55||m===57)return 'gong';if(m===51||m===53||m===59)return 'kethuk';if([41,43,45,47,48,50].includes(m))return 'tung';return 'ket'}
+
+/* ---------- MIDI file reading ---------- */
+const td=typeof TextDecoder!=='undefined'?new TextDecoder('utf-8'):null;
+function txt(d,p,l){const u=new Uint8Array(d.buffer,d.byteOffset+p,Math.max(0,Math.min(l,d.byteLength-p)));try{return td?td.decode(u):String.fromCharCode(...u)}catch(e){return ''}}
+function vlq(d,o){let v=0,b,k=0;do{b=d.getUint8(o.p++);v=(v<<7)|(b&127)}while(b&128&&++k<4);return v}
+function parseMidi(buf){
+  const d=new DataView(buf), len=d.byteLength;
+  const tag=p=>p+4<=len?String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3)):'';
+  let base=0; if(tag(0)==='RIFF'&&tag(8)==='RMID') base=20;
+  if(len<base+14||tag(base)!=='MThd') throw new Error('ini bukan file MIDI');
+  const hl=d.getUint32(base+4), ntr=d.getUint16(base+10), div=d.getUint16(base+12);
+  if(div&0x8000) throw new Error('format waktu SMPTE belum didukung');
+  if(!div) throw new Error('header MIDI rusak');
+  const o={p:base+8+hl}, tracks=[], tempos=[], tsigs=[], lyr=[]; let ks=null, title='';
+  for(let t=0;t<ntr&&o.p+8<=len;t++){
+    const id=tag(o.p), tl=d.getUint32(o.p+4); o.p+=8; const end=Math.min(o.p+tl,len);
+    if(id!=='MTrk'){o.p=end;continue}
+    let tick=0,rs=0,name='';const on=new Map(),notes=[],prog={};
+    try{
+      while(o.p<end){
+        tick+=vlq(d,o); let s=d.getUint8(o.p);
+        if(s<0x80){if(!rs)break;s=rs}else{o.p++;if(s<0xF0)rs=s}
+        if(s===0xFF){const ty=d.getUint8(o.p++),l=vlq(d,o);
+          if(ty===0x2F) break;
+          if(ty===0x51&&l>=3) tempos.push({tick,us:(d.getUint8(o.p)<<16)|(d.getUint8(o.p+1)<<8)|d.getUint8(o.p+2)});
+          else if(ty===0x58&&l>=2) tsigs.push({tick,n:d.getUint8(o.p),dd:Math.pow(2,d.getUint8(o.p+1))});
+          else if(ty===0x59&&l>=2&&!ks) ks={sf:d.getInt8(o.p),mi:d.getUint8(o.p+1)};
+          else if(ty===0x03&&!name) name=txt(d,o.p,l).trim();
+          else if(ty===0x05||(ty===0x01&&tick>0)) lyr.push({tick,text:txt(d,o.p,l)});
+          o.p+=l}
+        else if(s===0xF0||s===0xF7){o.p+=vlq(d,o)}
+        else{const hi=s&0xF0,ch=s&15,a=d.getUint8(o.p++),b=(hi===0xC0||hi===0xD0)?0:d.getUint8(o.p++);
+          if(hi===0x90&&b>0){const k=ch*128+a,pr=on.get(k);if(pr)notes.push({t0:pr.tick,t1:Math.max(tick,pr.tick+1),m:a,v:pr.v,ch});on.set(k,{tick,v:b})}
+          else if(hi===0x80||hi===0x90){const k=ch*128+a,pr=on.get(k);if(pr){notes.push({t0:pr.tick,t1:Math.max(tick,pr.tick+1),m:a,v:pr.v,ch});on.delete(k)}}
+          else if(hi===0xC0&&prog[ch]===undefined) prog[ch]=a}
+      }
+    }catch(e){/* truncated track: keep what was read */}
+    for(const [k,pr] of on) notes.push({t0:pr.tick,t1:Math.max(tick,pr.tick+div/2),m:k%128,v:pr.v,ch:Math.floor(k/128)});
+    o.p=end;
+    if(!title&&name&&!notes.length) title=name;
+    const chs=[...new Set(notes.map(n=>n.ch))].sort((a,b)=>a-b);
+    for(const ch of chs){
+      const ns=notes.filter(n=>n.ch===ch).sort((a,b)=>a.t0-b.t0||a.m-b.m);
+      tracks.push({name:(name||`Trek ${t+1}`)+(chs.length>1?` · kanal ${ch+1}`:''),ch,prog:prog[ch]??-1,notes:ns,drum:ch===9});
+    }
+  }
+  if(!tracks.length) throw new Error('tidak ada nada di file ini');
+  return {div,tracks,tempos,tsigs,ks,lyr,title};
+}
+function tempoMap(md){
+  const T=md.tempos.slice().sort((a,b)=>a.tick-b.tick);
+  if(!T.length||T[0].tick>0) T.unshift({tick:0,us:500000});
+  const seg=[]; for(const x of T){const p=seg[seg.length-1];seg.push({tick:x.tick,sec:p?p.sec+(x.tick-p.tick)*p.spt:0,spt:x.us/1e6/md.div})}
+  const at=tick=>{let lo=0,hi=seg.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(seg[m].tick<=tick)lo=m;else hi=m-1}const s=seg[lo];return s.sec+(tick-s.tick)*s.spt};
+  const t0=T.filter(x=>x.tick===0).pop()||T[0];
+  return {at,bpm:60e6/t0.us};
+}
+function grid(md,lastTick){
+  const TS=md.tsigs.slice().sort((a,b)=>a.tick-b.tick); if(!TS.length||TS[0].tick>0) TS.unshift({tick:0,n:4,dd:4});
+  const bars=[],beats=[]; let tick=0,i=0;
+  while(tick<=lastTick&&bars.length<4000){
+    while(i+1<TS.length&&TS[i+1].tick<=tick)i++;
+    const ts=TS[i],bt=md.div*4/(ts.dd||4),n=Math.max(1,Math.min(16,ts.n));
+    bars.push(tick); for(let k=0;k<n;k++) beats.push({tick:tick+k*bt,k,n});
+    tick+=bt*n;
+  }
+  return {bars,beats};
+}
+const KP=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],KM=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+function detectDo(md){
+  if(md.ks) return ((md.ks.sf*7)%12+12)%12;
+  const h=new Array(12).fill(0);
+  for(const tr of md.tracks) if(!tr.drum) for(const n of tr.notes) h[n.m%12]+=Math.min(4,(n.t1-n.t0)/md.div)+.25;
+  const mh=h.reduce((a,b)=>a+b,0)/12;
+  const corr=(P,k)=>{const mp=P.reduce((a,b)=>a+b,0)/12;let a=0,b=0,c=0;for(let i=0;i<12;i++){const x=h[(i+k)%12]-mh,y=P[i]-mp;a+=x*y;b+=x*x;c+=y*y}return a/(Math.sqrt(b*c)||1)};
+  let bs=-2,bd=0; for(let k=0;k<12;k++){const a=corr(KP,k);if(a>bs){bs=a;bd=k}const b=corr(KM,k);if(b>bs){bs=b;bd=(k+3)%12}}
+  return bd;
+}
+const NAMEMAP=[[/peking/i,'peking'],[/demung|balungan/i,'demung'],[/saron/i,'saron'],[/bonang/i,'bonang'],[/gend[eè]r/i,'gender'],[/gambang|xylo|marimba/i,'gambang'],[/suling|flute|seruling|recorder/i,'suling'],[/kempul|gong|bass|\bbas\b/i,'kempul']];
+function progInst(p){if(p<0)return null;if(p>=8&&p<=10||p===112)return 'peking';if(p===12||p===13||p===108)return 'gambang';if(p===14)return 'bonang';if(p>=32&&p<=39)return 'kempul';if(p>=56&&p<=63)return 'demung';if(p>=64&&p<=79)return 'suling';if(p>=80&&p<=87)return 'saron';if(p>=24&&p<=31||p>=96&&p<=119)return 'bonang';if(p>=120)return 'off';return 'gender'}
+const avgM=tr=>tr.notes.reduce((a,n)=>a+n.m,0)/tr.notes.length;
+function autoCfg(md){
+  let pl=-1,ps=-1e9; const endT=Math.max(1,...md.tracks.map(t=>t.notes[t.notes.length-1].t1));
+  md.tracks.forEach((tr,i)=>{
+    if(tr.drum||tr.notes.length<4) return;
+    let ov=0; for(let j=1;j<tr.notes.length;j++) if(tr.notes[j].t0<tr.notes[j-1].t1-md.div/16) ov++;
+    let r2=0; for(let j=2;j<tr.notes.length;j++) if(tr.notes[j].m===tr.notes[j-2].m&&tr.notes[j].m!==tr.notes[j-1].m) r2++;
+    const N=tr.notes.length, sc=(/melod|lead|vocal|voice|vokal|tema|theme|sinden|melody/i.test(tr.name)?100:0)+avgM(tr)/2-ov/N*30-r2/N*35+Math.min(18,Math.log2(N)*3)+(tr.notes[N-1].t0-tr.notes[0].t0)/endT*20-tr.ch*.5;
+    if(sc>ps){ps=sc;pl=i}
+  });
+  if(pl<0) pl=md.tracks.findIndex(t=>!t.drum);
+  const inst=md.tracks.map(tr=>{
+    if(tr.drum) return 'kendang';
+    const nm=NAMEMAP.find(([r])=>r.test(tr.name)); if(nm) return nm[1];
+    const a=avgM(tr), pi=progInst(tr.prog);
+    if(pi) return pi==='gender'&&a<50?'kempul':pi;
+    return a>=74?'peking':a>=62?'bonang':a>=50?'gender':'kempul';
+  });
+  return {player:pl,inst,key:'auto',simp:true,gong:!md.tracks.some(t=>t.drum)};
+}
+const SCI=[0,-1,1,-1,2,3,-1,4,-1,5,-1,6], DNS=[0,0,1,1,2,3,3,4,4,5,5,6], UPS=[0,1,1,2,2,3,4,4,5,5,6,6];
+const songDo=song=>song.cfg.key==='auto'?song.autoDo:+song.cfg.key;
+function playerSeq(song){
+  const tr=song.midi.tracks[song.cfg.player];
+  let pn=tr.notes.map(n=>({t:n.s0,m:n.m})).sort((a,b)=>a.t-b.t||b.m-a.m);
+  if(song.cfg.simp){const out=[];for(const n of pn){const L=out[out.length-1];if(L&&n.t-L.t<.035){if(n.m>L.m)out[out.length-1]=n;continue}if(L&&n.t-L.t<.09)continue;out.push(n)}pn=out}
+  const pc=songDo(song), base=60+pc-(pc>6?12:0); let acc=0;
+  const ss=pn.map((n,i)=>{const r=n.m-base,o=Math.floor(r/12),q=r-o*12;let di=SCI[q];if(di<0){acc++;const nx=pn[i+1];di=(nx&&nx.m>n.m)?UPS[q]:DNS[q]}return o*7+di});
+  const med=ss.slice().sort((a,b)=>a-b)[ss.length>>1]; let bo=0,bc=-1;
+  for(let k=-4;k<=4;k++){const c=ss.filter(s=>s+k*7>=S_MIN&&s+k*7<=S_MAX).length;if(c>bc||(c===bc&&Math.abs(med+k*7-3)<Math.abs(med+bo*7-3))){bc=c;bo=k}}
+  song.acc=acc; song.folded=pn.length-bc;
+  return pn.map((n,i)=>{let s=ss[i]+bo*7;while(s<S_MIN)s+=7;while(s>S_MAX)s-=7;return {t:n.t,s}});
+}
+function makeMidiSong(e,buf){
+  const md=parseMidi(buf), tm=tempoMap(md);
+  for(const tr of md.tracks) for(const n of tr.notes){n.s0=tm.at(n.t0);n.s1=tm.at(n.t1)}
+  const lastTick=Math.max(...md.tracks.map(tr=>tr.notes[tr.notes.length-1].t1));
+  const auto=autoCfg(md); if(auto.player<0) throw new Error('file ini hanya berisi drum, tidak ada trek bernada');
+  const cfg=Object.assign({},auto,e.cfg||{});
+  if(!Array.isArray(cfg.inst)||cfg.inst.length!==md.tracks.length) cfg.inst=auto.inst;
+  if(!(cfg.player>=0&&cfg.player<md.tracks.length)||md.tracks[cfg.player].drum) cfg.player=auto.player;
+  const song={id:e.id,c:'midi',t:e.name||md.title||'File MIDI',midi:md,tm,gr:grid(md,lastTick),cfg,entry:e,autoDo:detectDo(md),bpm:tm.bpm,m:4,pk:0,lastSec:tm.at(lastTick)};
+  e.cfg=cfg; refreshMidi(song); return song;
+}
+function refreshMidi(song){
+  const pc=songDo(song); song.key=pc>6?pc-12:pc;
+  song.pn=playerSeq(song);
+  const pn=song.pn, span=Math.max(1,pn[pn.length-1].t-pn[0].t), nps=pn.length/span;
+  song.lv=nps<1.8?1:nps<3.2?2:3;
+  const tr=song.midi.tracks[song.cfg.player];
+  song.r=`File MIDI · ${song.midi.tracks.length} trek · ${mmss(song.lastSec)}`;
+  song.d=`Kamu menabuh trek “${tr.name}” (${pn.length} nada) · do = ${KN[pc]}`;
+}
+
+/* ---------- song runs ---------- */
+function build(song,speed){
+  if(song.midi) return buildMidi(song,speed);
+  const spb=60/(song.bpm*speed), notes=[], lines=[], onB={}; let b=0;
+  const LL=song.x>1?Array.from({length:song.x},()=>song.L).flat():song.L;
+  LL.forEach(([str,lyr])=>{const idx=[],s0=b;for(const n of parse(str)){if(n.s!==null){idx.push(notes.length);notes.push({s:n.s,b,t:b*spb,j:null});if(Math.abs(b-Math.round(b))<1e-6)onB[Math.round(b)]=n.s}b+=n.b}lines.push({ts:s0*spb,te:b*spb,lyr,idx})});
+  const ev=notes.map(n=>({t:n.t,k:'n',s:n.s}));
+  const m=song.m,F=FORMS[song.form],cyc=F?F.cyc:m*4,gb=new Set(song.gb||[]),pk=song.pk,last=notes[notes.length-1],lastB=Math.round(last.b*4)/4,fast=spb<.45;
+  const bal=[];let ni=0,cs=notes[0].s;for(let i=0;i<=Math.ceil(b)+1;i++){while(ni<notes.length&&notes[ni].b<=i+1e-6){cs=notes[ni].s;ni++}bal[i]=cs}
+  const A=(t,inst,s,v,d)=>ev.push({t,k:'a',inst,f:fS(s,song.key,song.laras),v,d});
+  const KD={4:['dhah','ket','tung','tak'],3:['dhah','tak','tak'],6:['dhah','ket','tak','tung','ket','tak']}[m]||['dhah','tak'];
+  /* gamelan heterophony: every part elaborates the balungan (the melody note on each beat) */
+  for(let i=pk;i<=lastB+1e-6;i++){
+    const g=i-pk,t=i*spb,s=bal[i],nx=bal[i+1]??s,bp=g%m;
+    if(F){
+      if(!cyc){if(gb.has(i))ev.push({t,k:'c',y:'gong'});if(g%2===0)ev.push({t,k:'c',y:'kenong',s});else if(g%4===3)ev.push({t,k:'c',y:'kempul',s})}
+      else if(g%cyc===0)ev.push({t,k:'c',y:'gong'},{t,k:'c',y:'kenong',s});else if(g%F.kn===0)ev.push({t,k:'c',y:'kenong',s});else if(g%F.kn===F.kn/2&&g%cyc>F.kn)ev.push({t,k:'c',y:'kempul',s});
+      if(F.kt(g))ev.push({t,k:'c',y:'kethuk'});
+    }else{
+      if(g%cyc===0)ev.push({t,k:'c',y:'gong'},{t,k:'c',y:'kenong',s});else if(bp===0)ev.push({t,k:'c',y:'kenong',s});else if(m===4&&g%4===2&&g%cyc>4)ev.push({t,k:'c',y:'kempul',s});
+      if(m===4?g%2===1:m===6?bp===3:bp===1)ev.push({t,k:'c',y:'kethuk'});
+    }
+    /* in a gending the demung plays the balungan as written and rests on the dots */
+    if(F){if(onB[i]!=null)A(t,'demung',onB[i],.6,spb*2)}else if(!fast||g%2===0)A(t,'demung',s,.6,fast?2*spb:spb);
+    if(fast)A(t,'peking',s,.35,spb);else{A(t,'peking',s,.35,spb/2);A(t+spb/2,'peking',s,.3,spb/2)}
+    if(g%2===0){const sp=fast?spb:spb/2;[s,nx,s,nx].forEach((x,k)=>{if(!fast||k<2)A(t+k*sp,'bonang',x,k%2?.32:.38,sp)});[s-7,s-5,s-3,s].forEach((x,k)=>{if(!fast||k<2)A(t+k*sp,'gender',x,.3,sp*2)})}
+    ev.push({t,k:'d',y:KD[bp%KD.length],v:.8});
+    if(m===4&&bp===1)ev.push({t:t+spb/2,k:'d',y:'tak',v:.55});
+  }
+  if(!ev.some(e=>e.y==='gong'&&Math.abs(e.t-last.t)<1e-3))ev.push({t:last.t,k:'c',y:'gong'},{t:last.t,k:'c',y:'kempul',s:last.s});
+  const lead=Math.max(2.3,4*spb);
+  for(let k=4;k>=1;k--)if(k*spb<=lead-.05)ev.push({t:-k*spb,k:'tick',n:k});
+  ev.sort((a,b)=>a.t-b.t);
+  const bars=[];for(let t=pk*spb;t<=b*spb+1e-6;t+=m*spb)bars.push(t);
+  return {song,spb,notes,lines,ev,lead,dur:b*spb,bars};
+}
+function buildMidi(song,sp){
+  const md=song.midi,cfg=song.cfg,tm=song.tm;
+  const notes=song.pn.map(n=>({s:n.s,t:n.t/sp,j:null}));
+  const ev=notes.map(n=>({t:n.t,k:'n',s:n.s}));
+  md.tracks.forEach((tr,i)=>{
+    const inst=cfg.inst[i]; if(i===cfg.player||inst==='off') return;
+    for(const n of tr.notes){
+      const t=n.s0/sp,v=n.v/127;
+      if(tr.drum){const k=drumKind(n.m);if(k==='gong'||k==='kethuk')ev.push({t,k:'c',y:k});else ev.push({t,k:'d',y:k,v})}
+      else ev.push({t,k:'a',inst,f:440*Math.pow(2,(n.m-69)/12),v,d:(n.s1-n.s0)/sp});
+    }
+  });
+  const lastT=Math.max(song.lastSec/sp,notes[notes.length-1].t);
+  if(cfg.gong){
+    let bar=-1,ni=0,cs=notes[0].s;
+    for(const b of song.gr.beats){
+      const t=tm.at(b.tick)/sp; if(b.k===0)bar++; if(t>lastT+.01)break;
+      while(ni<notes.length&&notes[ni].t<=t+1e-3){cs=notes[ni].s;ni++}
+      if(b.k===0){if(bar%4===0)ev.push({t,k:'c',y:'gong'});ev.push({t,k:'c',y:'kenong',s:cs})}
+      else if(b.n>=4&&b.k===b.n/2&&bar%4)ev.push({t,k:'c',y:'kempul',s:cs});
+      if(b.k%2===1)ev.push({t,k:'c',y:'kethuk'});
+    }
+  }
+  const bars=song.gr.bars.map(tk=>tm.at(tk)/sp).filter(t=>t<=lastT+.01);
+  const lines=[];
+  for(let i=0;i<bars.length;i+=2){
+    const ts=i===0?-99:bars[i],te=bars[i+2]??lastT+99,idx=[];
+    notes.forEach((n,j)=>{if(n.t>=ts-1e-3&&n.t<te-1e-3)idx.push(j)});
+    let ly='';for(const l of md.lyr){const t=tm.at(l.tick)/sp;if(t<ts-1e-3||t>=te-1e-3)continue;const x=l.text.replace(/[\\\/]/g,' ');if(ly&&!/\s$/.test(ly)&&!/^\s/.test(x)&&x.trim().length>3)ly+=' ';ly+=x}
+    if(idx.length||ly.trim()) lines.push({ts:Math.max(0,ts),te,lyr:ly.replace(/\s+/g,' ').trim(),idx});
+  }
+  if(!lines.length) lines.push({ts:0,te:lastT+99,lyr:'',idx:notes.map((n,j)=>j)});
+  const spb=(tm.at(md.div)-tm.at(0))/sp, lead=Math.max(2.3,4*spb);
+  for(let k=4;k>=1;k--)if(k*spb<=lead-.05)ev.push({t:-k*spb,k:'tick',n:k});
+  ev.sort((a,b)=>a.t-b.t);
+  return {song,spb,notes,lines,ev,lead,dur:lastT,bars};
+}
+const visQ=[];
+function startRun(mode){
+  if(!audio()) return;
+  if(paused){paused=false;ac.resume()}
+  visQ.length=0; lastMode=mode;
+  run=build(cur,st.speed); Object.assign(run,{mode,ei:0,ci:0,ni:0,next:0,gi:-1,bi:0,score:0,combo:0,maxc:0,cnt:{pas:0,bagus:0,lumayan:0,lewat:0,salah:0},done:false});
+  if(mode==='practice') run.pt=-1.6; else run.t0=ac.currentTime+run.lead;
+  let lo=S_MAX,hi=S_MIN; for(const n of run.notes){if(n.s<lo)lo=n.s;if(n.s>hi)hi=n.s}
+  while(hi-lo<7){if(lo>S_MIN)lo--;if(hi-lo<7&&hi<S_MAX)hi++}
+  renderBars(lo,hi);
+  $('#picker').hidden=$('#result').hidden=$('#pauseOv').hidden=true;
+  $('#hud').hidden=$('#lyric').hidden=false; ovl();
+  $('#hTitle').textContent=cur.t;
+  $('#hMode').textContent={play:'Main',practice:'Latihan',listen:'Dengarkan'}[mode]+' · '+Math.round(st.speed*100)+'% · '+RIC[st.ric].n+(cur.midi?' · MIDI':'')+(cur.laras?' · '+LARAS[cur.laras].n:'');
+  hud.s=hud.c=null; ly.l=ly.n=-1; updWant();
+}
+function exitRun(){
+  run=null; visQ.length=0;
+  if(paused){paused=false;ac&&ac.resume()}
+  $('#hud').hidden=$('#lyric').hidden=$('#pauseOv').hidden=true;
+  renderBars(S_MIN,S_MAX);
+  if(st.mode==='song'){$('#picker').hidden=false;renderPicker()}
+  ovl();
+}
+const mult=c=>c>=50?4:c>=25?3:c>=10?2:1;
+const JL={pas:'Pas!',bagus:'Bagus',lumayan:'Lumayan'};
+function judgePlay(s){
+  const T=ac.currentTime-run.t0, ns=run.notes; let bn=null,bd=9;
+  for(let i=run.ni;i<ns.length;i++){const n=ns[i];if(n.t-T>.2)break;if(n.j||n.s!==s)continue;const d=Math.abs(n.t-T);if(d<bd){bd=d;bn=n}}
+  if(bn&&bd<=.15){
+    const j=bd<=.055?'pas':bd<=.105?'bagus':'lumayan';
+    bn.j=j; run.cnt[j]++; run.combo++; run.maxc=Math.max(run.maxc,run.combo);
+    run.score+=({pas:300,bagus:200,lumayan:100})[j]*mult(run.combo);
+    pop(JL[j],j==='pas'?'pas':''); spawnHit(s);
+    while(run.ni<ns.length&&ns[run.ni].j) run.ni++;
+    return;
+  }
+  for(let i=run.ni;i<ns.length;i++){const n=ns[i];if(n.t-T>.22)break;if(!n.j&&Math.abs(n.t-T)<=.22){run.cnt.salah++;run.combo=0;pop('Salah bilah','bad');flashBar(s,true);return}}
+}
+function judgePractice(s){
+  const nx=run.notes[run.next]; if(!nx) return;
+  if(nx.t-run.pt>.5) return;
+  if(s===nx.s){nx.j='pas';run.next++;run.cnt.pas++;run.combo++;run.maxc=Math.max(run.maxc,run.combo);run.score+=100*mult(run.combo);spawnHit(s);pop('Pas!','pas')}
+  else{run.cnt.salah++;run.combo=0;flashBar(s,true);pop('Bukan itu','bad')}
+  updWant();
+}
+function checkMiss(T){
+  const ns=run.notes;
+  for(let i=run.ni;i<ns.length;i++){const n=ns[i];if(n.t>T-.15)break;if(!n.j){n.j='lewat';run.cnt.lewat++;run.combo=0;pop('Lewat','bad')}}
+  while(run.ni<ns.length&&ns[run.ni].j) run.ni++;
+}
+function fire(e,at){
+  if(e.k==='c')colot(e.y,at,e.s);else if(e.k==='a')playAcc(e,at);else if(e.k==='d')drum(e.y,at,e.v);
+}
+function stepPractice(dt){
+  const nx=run.notes[run.next]; let np=run.pt+dt;
+  if(nx&&np>=nx.t){np=nx.t;if(st.guide&&run.gi!==run.next){run.gi=run.next;strike(nx.s,ac.currentTime,1,true)}}
+  while(run.ci<run.ev.length&&run.ev[run.ci].t<=np){const e=run.ev[run.ci++];if(st.iringan&&e.k!=='n'&&e.k!=='tick')fire(e,ac.currentTime)}
+  run.pt=np;
+  if(!nx&&np>run.dur+1.2) finish();
+}
+function updWant(){
+  for(const b of barsEl.children) b.classList.remove('want');
+  if(run&&run.mode==='practice'){const nx=run.notes[run.next];if(nx){const b=barsEl.querySelector(`[data-s="${nx.s}"]`);if(b)b.classList.add('want')}}
+}
+const GR=[[95,'Empu',3],[85,'Niyaga mahir',3],[72,'Niyaga',2],[55,'Cantrik',1],[0,'Terus berlatih',0]];
+function finish(){
+  if(!run||run.done) return; run.done=true;
+  const r=run; updWant();
+  if(r.mode==='listen'){exitRun();return}
+  const c=r.cnt,N=r.notes.length;
+  const acc=r.mode==='play'?(c.pas+c.bagus*.75+c.lumayan*.45)/N*100:c.pas/Math.max(1,c.pas+c.salah)*100;
+  let g=GR.find(x=>acc>=x[0]); if(g[1]==='Empu'&&(r.mode!=='play'||c.lewat)) g=GR[1];
+  let isNew=false;
+  if(r.mode==='play'){const b=best[cur.id];if(r.score>0&&(!b||r.score>b.s)){best[cur.id]={s:Math.round(r.score),g:g[1]};isNew=true;save()}}
+  $('#rSong').textContent=cur.t+' · '+(r.mode==='play'?'Main':'Latihan')+' '+Math.round(st.speed*100)+'%';
+  $('#rGrade').textContent=g[1];
+  const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.2 6.1 20.6l1.4-6.6-5-4.6 6.6-.7z" fill="${on?'var(--hot)':'none'}" stroke="var(--hot)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  $('#rStars').innerHTML=[0,1,2].map(i=>star(i<g[2])).join('');
+  $('#rScore').textContent=fmt(r.score);
+  $('#rSub').textContent=`skor · ketepatan ${Math.round(acc)}% · beruntun terpanjang ${r.maxc}`;
+  const rows=r.mode==='play'?[['Pas',c.pas],['Bagus',c.bagus],['Lumayan',c.lumayan],['Lewat',c.lewat],['Salah bilah',c.salah]]:[['Tepat',c.pas],['Salah tabuh',c.salah]];
+  const tot=Math.max(1,...rows.map(x=>x[1]),N);
+  $('#rStats').innerHTML=rows.map(([k,v])=>`<div class="st"><span>${k}</span><span class="bw"><i style="width:${v/tot*100}%"></i></span><em>${v}</em></div>`).join('');
+  $('#rNew').hidden=!isNew;
+  run=null; visQ.length=0;
+  $('#hud').hidden=$('#lyric').hidden=true; $('#result').hidden=false; ovl();
+}
+const ovl=()=>$('#app').classList.toggle('ovl',!$('#picker').hidden||!$('#result').hidden);
+function pause(){
+  if(!run||run.done||paused) return; paused=true;
+  if(run.mode!=='practice'&&ac) ac.suspend();
+  $('#pauseOv').hidden=false;
+}
+function resume(){if(!paused)return;paused=false;$('#pauseOv').hidden=true;if(ac)ac.resume()}
+
+/* ---------- scheduler ---------- */
+const jam={i:0,next:0};
+function lancaran(i){const g=i%16,a=[];if(g===0)a.push('gong','kenong');else if(g%4===0)a.push('kenong');else if(g%4===2&&g>4)a.push('kempul');if(g%2===1)a.push('kethuk');return a}
+setInterval(()=>{
+  if(!ac||paused) return;
+  const now=ac.currentTime, hz=now+.15;
+  if(run&&!run.done&&run.mode!=='practice'){
+    while(run.ei<run.ev.length&&run.t0+run.ev[run.ei].t<=hz){
+      const e=run.ev[run.ei++], at=run.t0+e.t;
+      if(e.k==='n'){if(run.mode==='listen'){strike(e.s,at,.95);visQ.push({t:at,k:'bar',s:e.s})}else if(st.guide)strike(e.s,at,1,true)}
+      else if(e.k==='tick'){colot('kempyang',at,null,true);visQ.push({t:at,k:'count',n:e.n})}
+      else if(st.iringan) fire(e,at);
+    }
+  }
+  if(st.mode==='free'&&st.jam&&!run){
+    if(jam.next<now) jam.next=now+.05;
+    while(jam.next<=hz){for(const y of lancaran(jam.i))colot(y,jam.next);jam.i++;jam.next+=60/st.tempo}
+  }
+},25);
+
+/* ---------- bars ---------- */
+const barsEl=$('#bars');
+function renderBars(lo,hi){
+  const L=LARAS[curLar()]; let h='';
+  for(let s=lo;s<=hi;s++){
+    const d=deg(s),o=oc(s),off=L.c[d-1]==null,H=100-(s-S_MIN)/(S_MAX-S_MIN)*34;
+    h+=`<button class="bar${off?' off':''}" data-s="${s}" style="--h:${H.toFixed(1)}%" tabindex="-1" aria-label="Bilah ${d}${o>0?' tinggi':o<0?' rendah':''}"><i class="gl"></i>${nHTML(s).replace('class="nn"','class="nn n"')}<kbd>${KL[s]}</kbd></button>`;
+  }
+  barsEl.innerHTML=h; barsEl.parentElement.classList.toggle('nokbd',!st.kbd);
+  requestAnimationFrame(lanesCache);
+}
+function flashBar(s,bad){
+  const b=barsEl.querySelector(`[data-s="${s}"]`); if(!b||!b.animate) return;
+  if(bad){b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:180});return}
+  b.animate([{transform:'translateY(4px) scaleY(.985)'},{transform:'none'}],{duration:190,easing:'ease-out'});
+  b.firstElementChild.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out'});
+}
+const tape=[];
+function hit(s){
+  if(s<S_MIN||s>S_TOP||paused||!barsEl.querySelector(`[data-s="${s}"]`)) return;
+  if(LARAS[curLar()].c[deg(s)-1]==null){flashBar(s,true);return}
+  if(!audio()) return;
+  strike(s,ac.currentTime,1); flashBar(s);
+  if(run&&!run.done){if(run.mode==='play')judgePlay(s);else if(run.mode==='practice')judgePractice(s)}
+  else{spawnFree(s);if(st.mode==='free'){tape.push(s);if(tape.length>48)tape.shift();const t=$('#tapeN');t.innerHTML=tape.map(nHTML).join('');t.scrollLeft=t.scrollWidth}}
+}
+const act=new Map();
+barsEl.addEventListener('pointerdown',e=>{const b=e.target.closest('.bar');if(!b)return;e.preventDefault();const s=+b.dataset.s;act.set(e.pointerId,s);hit(s);try{barsEl.setPointerCapture(e.pointerId)}catch(x){}});
+barsEl.addEventListener('pointermove',e=>{if(!act.has(e.pointerId))return;const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.bar');if(!b)return;const s=+b.dataset.s;if(s!==act.get(e.pointerId)){act.set(e.pointerId,s);hit(s)}});
+const up=e=>act.delete(e.pointerId);
+barsEl.addEventListener('pointerup',up); barsEl.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{
+  const tg=e.target.tagName;
+  if(tg==='SELECT'||(tg==='INPUT'&&e.target.type!=='range')) return;
+  if(e.code==='Space'&&(run||paused)){e.preventDefault();paused?resume():pause();return}
+  if(e.code==='Escape'){if(paused)resume();else if(run)pause();return}
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey) return;
+  const s=KEYS[e.code]; if(s===undefined) return;
+  e.preventDefault(); hit(s);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
+/* ---------- canvas ---------- */
+const cv=$('#cv'), g=cv.getContext('2d'), FALL=2.1;
+let dpr=1,W=0,H=0,lanes={},lx0=0,lx1=0,COL={},gongCv=null,gy=0,gongP=0;
+const fx=[];
+function lanesCache(){
+  const cr=cv.getBoundingClientRect(); lanes={}; lx0=1e9; lx1=-1e9;
+  for(const b of barsEl.children){const r=b.getBoundingClientRect();lanes[b.dataset.s]={x:r.left-cr.left+r.width/2,w:r.width};lx0=Math.min(lx0,r.left-cr.left);lx1=Math.max(lx1,r.right-cr.left)}
+}
+function resize(){
+  dpr=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); lanesCache(); drawGong();
+}
+function readCols(){
+  const p=$('#probe'),get=k=>{p.style.color=`var(${k})`;return getComputedStyle(p).color};
+  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut')}; drawGong();
+}
+function drawGong(){
+  if(!W||!H||!COL.gold) return;
+  gongCv=gongCv||document.createElement('canvas'); gongCv.width=W*dpr; gongCv.height=H*dpr;
+  const c=gongCv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+  const R=Math.min(W*.2,H*.3), cx=W/2, cy=H*.47, pw=Math.max(7,R*.1), sp=R*1.5, top=cy-R*1.38; gy=cy;
+  c.fillStyle=c.strokeStyle=COL.gold;
+  c.fillRect(cx-sp-pw/2,top,pw,H-top); c.fillRect(cx+sp-pw/2,top,pw,H-top);
+  c.fillRect(cx-sp-pw*1.4,top-pw*.3,sp*2+pw*2.8,pw*1.15);
+  c.lineWidth=pw*.55;
+  for(const k of [-1,1]){c.beginPath();c.arc(cx+k*(sp+pw*2.1),top-pw*.8,pw*1.05,0,Math.PI*1.6);c.stroke()}
+  c.lineWidth=2.5; c.beginPath(); c.moveTo(cx-R*.42,top+pw); c.lineTo(cx-R*.2,cy-R*.97); c.moveTo(cx+R*.42,top+pw); c.lineTo(cx+R*.2,cy-R*.97); c.stroke();
+  const gr=c.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R); gr.addColorStop(0,COL.goldL); gr.addColorStop(.6,COL.gold); gr.addColorStop(1,'rgba(40,20,5,.9)');
+  c.fillStyle=gr; c.beginPath(); c.arc(cx,cy,R,0,7); c.fill();
+  c.strokeStyle='rgba(40,20,5,.55)'; c.lineWidth=R*.035; c.beginPath(); c.arc(cx,cy,R*.8,0,7); c.stroke(); c.beginPath(); c.arc(cx,cy,R*.42,0,7); c.stroke();
+  const bg=c.createRadialGradient(cx-R*.08,cy-R*.1,R*.02,cx,cy,R*.25); bg.addColorStop(0,'#fff3c8'); bg.addColorStop(.5,COL.goldL); bg.addColorStop(1,COL.gold);
+  c.fillStyle=bg; c.beginPath(); c.arc(cx,cy,R*.25,0,7); c.fill();
+}
+function spawnHit(s){
+  const L=lanes[s]; if(!L) return; const t=performance.now()/1000, y=H-6;
+  fx.push({k:'ring',x:L.x,y,t0:t,life:.45,w:L.w});
+  for(let i=0;i<9;i++) fx.push({k:'sp',x:L.x+(Math.random()-.5)*L.w*.6,y,vx:(Math.random()-.5)*80,vy:-140-Math.random()*170,t0:t,life:.6});
+  if(fx.length>500) fx.splice(0,fx.length-500);
+}
+function spawnFree(s){
+  const L=lanes[s]; if(!L) return; const t=performance.now()/1000;
+  fx.push({k:'ring',x:L.x,y:H-6,t0:t,life:1.1,w:L.w*1.6},{k:'num',x:L.x,y:H-30,t0:t,life:1.5,s});
+  if(fx.length>500) fx.splice(0,fx.length-500);
+}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function drawNote(x,y,w,n,hl,fade){
+  const nw=Math.max(14,w*.84), nh=Math.max(17,Math.min(28,w*.6));
+  g.save(); g.globalAlpha=fade;
+  rr(x-nw/2,y-nh,nw,nh,6);
+  const gr=g.createLinearGradient(0,y-nh,0,y); gr.addColorStop(0,'#f8dd9a'); gr.addColorStop(1,'#a3692a');
+  g.fillStyle=gr; g.fill(); g.lineWidth=hl?3:1.5; g.strokeStyle=hl?COL.hot:'rgba(60,30,6,.75)'; g.stroke();
+  g.fillStyle='#3b2306'; g.font=`800 ${Math.round(Math.min(17,nh*.62))}px "Plus Jakarta Sans",sans-serif`; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(deg(n.s),x,y-nh/2+1);
+  const o=oc(n.s); if(o){g.beginPath();g.arc(x,o>0?y-nh+3.5:y-3.5,2,0,7);g.fill()}
+  g.restore();
+}
+function draw(T){
+  g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const hy=H-6, songOn=T!==null&&run;
+  if(gongCv){const a=Math.min(1,(songOn?.13:.24)+gongP*.45),sc=1+gongP*.025;g.save();g.globalAlpha=a;g.translate(W/2,gy);g.scale(sc,sc);g.translate(-W/2,-gy);g.drawImage(gongCv,0,0,W,H);g.restore()}
+  g.strokeStyle=COL.gold; g.lineWidth=1; g.globalAlpha=.12;
+  for(const k in lanes){const L=lanes[k];g.beginPath();g.moveTo(L.x,songOn?0:hy*.55);g.lineTo(L.x,hy);g.stroke()}
+  g.globalAlpha=1;
+  if(songOn){
+    const pxs=(hy-16)/FALL, B=run.bars;
+    g.fillStyle=COL.gold; g.globalAlpha=.22;
+    if(pxs>0){while(run.bi<B.length-1&&B[run.bi]<T-1)run.bi++;for(let i=run.bi;i<B.length;i++){const y=hy-(B[i]-T)*pxs;if(y<0)break;if(y<=hy)g.fillRect(lx0,y,lx1-lx0,1.5)}}
+    g.globalAlpha=1;
+    if(run.mode==='practice'){const nx=run.notes[run.next],L=nx&&lanes[nx.s];if(L){const gr=g.createLinearGradient(0,0,0,hy);gr.addColorStop(0,'rgba(255,200,90,0)');gr.addColorStop(1,'rgba(255,200,90,.28)');g.fillStyle=gr;g.fillRect(L.x-L.w/2,0,L.w,hy)}}
+    const i0=Math.max(0,(run.mode==='practice'?run.next:run.ni)-3), nx=run.notes[run.next];
+    for(let i=i0;i<run.notes.length;i++){
+      const n=run.notes[i],dn=n.t-T; if(dn>FALL+.1) break;
+      if(n.j&&n.j!=='lewat') continue;
+      if(run.mode==='listen'&&dn<-.03) continue;
+      if(n.j==='lewat'&&dn<-.6) continue;
+      const L=lanes[n.s]; if(!L) continue;
+      drawNote(L.x,hy-dn*pxs,L.w,n,run.mode==='practice'&&n===nx,n.j==='lewat'?.3:Math.min(1,(FALL+.1-dn)*2.5));
+    }
+  }
+  g.fillStyle=COL.goldL; g.globalAlpha=songOn?.95:.5; g.fillRect(lx0-6,hy-1.5,(lx1-lx0)+12,3); g.globalAlpha=1;
+  const now=performance.now()/1000;
+  for(let i=fx.length-1;i>=0;i--){
+    const f=fx[i],age=now-f.t0,a=age/f.life; if(a>=1){fx.splice(i,1);continue}
+    g.globalAlpha=1-a;
+    if(f.k==='ring'){g.strokeStyle=COL.goldL;g.lineWidth=3*(1-a)+1;g.beginPath();g.ellipse(f.x,f.y,f.w*.5+a*f.w*1.6,6+a*f.w*.5,0,0,7);g.stroke()}
+    else if(f.k==='sp'){g.fillStyle=COL.goldL;g.fillRect(f.x+f.vx*age-1.5,f.y+f.vy*age+260*age*age-1.5,3,3)}
+    else{g.fillStyle=COL.ink;g.font='800 24px "Plus Jakarta Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';const y=f.y-a*H*.5;g.fillText(deg(f.s),f.x,y);const o=oc(f.s);if(o){g.beginPath();g.arc(f.x,o>0?y-15:y+15,2.6,0,7);g.fill()}}
+  }
+  g.globalAlpha=1;
+}
+
+/* ---------- HUD / lyric ---------- */
+const hud={s:null,c:null}, ly={l:-1,n:-1};
+function updHud(T){
+  const sc=fmt(run.score); if(sc!==hud.s){hud.s=sc;$('#hScore').textContent=sc}
+  const cb=run.combo>=2?`${run.combo} beruntun · ×${mult(run.combo)}`:''; if(cb!==hud.c){hud.c=cb;$('#hCombo').textContent=cb}
+  $('#prog').style.width=Math.max(0,Math.min(100,T/run.dur*100))+'%';
+  let li=run.lines.findIndex(l=>T<l.te); if(li<0) li=run.lines.length-1;
+  if(li!==ly.l){ly.l=li;const l=run.lines[li];$('#lyTxt').textContent=l.lyr;$('#lyNot').innerHTML=l.idx.slice(0,24).map(i=>`<span data-i="${i}">${nHTML(run.notes[i].s)}</span>`).join('');ly.n=-1}
+  const ci=run.mode==='practice'?run.next:run.notes.findIndex(n=>n.t>T-.12);
+  if(ci!==ly.n){ly.n=ci;for(const sp of $('#lyNot').children)sp.classList.toggle('on',+sp.dataset.i===ci)}
+}
+function pop(txt,cls){const j=$('#judge');j.textContent=txt;j.className='judge '+(cls||'');j.animate&&j.animate([{opacity:0,transform:'translate(-50%,10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1.06)',offset:.25},{opacity:0,transform:'translate(-50%,-16px) scale(1)'}],{duration:620,easing:'ease-out'})}
+function doVis(v){
+  if(v.k==='gong') gongP=1;
+  else if(v.k==='bar'){flashBar(v.s);spawnHit(v.s)}
+  else if(v.k==='count'){const c=$('#count');c.textContent=v.n;c.animate&&c.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(1.15)'},{opacity:0,transform:'translate(-50%,-50%) scale(.9)'}],{duration:Math.min(700,run?run.spb*1000:600)})}
+}
+
+/* ---------- main loop ---------- */
+let lastF=performance.now();
+function loop(){
+  requestAnimationFrame(loop);
+  const np=performance.now(), dt=Math.min(.05,(np-lastF)/1000); lastF=np;
+  if(ac){const at=ac.currentTime;for(let i=0;i<visQ.length;){if(visQ[i].t<=at){doVis(visQ.splice(i,1)[0])}else i++}}
+  gongP*=Math.exp(-dt*2.2);
+  let T=null;
+  if(run&&!run.done){
+    if(run.mode==='practice'){if(!paused&&ac)stepPractice(dt);if(run)T=run.pt}
+    else if(ac){T=ac.currentTime-run.t0;if(run.mode==='play')checkMiss(T);if(T>run.dur+2.2)finish()}
+    if(run&&!run.done&&T!==null) updHud(T); else T=null;
+  }
+  draw(T);
+}
+
+/* ---------- MIDI library (kept in this browser) ---------- */
+const toB64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const fromB64=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
+function hash(u){let h=2166136261;for(let i=0;i<u.length;i++){h^=u[i];h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function saveLib(){for(;;){try{localStorage.setItem('tabuh.midi.v1',JSON.stringify(lib));return}catch(e){if(lib.length<=1)return;lib.shift()}}}
+function removeSong(id){const i=SONGS.findIndex(s=>s.id===id);if(i>=0)SONGS.splice(i,1)}
+function msg(t){$('#msg').textContent=t}
+function importBuf(buf,name){
+  const e={id:'midi:'+hash(new Uint8Array(buf)),name,b64:toB64(buf),cfg:null};
+  const old=lib.find(x=>x.id===e.id); if(old) e.cfg=old.cfg;
+  const song=makeMidiSong(e,buf);
+  lib=lib.filter(x=>x.id!==e.id); lib.push(e);
+  while(lib.length>8) removeSong(lib.shift().id);
+  removeSong(e.id); SONGS.push(song); saveLib();
+  st.sel=song.id; cur=song; st.filter='midi'; syncFil&&syncFil(); save();
+  if(st.mode!=='song') setMode('song'); else renderPicker();
+  const tr=song.midi.tracks[song.cfg.player];
+  msg(`“${name}” dimuat: ${song.midi.tracks.length} trek. Kamu menabuh “${tr.name}”; ganti trek atau ricikan di panel di bawah.`);
+}
+function importFile(file){
+  if(!file) return;
+  if(file.size>3e6){msg('File terlalu besar. Batasnya 3 MB.');return}
+  const name=file.name.replace(/\.(mid|midi|kar|rmi)$/i,'')||'File MIDI';
+  const go=buf=>{try{importBuf(buf,name)}catch(err){if(st.mode!=='song')setMode('song');msg(`Gagal membaca “${file.name}”: ${err.message}.`)}};
+  if(file.arrayBuffer) file.arrayBuffer().then(go,()=>msg('File tidak bisa dibaca.'));
+  else{const fr=new FileReader();fr.onload=()=>go(fr.result);fr.readAsArrayBuffer(file)}
+}
+function loadLib(){
+  try{lib=JSON.parse(localStorage.getItem('tabuh.midi.v1')||'[]')}catch(e){lib=[]}
+  if(!Array.isArray(lib)) lib=[];
+  lib=lib.filter(e=>{try{SONGS.push(makeMidiSong(e,fromB64(e.b64)));return true}catch(err){return false}});
+}
+function cfgChanged(){refreshMidi(cur);cur.entry.cfg=cur.cfg;saveLib();renderPicker()}
+
+/* ---------- UI ---------- */
+let syncFil=null;
+function segInit(id,items,get,set){
+  const el=$(id); el.innerHTML=items.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
+  const sync=()=>{for(const b of el.children)b.setAttribute('aria-pressed',String(b.dataset.v===String(get())))};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);sync();save()});
+  sync(); return sync;
+}
+function togInit(id,key,after){const b=$(id);const sync=()=>b.setAttribute('aria-pressed',String(!!st[key]));b.addEventListener('click',()=>{st[key]=!st[key];sync();save();after&&after()});sync();return sync}
+const nz=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function renderPicker(){
+  const q=nz($('#q').value.trim());
+  const list=SONGS.filter(s=>inCat(s,st.filter)&&(!q||nz(s.t+' '+s.r+' '+s.d).includes(q)));
+  for(const b of $('#filSeg').children){const c=b.querySelector('.ct');if(c)c.textContent=SONGS.filter(s=>inCat(s,b.dataset.v)).length}
+  $('#grid').innerHTML=list.length?list.map(s=>{const b=best[s.id];return `<button class="card${s.midi?' mid':''}" data-id="${esc(s.id)}" aria-pressed="${s.id===st.sel}"><span class="reg">${esc(s.r)}</span><b>${esc(s.t)}</b><span class="desc">${esc(s.d)}</span><span class="meta"><span class="lvl l${s.lv}"><i></i><i></i><i></i> ${LV[s.lv]}</span><span class="best">${b?'Rekor '+fmt(b.s)+' · '+b.g:''}</span></span></button>`}).join(''):`<p class="how empty">${q?'Tidak ada lagu yang cocok dengan pencarian ini.':st.filter==='midi'?'Belum ada file MIDI. Tekan “Impor MIDI”, seret file .mid ke sini, atau coba contohnya.':'Belum ada lagu di kategori ini.'}</p>`;
+  $('#selT').textContent=cur.t;
+  renderMidiPanel();
+}
+function renderMidiPanel(){
+  const p=$('#mp'); if(!cur.midi){p.hidden=true;return} p.hidden=false;
+  const md=cur.midi,cfg=cur.cfg;
+  $('#mpT').textContent=cur.t;
+  $('#mpI').textContent=`${md.tracks.length} trek · ${mmss(cur.lastSec)} · tempo awal ${Math.round(cur.bpm)} bpm`;
+  $('#mpKey').innerHTML=`<option value="auto">Otomatis (do = ${KN[cur.autoDo]})</option>`+KN.map((k,i)=>`<option value="${i}">do = ${k}</option>`).join('');
+  $('#mpKey').value=String(cfg.key);
+  $('#mpSimp').setAttribute('aria-pressed',String(!!cfg.simp)); $('#mpGong').setAttribute('aria-pressed',String(!!cfg.gong));
+  $('#mpTr').innerHTML=md.tracks.map((tr,i)=>{
+    const me=i===cfg.player, lo=Math.min(...tr.notes.map(n=>n.m)), hi=Math.max(...tr.notes.map(n=>n.m));
+    const opts=me?'<option>Kamu (pemain)</option>':(tr.drum?['kendang','off']:PITCHED).map(k=>`<option value="${k}"${cfg.inst[i]===k?' selected':''}>${ORK[k].n}</option>`).join('');
+    return `<div class="trk"><label class="pl"><input type="radio" name="mpPl" value="${i}"${me?' checked':''}${tr.drum?' disabled':''}>Tabuh</label><div class="tn2"><b>${esc(tr.name)}</b><span>${tr.notes.length} nada · ${tr.drum?'drum → kendang, ceng, gong':noteName(lo)+'–'+noteName(hi)}</span></div><select data-i="${i}" aria-label="Ricikan untuk ${esc(tr.name)}"${me?' disabled':''}>${opts}</select></div>`;
+  }).join('');
+  const notes=[];
+  if(cur.acc) notes.push(`${cur.acc} nada kromatis di trek yang kamu tabuh dibulatkan ke bilah terdekat.`);
+  if(cur.folded) notes.push(`${cur.folded} nada di luar jangkauan 15 bilah dipindah satu oktaf.`);
+  if(cfg.simp) notes.push('Akor dan nada yang terlalu rapat disederhanakan menjadi satu nada teratas.');
+  $('#mpN').textContent=notes.join(' ');
+}
+function setMode(m){
+  if(run||paused) exitRun();
+  st.mode=m; $('#app').dataset.mode=m; save();
+  for(const b of $('#modeSeg').children) b.setAttribute('aria-pressed',String(b.dataset.v===m));
+  $('#result').hidden=true; $('#picker').hidden=m!=='song'; $('#tape').hidden=m!=='free';
+  if(m==='free'){jam.i=0;if(ac)jam.next=ac.currentTime+.08}
+  renderBars(S_MIN,S_MAX); if(m==='song') renderPicker();
+  ovl();
+}
+function start(data){
+  try{const sv=JSON.parse(localStorage.getItem('tabuh.v1')||'null');if(sv){Object.assign(st,sv.st||{});best=sv.best||{}}}catch(e){}
+  if(data&&data.st){Object.assign(st,data.st);best=data.best||best}
+  loadLib();
+  cur=SONGS.find(s=>s.id===st.sel)||SONGS[0]; st.sel=cur.id;
+  $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)});
+  segInit('#ricSeg',Object.entries(RIC).map(([k,v])=>[k,v.n]),()=>st.ric,v=>{st.ric=v;audio();strike(4,ac?ac.currentTime:0,.8);flashBar(4)});
+  segInit('#larSeg',Object.entries(LARAS).map(([k,v])=>[k,v.n]),()=>st.laras,v=>{st.laras=v;$('#larDesc').textContent=LARAS[v].d;if(!run)renderBars(S_MIN,S_MAX)});
+  if(!CATS.some(c=>c[0]===st.filter)) st.filter='all';
+  syncFil=segInit('#filSeg',CATS.map(([v,l])=>[v,`${l}<span class="ct"></span>`]),()=>st.filter,v=>{st.filter=v;renderPicker()});
+  /* a search looks through every category */
+  $('#q').addEventListener('input',()=>{if($('#q').value.trim()&&st.filter!=='all'){st.filter='all';syncFil();save()}renderPicker()});
+  segInit('#spdSeg',[['0.5','50%'],['0.75','75%'],['1','100%']],()=>st.speed,v=>{st.speed=+v});
+  togInit('#irBtn','iringan'); togInit('#gdBtn','guide');
+  togInit('#jamBtn','jam',()=>{if(st.jam&&audio()){jam.i=0;jam.next=ac.currentTime+.08}});
+  togInit('#kbdBtn','kbd',()=>barsEl.parentElement.classList.toggle('nokbd',!st.kbd));
+  const tp=$('#tempo'); tp.value=st.tempo; $('#tempoO').textContent=st.tempo;
+  tp.addEventListener('input',()=>{st.tempo=+tp.value;$('#tempoO').textContent=st.tempo;save()});
+  const vl=$('#vol'); vl.value=st.vol;
+  vl.addEventListener('input',()=>{st.vol=+vl.value;if(master)master.gain.setTargetAtTime(st.vol/100,ac.currentTime,.02);save()});
+  const av=$('#accVol'); av.value=st.acc;
+  av.addEventListener('input',()=>{st.acc=+av.value;if(accBus)accBus.gain.setTargetAtTime(st.acc/100,ac.currentTime,.02);save()});
+  $('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const was=curLar();st.sel=b.dataset.id;cur=SONGS.find(s=>s.id===st.sel)||SONGS[0];msg('');if(curLar()!==was&&!run)renderBars(S_MIN,S_MAX);renderPicker();save()});
+  $('#grid').addEventListener('dblclick',e=>{if(e.target.closest('.card'))startRun('play')});
+  $('#goPlay').onclick=()=>startRun('play'); $('#goPrac').onclick=()=>startRun('practice'); $('#goLis').onclick=()=>startRun('listen');
+  $('#pauseBtn').onclick=pause; $('#pRes').onclick=resume; $('#pRe').onclick=()=>startRun(run?run.mode:lastMode); $('#pEx').onclick=exitRun;
+  $('#rAgain').onclick=()=>startRun(lastMode); $('#rBack').onclick=()=>{$('#result').hidden=true;exitRun()};
+  $('#tapeClr').onclick=()=>{tape.length=0;$('#tapeN').innerHTML=''};
+  $('#larDesc').textContent=LARAS[st.laras].d;
+  /* MIDI controls */
+  const fin=$('#midiIn');
+  $('#impBtn').onclick=()=>fin.click();
+  fin.addEventListener('change',()=>{importFile(fin.files[0]);fin.value=''});
+  $('#demoBtn').onclick=()=>{try{importBuf(fromB64(DEMO),'Cublak-Cublak Suweng (contoh aransemen gamelan)')}catch(err){msg('Contoh gagal dimuat: '+err.message)}};
+  $('#mpTr').addEventListener('change',e=>{const t=e.target;if(!cur.midi)return;if(t.name==='mpPl'){cur.cfg.player=+t.value}else if(t.dataset.i!==undefined){cur.cfg.inst[+t.dataset.i]=t.value}cfgChanged()});
+  $('#mpKey').addEventListener('change',e=>{cur.cfg.key=e.target.value==='auto'?'auto':+e.target.value;cfgChanged()});
+  $('#mpSimp').onclick=()=>{cur.cfg.simp=!cur.cfg.simp;cfgChanged()};
+  $('#mpGong').onclick=()=>{cur.cfg.gong=!cur.cfg.gong;cfgChanged()};
+  $('#mpDel').onclick=()=>{if(!cur.midi)return;const id=cur.id;lib=lib.filter(x=>x.id!==id);removeSong(id);saveLib();delete best[id];cur=SONGS[0];st.sel=cur.id;save();msg('File MIDI dihapus dari daftar.');renderPicker()};
+  const stg=$('#stage'); let dragN=0;
+  const isFile=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+  addEventListener('dragenter',e=>{if(!isFile(e))return;e.preventDefault();dragN++;stg.classList.add('drag')});
+  addEventListener('dragover',e=>{if(isFile(e))e.preventDefault()});
+  addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;stg.classList.remove('drag')}});
+  addEventListener('drop',e=>{if(!isFile(e))return;e.preventDefault();dragN=0;stg.classList.remove('drag');importFile(e.dataTransfer.files[0])});
+  new ResizeObserver(resize).observe(stg);
+  const ro2=new ResizeObserver(lanesCache); ro2.observe(barsEl);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readCols);
+  new MutationObserver(readCols).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  readCols(); setMode(st.mode); resize();
+  requestAnimationFrame(loop);
+}
+window.claude?.hot?.snapshot?.(()=>({st:{...st},best}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
