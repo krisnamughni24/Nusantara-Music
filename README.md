@@ -20,6 +20,7 @@ The whole game is a single self-contained file, `index.html`. It needs no build 
 The built-in songs are public-domain or traditional melodies:
 
 - Nusantara folk songs (lagu daerah)
+- Indonesian national songs by W.R. Supratman (Ibu Kita Kartini, Di Timur Matahari) and the 1868 hymn tune used for Ibu Pertiwi. Indonesia Raya is left out on purpose, because Law 24/2009 governs how the national anthem may be performed and adapted.
 - Javanese gending in their original laras
 - Japanese school and children's songs from before 1930
 - Irish and Scottish dance tunes
