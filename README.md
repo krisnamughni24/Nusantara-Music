@@ -1,6 +1,6 @@
 # Tabuh — gamelan piano
 
-Tabuh is a browser game where you play Indonesian gamelan bars (saron, gendèr, bonang, gambang) like a piano. Notes fall toward a gold line, Piano Tiles style, while a gamelan orchestra accompanies you.
+Tabuh is a browser game where you play Indonesian gamelan instruments like a piano. Notes fall toward a gold line, Piano Tiles style, while a gamelan orchestra accompanies you.
 
 The whole game is a single self-contained file, `index.html`. It needs no build step and no server code.
 
@@ -14,6 +14,13 @@ The whole game is a single self-contained file, `index.html`. It needs no build 
   - *Dengarkan*: the orchestra plays it for you
 - Keys: `A S D F G H J` (or `1`–`7`) play 1–7, `Q W E R T Y U` play the high octave, `B N M` play low 5, 6 and 7. Space pauses a song.
 - **Impor MIDI**: load your own `.mid` file, choose the track to play, and the gamelan plays the other tracks.
+- **Ricikan**: choose one of 25 instruments to play. The bars change material to match (bronze, kettle gongs, wood, bamboo or strings).
+  - Javanese gamelan: saron, demung, peking, slenthem, gendèr, gendèr panerus, bonang, bonang panerus, kenong, kempul, gambang, siter, rebab
+  - Balinese gamelan: gangsa, kantilan, reyong, rindik, jegog (paired instruments beat against each other, the *ombak* sound)
+  - Sundanese: angklung, calung, kacapi, suling
+  - Other Nusantara instruments: talempong (Minangkabau), kolintang (Minahasa), sasando (Rote)
+
+  All instruments are synthesised in the browser with the Web Audio API; no samples are loaded.
 
 ## Songs
 
@@ -24,11 +31,14 @@ The built-in songs are public-domain or traditional melodies:
 - Javanese gending in their original laras
 - Japanese school and children's songs from before 1930
 - Irish and Scottish dance tunes
-- Children's songs, holiday songs, world folk songs and classical themes
+- Children's songs, holiday songs and world folk songs
+- 73 classical pieces, sorted from easy to hard: Bach, Handel, Mozart, Haydn, Beethoven, Schubert, Schumann, Burgmüller, Czerny, Kuhlau, Tchaikovsky, Grieg, Brahms, Debussy, Satie, Joplin, Strauss, Sousa, Holst and others
 
 A melody is included only when its composer and lyricist died before 1956 and it was published before 1931, or when it is a traditional song with no known composer. Where only the melody is public domain, the song has no lyrics.
 
 Some Nusantara melodies were taken from the melody track of keyboard-arrangement MIDI files and their rhythm was quantised. These melodies may differ slightly from the versions taught in schools.
+
+Most classical melodies were extracted from the top voice of MIDI files from the [Mutopia Project](https://www.mutopiaproject.org/), whose editions are public domain or Creative Commons licensed. The game's bars are diatonic, so a piece is included only when almost all of its notes fit one major scale. In pieces with a few chromatic notes (at most about 6%), those notes are moved to the nearest bar below, and the song card mentions it when several notes were changed. A few notes far outside the bar range are moved by an octave.
 
 ## Deploying on Vercel
 
