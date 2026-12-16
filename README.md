@@ -29,7 +29,10 @@ The built-in songs are public-domain or traditional melodies:
 
 - Nusantara folk songs (lagu daerah)
 - Indonesian national songs by W.R. Supratman (Ibu Kita Kartini, Di Timur Matahari) and the 1868 hymn tune used for Ibu Pertiwi. Indonesia Raya is left out on purpose, because Law 24/2009 governs how the national anthem may be performed and adapted.
-- Javanese gending in their original laras
+- 54 Javanese gending in their original laras (slendro or pelog), with gong, kenong, kempul and kethuk placed by form:
+  - lancaran, bubaran, ladrang and ketawang, e.g. Ladrang Pangkur, Ladrang Moncèr, Ladrang Sri Widada, Ketawang Puspawarna, Ketawang Sukma Ilang, Bubaran Udan Mas
+  - the fast wayang forms: sampak, srepegan and ayak-ayakan
+  - *garap peking* versions, where you play the peking part: every balungan note twice, anticipating the beat
 - Japanese school and children's songs from before 1930
 - Irish and Scottish dance tunes
 - Children's songs, holiday songs and world folk songs
@@ -38,6 +41,8 @@ The built-in songs are public-domain or traditional melodies:
 A melody is included only when its composer and lyricist died before 1956 and it was published before 1931, or when it is a traditional song with no known composer. Where only the melody is public domain, the song has no lyrics.
 
 Some Nusantara melodies were taken from the melody track of keyboard-arrangement MIDI files and their rhythm was quantised. These melodies may differ slightly from the versions taught in schools.
+
+The balungan of most gending were transcribed from Appendix 2 (Javanese cipher notation) of *Karawitan: Source Readings in Javanese Gamelan and Vocal Music*, vol. 3, edited by Judith Becker (University of Michigan, 1988; open access through OAPEN), which collects notation from Javanese gending books. That notation gives the balungan in one octave, so the game places slendro pieces on a saron (low 6 up to high 1, choosing the octave with the smallest leap) and keeps pelog pieces within 1 to 7. Where a source gives no buka, the last two gatra of the gongan are used instead, and the song card says so.
 
 Most classical melodies were extracted from the top voice of MIDI files from the [Mutopia Project](https://www.mutopiaproject.org/), whose editions are public domain or Creative Commons licensed. The game's bars are diatonic, so a piece is included only when almost all of its notes fit one major scale. In pieces with a few chromatic notes (at most about 6%), those notes are moved to the nearest bar below, and the song card mentions it when several notes were changed. A few notes far outside the bar range are moved by an octave.
 
