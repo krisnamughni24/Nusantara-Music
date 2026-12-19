@@ -253,6 +253,7 @@ select{font-size:16px;min-height:42px;border:1px solid var(--ln);border-radius:1
 </style>
 <footer class="tools">
   <div class="grp"><span class="lb">Ricikan</span><button class="tog ricb" id="ricBtn" aria-haspopup="dialog"><b id="ricN">Saron</b><span id="ricG">Jawa</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <div class="grp"><span class="lb">Panggung</span><div class="seg" id="stgSeg" role="group" aria-label="Latar panggung"></div></div>
   <div class="grp fo"><span class="lb">Laras</span><div class="seg" id="larSeg"></div></div>
   <div class="grp fo"><button class="tog" id="jamBtn" aria-pressed="false">Iringan gong</button><label class="lb" for="tempo">Tempo</label><input id="tempo" type="range" min="50" max="160" value="88"><output id="tempoO">88</output></div>
   <div class="grp"><button class="tog" id="kbdBtn" aria-pressed="true">Huruf keyboard</button></div>
@@ -308,6 +309,1000 @@ select{font-size:16px;min-height:42px;border:1px solid var(--ln);border-radius:1
 </dialog>
 </div>
 
+<script>
+/* ---------- wayang stage (perspective renderer + scene + runtime), wrapped so its names stay private ---------- */
+const WY=(()=>{
+const TAU = Math.PI * 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* seeded random so every render of a scene is identical */
+let _seed = 7;
+const rnd = () => ((_seed = (_seed * 16807) % 2147483647) - 1) / 2147483646;
+const srand = s => { _seed = (Math.abs(Math.floor(s)) % 2147483645) + 1; };
+
+/* ---------------- camera ---------------- */
+function camera(pos, tgt, fovH, W, H, cy) {
+  const f = [tgt[0] - pos[0], tgt[1] - pos[1], tgt[2] - pos[2]], fl = Math.hypot(...f);
+  const F = f.map(v => v / fl);
+  let R = [F[2], 0, -F[0]]; const rl = Math.hypot(...R); R = R.map(v => v / rl);
+  const U = [F[1] * R[2] - F[2] * R[1], F[2] * R[0] - F[0] * R[2], F[0] * R[1] - F[1] * R[0]]; // up = forward x right
+  const foc = (W / 2) / Math.tan(fovH / 2);
+  const c = { pos, F, R, U, foc, W, H, cy: cy ?? H / 2 };
+  c.p = (x, y, z) => {
+    const d = [x - pos[0], y - pos[1], z - pos[2]];
+    const X = d[0] * R[0] + d[1] * R[1] + d[2] * R[2];
+    const Y = d[0] * U[0] + d[1] * U[1] + d[2] * U[2];
+    const Z = Math.max(0.05, d[0] * F[0] + d[1] * F[1] + d[2] * F[2]);
+    return [W / 2 + foc * X / Z, c.cy - foc * Y / Z, Z];
+  };
+  c.dist = (x, y, z) => Math.hypot(x - pos[0], y - pos[1], z - pos[2]);
+  c.toCam = (x, y, z) => { const d = [x - pos[0], y - pos[1], z - pos[2]]; return [dot(d, R), dot(d, U), dot(d, F)]; };
+  c.fromCam = ([X, Y, Z]) => [W / 2 + foc * X / Z, c.cy - foc * Y / Z, Z];
+  /* project a big world polygon, clipped against the near plane so planes that pass beside the camera stay correct */
+  c.clip = (pts, near = .15) => {
+    const cp = pts.map(p => c.toCam(...p)), out = [];
+    for (let i = 0; i < cp.length; i++) {
+      const a = cp[i], b = cp[(i + 1) % cp.length], ain = a[2] >= near, bin = b[2] >= near;
+      if (ain) out.push(a);
+      if (ain !== bin) { const t = (near - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, near]); }
+    }
+    return out.map(c.fromCam);
+  };
+  c.scale = (x, y, z) => foc / c.p(x, y, z)[2];   // pixels per metre at that point
+  return c;
+}
+
+/* ---------------- painter queue ---------------- */
+let Q = [], Q1 = [], QT = 0;
+const add = (d, fn) => (QT ? Q1 : Q).push({ d, fn });
+function flush(g, q = Q) { q.sort((a, b) => b.d - a.d); for (const o of q) { g.save(); o.fn(g); g.restore(); } q.length = 0; }
+
+/* ---------------- palette ---------------- */
+let P = {};
+function palette(theme, opt) {
+  const dark = theme === 'dark';
+  P = {
+    dark,
+    skin: dark ? '#7a4a2c' : '#a86a42', skinL: dark ? '#a06a42' : '#c98a5c',
+    cloth: dark ? '#2c2430' : '#2c2a36', clothL: dark ? '#43384a' : '#4a4658',
+    lurik: dark ? ['#3b2a1c', '#1d150f'] : ['#6b4a2c', '#3a2a1a'],
+    batik: dark ? ['#4a2f18', '#20140b', '#8a6230'] : ['#7a4e22', '#3a2410', '#c89a52'],
+    blangkon: dark ? '#2a1a0e' : '#4a2e14',
+    wood: dark ? '#4a1d12' : '#8a3a1e', woodD: dark ? '#2a0f09' : '#5a2210', woodL: dark ? '#6e2c18' : '#b0542a',
+    gold: dark ? '#c99a3e' : '#d9a845', goldL: dark ? '#f2d48c' : '#ffe6a6',
+    bronze: ['#6e4214', '#c99549', '#f6dc9c'],
+    floor: dark ? '#24140e' : '#b88a62', floorL: dark ? '#3a2216' : '#d8ae82',
+    ink: dark ? '#f6e7cf' : '#2c1808',
+    lamp: '#ffbb5c',
+  };
+}
+
+/* ---------------- primitive helpers ---------------- */
+function poly(g, pts, fill, stroke, lw) {
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); }
+}
+function shade(hex, k) { // k<0 darker, k>0 lighter
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, gg = (n >> 8) & 255, b = n & 255;
+  if (k < 0) { r *= 1 + k; gg *= 1 + k; b *= 1 + k; } else { r += (255 - r) * k; gg += (255 - gg) * k; b += (255 - b) * k; }
+  return `rgb(${r | 0},${gg | 0},${b | 0})`;
+}
+/* local frame at (x,z) turned by yaw: facing vector fw = (sin yaw, -cos yaw), right vector rt = (cos yaw, sin yaw) */
+function F(x, z, yaw, y0 = 0) {
+  const fx = Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = Math.sin(yaw);
+  return (lx, ly, lz) => [x + lx * rx + lz * fx, y0 + ly, z + lx * rz + lz * fz];
+}
+const P3 = (cam, w) => cam.p(w[0], w[1], w[2]);
+
+/* a box in a local frame; faces culled against the camera; returns nothing, draws immediately */
+function box(g, cam, T, w, d, h, y0, col, opts = {}) {
+  const hw = w / 2, hd = d / 2, fl = opts.flare || 0;
+  const v = [
+    T(-hw + fl, y0, -hd + fl), T(hw - fl, y0, -hd + fl), T(hw - fl, y0, hd - fl), T(-hw + fl, y0, hd - fl),
+    T(-hw, y0 + h, -hd), T(hw, y0 + h, -hd), T(hw, y0 + h, hd), T(-hw, y0 + h, hd)];
+  const faces = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+  const cp = cam.pos;
+  const vis = [];
+  for (const f of faces) {
+    const a = v[f[0]], b = v[f[1]], c4 = v[f[2]];
+    const n = cross(sub(b, a), sub(c4, a)), ctr = avg(f.map(i => v[i]));
+    if (dot(n, sub(cp, ctr)) > 0) vis.push(f);
+  }
+  vis.forEach((f, i) => {
+    const pts = f.map(k => P3(cam, v[k]));
+    const lit = dot(norm(cross(sub(v[f[1]], v[f[0]]), sub(v[f[2]], v[f[0]]))), norm([-.5, .4, -.8]));
+    poly(g, pts, shade(col, clamp(-.45 + lit * .25, -.7, .1)), opts.edge, opts.lw);
+    if (opts.trim) { // gold trim line along the top edge of each visible side
+      const a = P3(cam, v[f[3]]), b = P3(cam, v[f[2]]);
+      g.strokeStyle = opts.trim; g.lineWidth = Math.max(1, opts.trimW || 2); g.beginPath();
+      const ta = P3(cam, lerp3(v[f[0]], v[f[3]], .82)), tb = P3(cam, lerp3(v[f[1]], v[f[2]], .82));
+      g.moveTo(ta[0], ta[1]); g.lineTo(tb[0], tb[1]); g.stroke();
+      if (opts.motif) motif(g, P3(cam, lerp3(lerp3(v[f[0]], v[f[1]], .5), lerp3(v[f[3]], v[f[2]], .5), .45)), Math.hypot(tb[0] - ta[0], tb[1] - ta[1]), opts.trim);
+    }
+  });
+  const top = [4, 5, 6, 7].map(k => P3(cam, v[k]));
+  if (cp[1] > y0 + h) poly(g, top, opts.top || shade(col, .12), opts.edge, opts.lw);
+  return { top: [v[4], v[5], v[6], v[7]] };
+}
+function motif(g, c, w, col) { // a small carved flower on a box front
+  const r = Math.min(w * .08, 14); if (r < 2) return;
+  g.save(); g.translate(c[0], c[1]); g.strokeStyle = col; g.globalAlpha *= .7; g.lineWidth = Math.max(.8, r * .14);
+  for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.beginPath(); g.ellipse(r * .6, 0, r * .55, r * .25, 0, 0, TAU); g.stroke(); }
+  g.beginPath(); g.arc(0, 0, r * .2, 0, TAU); g.stroke(); g.restore();
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+const avg = ps => ps.reduce((s, p) => [s[0] + p[0] / ps.length, s[1] + p[1] / ps.length, s[2] + p[2] / ps.length], [0, 0, 0]);
+const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+
+/* a horizontal circle (kettle, drum head) or a vertical disc, projected as a polygon */
+function circ3(cam, c, r, axis, n = 28) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / n * TAU, a = Math.cos(t) * r, b = Math.sin(t) * r;
+    let w;
+    if (axis === 'y') w = [c[0] + a, c[1], c[2] + b];
+    else { const [ux, uz] = axis; w = [c[0] + a * ux, c[1] + b, c[2] + a * uz]; } // vertical disc spanned by (ux,0,uz) and up
+    pts.push(P3(cam, w));
+  }
+  return pts;
+}
+function ellFill(g, pts, gradFn) { poly(g, pts, gradFn ? gradFn(pts) : null); }
+function bbox(pts) { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+
+/* ---------------- floor shadows (painted before everything else) ---------------- */
+let SH = [];
+const shadow = (x, z, rx, rz, a = .35) => SH.push([x, z, rx, rz, a]);
+function paintShadows(g, cam) {
+  for (const [x, z, rx, rz, a] of SH) {
+    const pts = []; for (let i = 0; i < 24; i++) { const t = i / 24 * TAU; pts.push(cam.p(x + Math.cos(t) * rx, 0.005, z + Math.sin(t) * rz)); }
+    const [x0, y0, x1, y1] = bbox(pts), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(x1 - x0, 1) / 2);
+    gr.addColorStop(0, `rgba(10,4,2,${a})`); gr.addColorStop(1, 'rgba(10,4,2,0)');
+    g.save(); g.translate(cx, cy); g.scale(1, Math.max(.05, (y1 - y0) / Math.max(1, x1 - x0))); g.translate(-cx, -cy);
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, (x1 - x0) / 2, 0, TAU); g.fill(); g.restore();
+  }
+  SH = [];
+}
+
+/* ================= instruments ================= */
+/* each returns the world points where mallets land, for the players' hands */
+function bars(g, cam, T, w, d, h, n, mat, opts = {}) {
+  const pad = w * .06, bw = (w - pad * 2) / n, out = [];
+  for (let i = 0; i < n; i++) {
+    const lx0 = -w / 2 + pad + i * bw + bw * .08, lx1 = lx0 + bw * .84, len = d * (opts.taper ? 1 - .35 * i / n : .86);
+    const q = [T(lx0, h + .02, -len / 2), T(lx1, h + .02, -len / 2), T(lx1, h + .02, len / 2), T(lx0, h + .02, len / 2)].map(p => P3(cam, p));
+    const [x0, y0, x1, y1] = bbox(q);
+    const gr = g.createLinearGradient(x0, y0, x1, y0);
+    gr.addColorStop(0, mat[0]); gr.addColorStop(.45, mat[2]); gr.addColorStop(1, mat[1]);
+    poly(g, q, gr, 'rgba(40,18,4,.55)', .8);
+    if (opts.lit === i) poly(g, q, 'rgba(255,236,170,.55)');
+    out.push(T((lx0 + lx1) / 2, h + .04, 0));
+  }
+  return out;
+}
+const BRONZE = () => P.bronze;
+const WOODBAR = () => P.dark ? ['#4a2410', '#8a5426', '#c48a50'] : ['#6a3416', '#a5652f', '#dea56a'];
+
+function saron(cam, x, z, yaw, o = {}) {
+  const T = F(x, z, yaw), w = o.w || 1.05, d = o.d || .4, h = o.h || .26, n = o.n || 7;
+  shadow(x, z, w * .62, w * .32);
+  let hits;
+  add(cam.dist(x, h, z), g => {
+    box(g, cam, T, w, d, h, 0, P.wood, { trim: P.gold, motif: true, flare: .04, top: P.woodD });
+    hits = bars(g, cam, T, w, d, h, n, o.mat || BRONZE(), { taper: false, lit: o.lit });
+  });
+  return () => hits || [0, 1, 2, 3, 4, 5, 6].slice(0, n).map(i => T(-w / 2 + (i + .5) * w / n, h + .04, 0));
+}
+function gender(cam, x, z, yaw, o = {}) {
+  const T = F(x, z, yaw), w = o.w || 1.35, d = o.d || .42, h = o.h || .5, n = o.n || 10;
+  shadow(x, z, w * .6, w * .3);
+  add(cam.dist(x, h, z), g => {
+    box(g, cam, T, w, d * .7, h * .62, 0, P.wood, { trim: P.gold, motif: true, top: P.woodD });
+    for (const s of [-1, 1]) box(g, cam, F(...[T(s * w / 2, 0, 0)[0], T(s * w / 2, 0, 0)[2]], yaw), .09, d, h + .1, 0, P.woodL, { trim: P.gold });
+    // tubes under the bars
+    for (let i = 0; i < n; i++) {
+      const lx = -w / 2 + (i + .5) * w / n, a = P3(cam, T(lx, h, -d * .2)), b = P3(cam, T(lx, h * .62 - .02 - i * .012, -d * .2));
+      g.strokeStyle = P.dark ? '#9a7a46' : '#c8a868'; g.lineWidth = Math.max(1, cam.scale(...T(lx, h, 0)) * .035); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    }
+    // cords
+    for (const lz of [-d * .32, d * .32]) { const a = P3(cam, T(-w / 2, h + .04, lz)), b = P3(cam, T(w / 2, h + .04, lz)); g.strokeStyle = 'rgba(60,30,10,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    bars(g, cam, T, w, d * .78, h + .02, n, o.mat || BRONZE(), { taper: true, lit: o.lit });
+  });
+  return () => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].slice(0, n).map(i => T(-w / 2 + (i + .5) * w / n, h + .06, 0));
+}
+function gambang(cam, x, z, yaw, o = {}) {
+  const T = F(x, z, yaw), w = o.w || 1.5, d = o.d || .42, h = o.h || .4, n = o.n || 14;
+  shadow(x, z, w * .6, w * .28);
+  add(cam.dist(x, h, z), g => {
+    box(g, cam, T, w, d, h, 0, P.wood, { trim: P.gold, motif: true, flare: .14, top: P.woodD });
+    for (const s of [-1, 1]) { // curled ends of the boat-shaped case
+      const a = P3(cam, T(s * w / 2, h, 0)), b = P3(cam, T(s * (w / 2 + .14), h + .28, 0)), sc = cam.scale(...T(s * w / 2, h, 0));
+      g.strokeStyle = P.gold; g.lineWidth = Math.max(1, sc * .05); g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(b[0], a[1], b[0], b[1]); g.stroke();
+      g.beginPath(); g.arc(b[0] - s * sc * .05, b[1], sc * .05, 0, TAU); g.stroke();
+    }
+    bars(g, cam, T, w * .92, d * .9, h, n, o.mat || WOODBAR(), { taper: true, lit: o.lit });
+  });
+  return () => [...Array(n).keys()].map(i => T(-w * .46 + (i + .5) * w * .92 / n, h + .04, 0));
+}
+function kettles(g, cam, list, mat) { // list of world centres [x,y,z,r]
+  const sorted = list.slice().sort((a, b) => cam.dist(b[0], b[1], b[2]) - cam.dist(a[0], a[1], a[2]));
+  for (const [x, y, z, r, lit] of sorted) {
+    const body = circ3(cam, [x, y, z], r, 'y'), top = circ3(cam, [x, y + r * .35, z], r * .82, 'y'), boss = circ3(cam, [x, y + r * .55, z], r * .28, 'y');
+    const [x0, y0, x1, y1] = bbox(body);
+    const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, mat[0]); gr.addColorStop(.4, mat[2]); gr.addColorStop(1, mat[0]);
+    // side of the kettle: body ellipse pushed down a little
+    poly(g, body.map(p => [p[0], p[1] + (y1 - y0) * .25]), shade(mat[0], -.3));
+    poly(g, body, gr);
+    poly(g, top, shade(mat[1], -.1));
+    const [bx0, by0, bx1] = bbox(boss);
+    const bg = g.createRadialGradient(bx0 + (bx1 - bx0) * .35, by0, 0, (bx0 + bx1) / 2, by0, (bx1 - bx0));
+    bg.addColorStop(0, '#fff3c8'); bg.addColorStop(1, mat[1]);
+    poly(g, boss.map(p => [p[0], p[1] - (y1 - y0) * .12]), bg);
+    if (lit) poly(g, body, 'rgba(255,236,170,.5)');
+  }
+}
+function bonang(cam, x, z, yaw, o = {}) {
+  const T = F(x, z, yaw), w = o.w || 1.9, d = o.d || .62, h = o.h || .36;
+  shadow(x, z, w * .58, w * .26);
+  const pots = [];
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 7; i++) {
+    const p = T(-w / 2 + (i + .5) * w / 7, h + .05, (row ? -1 : 1) * d * .24); pots.push([...p, Math.min(.12, w / 7 * .42), o.lit === row * 7 + i]);
+  }
+  add(cam.dist(x, h, z), g => {
+    box(g, cam, T, w, d, h, 0, P.wood, { trim: P.gold, motif: true, top: P.woodD });
+    // cords that hold the kettles
+    g.strokeStyle = 'rgba(120,40,20,.9)'; g.lineWidth = 1;
+    for (const lz of [-d * .38, -d * .1, d * .1, d * .38]) { const a = P3(cam, T(-w / 2, h + .02, lz)), b = P3(cam, T(w / 2, h + .02, lz)); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    kettles(g, cam, pots, o.mat || BRONZE());
+  });
+  return () => pots.map(p => [p[0], p[1] + .08, p[2]]);
+}
+function kenong(cam, x, z, yaw, o = {}) {
+  const T = F(x, z, yaw), n = o.n || 5, s = .52, pots = [];
+  // an L of boxes, one kettle each
+  const cells = [[-1, 0], [0, 0], [1, 0], [1, 1], [-1, 1]].slice(0, n);
+  for (const [cx, cz] of cells) {
+    const p = T(cx * s, .42, cz * s); pots.push(p);
+    shadow(p[0], p[2], .34, .3, .3);
+    add(cam.dist(p[0], .3, p[2]) + .01, g => {
+      box(g, cam, F(p[0], p[2], yaw), s * .92, s * .92, .34, 0, P.wood, { trim: P.gold, top: P.woodD });
+      g.strokeStyle = 'rgba(120,40,20,.9)'; g.lineWidth = 1;
+      kettles(g, cam, [[p[0], .38, p[2], .21, o.lit]], o.mat || BRONZE());
+    });
+  }
+  return () => pots.map(p => [p[0], p[1] + .12, p[2]]);
+}
+function gayor(cam, x, z, yaw, discs, o = {}) { // hanging gongs: discs = [[lx, ly, r], ...]
+  const T = F(x, z, yaw), w = o.w || 2.2, h = o.h || 2.1;
+  shadow(x, z, w * .55, .4, .3);
+  const fx = Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = Math.sin(yaw);
+  const pts = [];
+  add(cam.dist(x, h * .5, z) + .05, g => {
+    for (const s of [-1, 1]) {
+      const q = T(s * w / 2, 0, 0);
+      box(g, cam, F(q[0], q[2], yaw), .16, .5, .16, 0, P.wood, { top: P.woodD });
+      box(g, cam, F(q[0], q[2], yaw), .1, .1, h, 0, P.wood, { trim: P.gold });
+    }
+    const beam = T(0, h, 0);
+    box(g, cam, F(beam[0], beam[2], yaw), w + .5, .14, .16, h - .08, P.wood, { trim: P.gold });
+    // carved curls (naga) at the beam ends
+    for (const s of [-1, 1]) {
+      const e = P3(cam, T(s * (w / 2 + .3), h + .05, 0)), sc = cam.scale(...T(s * (w / 2 + .3), h, 0));
+      g.strokeStyle = P.gold; g.lineWidth = Math.max(1.2, sc * .05);
+      g.beginPath(); g.arc(e[0], e[1] - sc * .14, sc * .14, Math.PI * .5, Math.PI * (s > 0 ? 2.2 : -1.2), s < 0); g.stroke();
+      g.fillStyle = P.wood; g.beginPath(); g.arc(e[0], e[1] - sc * .14, sc * .05, 0, TAU); g.fill();
+    }
+  });
+  for (const [lx, ly, r, lit] of discs) {
+    const c = T(lx, ly, 0); pts.push([c[0] + fx * .08, c[1], c[2] + fz * .08]);
+    const paint = g => {
+      // cord
+      const top = P3(cam, T(lx, h, 0)), a = P3(cam, T(lx - r * .35, ly + r * .9, 0)), b = P3(cam, T(lx + r * .35, ly + r * .9, 0));
+      g.strokeStyle = 'rgba(70,40,20,.9)'; g.lineWidth = Math.max(1, cam.scale(...c) * .015);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(top[0], top[1]); g.lineTo(b[0], b[1]); g.stroke();
+      const disc = circ3(cam, c, r, [rx, rz], 40);
+      const [x0, y0, x1, y1] = bbox(disc), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const gr = g.createRadialGradient(cx - (x1 - x0) * .18, cy - (y1 - y0) * .2, 2, cx, cy, Math.max(x1 - x0, y1 - y0) / 2);
+      const bz = o.mat || P.bronze; gr.addColorStop(0, bz[2]); gr.addColorStop(.55, bz[1]); gr.addColorStop(1, bz[0]);
+      poly(g, disc, gr, 'rgba(40,18,4,.6)', 1);
+      poly(g, circ3(cam, c, r * .78, [rx, rz], 32), null, 'rgba(60,30,8,.45)', Math.max(1, (x1 - x0) * .02));
+      const bc = [c[0] + fx * r * .12, c[1], c[2] + fz * r * .12];
+      const boss = circ3(cam, bc, r * .26, [rx, rz], 24), [b0x, b0y, b1x, b1y] = bbox(boss);
+      const bg = g.createRadialGradient(b0x + (b1x - b0x) * .35, b0y + (b1y - b0y) * .3, 1, (b0x + b1x) / 2, (b0y + b1y) / 2, (b1x - b0x) * .6);
+      bg.addColorStop(0, '#fff6d6'); bg.addColorStop(1, P.bronze[1]);
+      poly(g, boss, bg);
+      if (lit) { g.globalCompositeOperation = 'lighter'; const lg = g.createRadialGradient(cx, cy, 0, cx, cy, (x1 - x0) * 1.2); lg.addColorStop(0, 'rgba(255,200,110,.5)'); lg.addColorStop(1, 'rgba(255,200,110,0)'); g.fillStyle = lg; g.fillRect(cx - (x1 - x0) * 1.2, cy - (x1 - x0) * 1.2, (x1 - x0) * 2.4, (x1 - x0) * 2.4); }
+    };
+    if (o.dyn) o.dyn.push({ c, r, top: T(lx, h, 0), d: cam.dist(c[0], c[1], c[2]) - .02, paint, ax: [rx, rz] });
+    else add(cam.dist(c[0], c[1], c[2]) - .02, paint);
+  }
+  return () => pts;
+}
+function kendang(cam, x, z, yaw) {
+  const T = F(x, z, yaw);
+  shadow(x, z, .7, .35);
+  const drums = [[-.15, .32, .3, .44], [.42, .22, .18, .28]]; // lx, y, radius, half length
+  add(cam.dist(x, .3, z), g => {
+    box(g, cam, T, 1.1, .32, .12, 0, P.wood, { top: P.woodD });
+    for (const [lx, y, r, hl] of drums) {
+      const c = T(lx, y, 0), rx = Math.cos(yaw), rz = Math.sin(yaw);
+      // body: hull between two heads (heads face along the local x axis)
+      const e1 = circ3(cam, [c[0] - rx * hl, c[1], c[2] - rz * hl], r * .8, [-Math.sin(yaw), Math.cos(yaw)], 24);
+      const e2 = circ3(cam, [c[0] + rx * hl, c[1], c[2] + rz * hl], r * .7, [-Math.sin(yaw), Math.cos(yaw)], 24);
+      const mid = circ3(cam, c, r, [-Math.sin(yaw), Math.cos(yaw)], 24);
+      const all = [...e1, ...mid, ...e2], hull = convex(all);
+      const [x0, y0, x1, y1] = bbox(hull);
+      const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#b06a34'); gr.addColorStop(.5, '#7a3e1a'); gr.addColorStop(1, '#3a1a08');
+      poly(g, hull, gr);
+      // lacing straps
+      g.strokeStyle = 'rgba(240,220,180,.55)'; g.lineWidth = 1;
+      for (let i = 0; i < 12; i++) { const a = e1[i * 2], b = e2[i * 2]; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      const near = cam.dist(...e1.length ? [c[0] - rx * hl, c[1], c[2] - rz * hl] : c) < cam.dist(c[0] + rx * hl, c[1], c[2] + rz * hl) ? e1 : e2;
+      poly(g, near, '#e8d6b0', 'rgba(60,30,10,.6)', 1);
+    }
+  });
+  return () => drums.map(([lx, y, r, hl]) => T(lx + (lx < 0 ? -hl : hl) * .9, y + r * .3, -.05));
+}
+function convex(pts) { // monotone chain
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function siter(cam, x, z, yaw) {
+  const T = F(x, z, yaw), w = .9;
+  shadow(x, z, .55, .25);
+  add(cam.dist(x, .1, z), g => {
+    const q = [T(-w / 2, .08, -.18), T(w / 2, .04, -.14), T(w / 2, .2, .14), T(-w / 2, .26, .18)].map(p => P3(cam, p));
+    poly(g, q, P.woodL, P.woodD, 1);
+    g.strokeStyle = 'rgba(255,240,200,.8)'; g.lineWidth = .7;
+    for (let i = 0; i < 12; i++) { const t = i / 11, a = P3(cam, T(-w * .42, .12 + .1 * t, -.14 + .28 * t)), b = P3(cam, T(w * .42, .08 + .1 * t, -.12 + .24 * t)); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  });
+  return () => [T(-.1, .2, 0), T(.2, .18, 0)];
+}
+
+/* ================= people ================= */
+/* seated player: pos (x,z), yaw = facing direction; hands = world points (mallet tips); kind = 'nayaga' | 'sinden' | 'dalang' | 'rebab' | 'suling' */
+function person(cam, x, z, yaw, o = {}) {
+  const kind = o.kind || 'nayaga', H = o.h || (kind === 'sinden' ? .86 : .92);
+  const base = cam.p(x, 0, z), headW = [x, H - .1, z], head = cam.p(...headW), s = cam.scale(...headW);
+  // which view: angle between facing and the direction to the camera
+  const fx = Math.sin(yaw), fz = -Math.cos(yaw), vx = cam.pos[0] - x, vz = cam.pos[2] - z, vl = Math.hypot(vx, vz);
+  const cosA = (fx * vx + fz * vz) / vl;                  // 1 = faces camera, -1 = back to camera
+  // screen direction of the facing vector, to know whether the profile looks left or right
+  const tip = cam.p(x + fx * .5, H - .1, z + fz * .5), side = Math.sign(tip[0] - head[0]) || 1;
+  const turn = Math.sqrt(Math.max(0, 1 - cosA * cosA)) * side; // -1..1 how much of a profile we see
+  const back = cosA < -.05;
+  shadow(x, z, .42, .36, .4);
+  const seed = o.seed ?? Math.floor((x * 13 + z * 7) * 100);
+  add(cam.dist(x, .5, z) + (o.behind ? .05 : 0), g => drawPerson(g, cam, { x, z, yaw, H, s, head, base, turn, back, cosA, kind, seed, o }));
+  const q = { x, z, yaw, H, s, head, turn, back, kind, o, d: cam.dist(x, .6, z) };
+  if (o.dyn) return q;
+  // arms are drawn later, nearer than the instrument they reach
+  if (o.hands && o.hands.length) {
+    const hd = Math.min(...o.hands.map(h => cam.dist(...h)));
+    add(Math.min(hd, cam.dist(x, .6, z)) - .08, g => drawArms(g, cam, { x, z, yaw, H, s, head, turn, back, kind, o }));
+  }
+}
+function batikPattern(g, s, cols) {
+  const c = document.createElement('canvas'), n = Math.max(6, Math.round(s * .16));
+  c.width = c.height = n * 2; const x = c.getContext('2d');
+  x.fillStyle = cols[0]; x.fillRect(0, 0, n * 2, n * 2);
+  x.strokeStyle = cols[2]; x.lineWidth = Math.max(1, n * .18);
+  for (let i = -2; i < 4; i++) { x.beginPath(); x.moveTo(i * n, 0); x.lineTo(i * n + n * 2, n * 2); x.stroke(); }
+  x.fillStyle = cols[1]; for (let i = -2; i < 4; i++) { x.beginPath(); x.arc(i * n + n * .5, n * .5 + (i % 2) * n, n * .22, 0, TAU); x.fill(); }
+  return g.createPattern(c, 'repeat');
+}
+function lurikPattern(g, s, cols) {
+  const c = document.createElement('canvas'), n = Math.max(3, Math.round(s * .05));
+  c.width = n * 3; c.height = 2; const x = c.getContext('2d');
+  x.fillStyle = cols[1]; x.fillRect(0, 0, n * 3, 2); x.fillStyle = cols[0]; x.fillRect(0, 0, n, 2); x.fillRect(n * 1.6, 0, n * .4, 2);
+  return g.createPattern(c, 'repeat');
+}
+function drawPerson(g, cam, q) {
+  const { s, head, base, turn, back, kind, o } = q, at = Math.abs(turn);
+  const sh = s; // pixels per metre at head height
+  const hx = head[0], hy = head[1];
+  const shoulderY = hy + sh * .2, hipY = base[1] - sh * .14;
+  const tw = sh * lerp(.46, .3, at), bw = sh * lerp(.62, .5, at);
+  const lean = turn * sh * .05;
+  const female = kind === 'sinden';
+  // seated legs: a wide mound of batik cloth
+  const legW = sh * lerp(.72, .62, at), legH = sh * .2;
+  g.fillStyle = batikPattern(g, sh, P.batik);
+  g.beginPath(); g.ellipse(base[0] + turn * sh * .12, base[1] - legH * .55, legW / 2, legH, 0, Math.PI, TAU); g.lineTo(base[0] + legW / 2, base[1]); g.ellipse(base[0] + turn * sh * .12, base[1] - legH * .2, legW / 2, legH * .45, 0, 0, Math.PI); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 1; g.stroke();
+  // torso: jacket (beskap, lurik surjan or kebaya)
+  const clothFill = female ? (P.dark ? '#5a1d2a' : '#8a2a3c') : (q.seed % 3 === 0 ? lurikPattern(g, sh, P.lurik) : P.cloth);
+  g.fillStyle = clothFill;
+  g.beginPath();
+  g.moveTo(hx - tw / 2 + lean, shoulderY);
+  g.quadraticCurveTo(hx + lean, shoulderY - sh * .07, hx + tw / 2 + lean, shoulderY);
+  g.lineTo(hx + bw / 2 * .8, hipY); g.quadraticCurveTo(hx, hipY + sh * .05, hx - bw / 2 * .8, hipY); g.closePath(); g.fill();
+  // a light rim on the lit side
+  g.strokeStyle = P.dark ? 'rgba(255,190,110,.6)' : 'rgba(255,240,210,.45)'; g.lineWidth = Math.max(1, sh * .025);
+  g.beginPath(); g.moveTo(hx + tw / 2 + lean, shoulderY); g.lineTo(hx + bw / 2 * .8, hipY); g.stroke();
+  if (!back && !female && at < .8) { // beskap front opening with buttons
+    g.strokeStyle = P.dark ? 'rgba(200,160,90,.5)' : 'rgba(220,190,120,.6)'; g.lineWidth = Math.max(1, sh * .012);
+    g.beginPath(); g.moveTo(hx + lean - turn * tw * .2, shoulderY + sh * .04); g.lineTo(hx - turn * tw * .25, hipY - sh * .02); g.stroke();
+  }
+  if (female && !back) { // kebaya lace edge
+    g.strokeStyle = 'rgba(255,230,200,.5)'; g.lineWidth = Math.max(1, sh * .015);
+    g.beginPath(); g.moveTo(hx - tw * .25 + lean, shoulderY); g.lineTo(hx + lean, shoulderY + sh * .22); g.lineTo(hx + tw * .25 + lean, shoulderY); g.stroke();
+  }
+  // neck and head
+  const hr = sh * .11;
+  g.fillStyle = P.skin; g.fillRect(hx - hr * .45 + lean * .5, hy + hr * .5, hr * .9, shoulderY - hy - hr * .3);
+  g.fillStyle = back ? P.skin : P.skinL;
+  g.beginPath(); g.ellipse(hx + lean * .6, hy, hr * lerp(.92, .82, at), hr * 1.08, 0, 0, TAU); g.fill();
+  if (female) { // hair and sanggul bun at the back of the head
+    g.fillStyle = '#120b08';
+    g.beginPath(); g.ellipse(hx + lean * .6, hy - hr * .25, hr * .95, hr * .85, 0, Math.PI, TAU); g.fill();
+    const bx = hx + lean * .6 - turn * hr * 1.05, by = hy + (back ? -hr * .05 : 0);
+    if (at > .25 || back) { g.beginPath(); g.ellipse(bx, by, hr * .55, hr * .45, 0, 0, TAU); g.fill(); g.fillStyle = P.gold; g.beginPath(); g.arc(bx, by - hr * .3, hr * .12, 0, TAU); g.fill(); }
+    if (back) { g.fillStyle = '#120b08'; g.beginPath(); g.ellipse(hx, hy, hr * .95, hr * 1.06, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(hx, hy + hr * .3, hr * .55, hr * .45, 0, 0, TAU); g.fillStyle = '#1e130c'; g.fill(); }
+  } else { // blangkon with the mondolan knot at the back
+    g.fillStyle = batikPattern(g, sh * .6, [P.blangkon, '#120a05', P.dark ? '#7a5426' : '#a87a3a']);
+    g.beginPath(); g.ellipse(hx + lean * .6, hy - hr * .18, hr * 1.02, hr * .9, 0, Math.PI * .96, TAU + Math.PI * .04); g.fill();
+    const mx = hx + lean * .6 - turn * hr * .95;
+    if (at > .2 || back) { g.fillStyle = P.blangkon; g.beginPath(); g.ellipse(mx, hy + hr * .05, hr * (back ? .5 : .4), hr * .38, 0, 0, TAU); g.fill(); }
+    if (back) { g.fillStyle = batikPattern(g, sh * .6, [P.blangkon, '#120a05', P.dark ? '#7a5426' : '#a87a3a']); g.beginPath(); g.ellipse(hx, hy - hr * .05, hr * .98, hr * 1.0, 0, 0, TAU); g.fill(); g.fillStyle = P.blangkon; g.beginPath(); g.ellipse(hx, hy + hr * .25, hr * .5, hr * .4, 0, 0, TAU); g.fill(); }
+  }
+  if (!back && at < .9) { // a hint of a face: brow shadow
+    g.fillStyle = 'rgba(40,20,10,.35)'; g.fillRect(hx + lean * .6 + turn * hr * .3 - hr * .35, hy - hr * .05, hr * .7, hr * .12);
+  }
+}
+function drawArms(g, cam, q) {
+  const { s, head, turn, back, kind, o } = q, sh = s, hx = head[0], hy = head[1], lean = turn * sh * .05;
+  const shoulderY = hy + sh * .23;
+  const hands = o.hands.map(h => cam.p(...h));
+  hands.forEach((h, i) => {
+    const sideSign = hands.length === 1 ? (h[0] > hx ? 1 : -1) : (i ? 1 : -1);
+    const sx = hx + lean + sideSign * sh * lerp(.2, .1, Math.abs(turn)), sy = shoulderY;
+    const hm = o.hmal ? o.hmal[i] : o.mallet !== false, malletLen = hm ? sh * (o.big ? .3 : .22) : 0;
+    const hx2 = h[0] + sideSign * malletLen * .35, hy2 = h[1] - malletLen;
+    const ex = (sx + hx2) / 2 + sideSign * sh * .12, ey = (sy + hy2) / 2 + sh * .1;
+    g.strokeStyle = back ? P.cloth : P.clothL; g.lineCap = 'round'; g.lineWidth = sh * .07;
+    g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(ex, ey, hx2, hy2); g.stroke();
+    g.fillStyle = P.skin; g.beginPath(); g.arc(hx2, hy2, sh * .04, 0, TAU); g.fill();
+    if (malletLen) {
+      g.strokeStyle = P.dark ? '#d9b37a' : '#e8c890'; g.lineWidth = Math.max(1, sh * .02);
+      g.beginPath(); g.moveTo(hx2, hy2); g.lineTo(h[0], h[1]); g.stroke();
+      g.fillStyle = o.malletHead || '#5a2a14'; g.beginPath(); g.ellipse(h[0], h[1], sh * (o.big ? .09 : .045), sh * (o.big ? .08 : .03), 0, 0, TAU); g.fill();
+    }
+  });
+  if (kind === 'rebab') { // spike fiddle held upright, bow across it
+    const b = cam.p(o.inst[0], .05, o.inst[2]), t = cam.p(o.inst[0], 1.05, o.inst[2]), body = cam.p(o.inst[0], .32, o.inst[2]);
+    g.strokeStyle = '#3a1a0a'; g.lineWidth = Math.max(1.5, sh * .025); g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(t[0], t[1]); g.stroke();
+    g.fillStyle = '#7a3a18'; g.beginPath(); g.moveTo(body[0], body[1] + sh * .12); g.bezierCurveTo(body[0] - sh * .14, body[1] + sh * .06, body[0] - sh * .1, body[1] - sh * .1, body[0], body[1] - sh * .06); g.bezierCurveTo(body[0] + sh * .1, body[1] - sh * .1, body[0] + sh * .14, body[1] + sh * .06, body[0], body[1] + sh * .12); g.fill();
+    const bh = hands[1] || body; g.strokeStyle = 'rgba(240,220,170,.85)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(bh[0] - sh * .36, bh[1] + sh * .03); g.lineTo(bh[0] + sh * .36, bh[1] - sh * .03); g.stroke();
+    g.fillStyle = P.gold; g.beginPath(); g.arc(t[0], t[1], sh * .03, 0, TAU); g.fill();
+  }
+  if (kind === 'suling') {
+    const a = [hx + lean + turn * sh * .08, hy + sh * .06], b = [a[0] + turn * sh * .3 + sh * .08, a[1] + sh * .32];
+    g.strokeStyle = '#c8a860'; g.lineWidth = Math.max(1.5, sh * .03); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+}
+
+/* ================= architecture ================= */
+function pillar(cam, x, z, h, o = {}) {
+  const r = o.r || .16;
+  shadow(x, z, .35, .35, .3);
+  add(cam.dist(x, h * .3, z) - .1, g => {
+    box(g, cam, F(x, z, 0), .62, .62, .34, 0, o.stone || (P.dark ? '#5a5048' : '#b8aa98'), { flare: .1, top: P.dark ? '#6a6058' : '#cfc2b0' }); // umpak stone base
+    box(g, cam, F(x, z, 0), r * 2, r * 2, h - .34, .34, o.col || (P.dark ? '#3a1410' : '#7a2a1a'), {});
+    // gold ornament bands (praba) near the bottom and top
+    for (const y of [.55, h - .5]) {
+      const a = cam.p(x - r, y, z - r), b = cam.p(x + r, y, z - r), c2 = cam.p(x - r, y + .18, z - r);
+      g.fillStyle = P.gold; g.globalAlpha *= .85; g.fillRect(Math.min(a[0], b[0]), Math.min(a[1], c2[1]), Math.abs(b[0] - a[0]) + 1, Math.abs(c2[1] - a[1]) + 1); g.globalAlpha /= .85;
+    }
+  });
+}
+function lamp(cam, x, y, z, o = {}) { // hanging lantern; glow is added in the light pass
+  LIGHTS.push({ x, y, z, r: o.r || 5, c: o.c || P.lamp, a: o.a ?? .55 });
+  add(cam.dist(x, y, z) - .2, g => {
+    const p = cam.p(x, y, z), top = cam.p(x, o.top || y + 1.4, z), s = cam.scale(x, y, z);
+    g.strokeStyle = 'rgba(40,20,10,.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(top[0], top[1]); g.lineTo(p[0], p[1] - s * .2); g.stroke();
+    g.fillStyle = '#3a220e'; g.beginPath(); g.moveTo(p[0] - s * .16, p[1] - s * .18); g.lineTo(p[0] + s * .16, p[1] - s * .18); g.lineTo(p[0] + s * .1, p[1] + s * .2); g.lineTo(p[0] - s * .1, p[1] + s * .2); g.closePath(); g.fill();
+    const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], s * .16); gr.addColorStop(0, '#fff4d0'); gr.addColorStop(1, o.c || '#ffb050');
+    g.fillStyle = gr; g.fillRect(p[0] - s * .11, p[1] - s * .14, s * .22, s * .3);
+  });
+}
+let LIGHTS = [];
+function lightPass(g, cam, k = 1) {
+  g.save(); g.globalCompositeOperation = P.dark ? 'lighter' : 'soft-light';
+  for (const L of LIGHTS) {
+    const p = cam.p(L.x, L.y, L.z), s = cam.scale(L.x, L.y, L.z), r = L.r * s;
+    const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
+    const c = L.c; gr.addColorStop(0, hexA(c, L.a * k)); gr.addColorStop(.25, hexA(c, L.a * .4 * k)); gr.addColorStop(1, hexA(c, 0));
+    g.fillStyle = gr; g.fillRect(p[0] - r, p[1] - r, r * 2, r * 2);
+    // pool of light on the floor
+    if (L.pool) {
+      const f = cam.p(L.x, 0, L.z), fr = L.pool * s;
+      g.save(); g.translate(f[0], f[1]); g.scale(1, .35); const pg = g.createRadialGradient(0, 0, 0, 0, 0, fr);
+      pg.addColorStop(0, hexA(c, .16 * k)); pg.addColorStop(1, hexA(c, 0)); g.fillStyle = pg; g.fillRect(-fr, -fr, fr * 2, fr * 2); g.restore();
+    }
+  }
+  g.restore(); LIGHTS = [];
+}
+function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+
+function floor(g, cam, x0, x1, z0, z1, y = 0, o = {}) {
+  const q = cam.clip([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]);
+  if (q.length < 3) return;
+  const [bx0, by0, bx1, by1] = bbox(q);
+  const gr = g.createLinearGradient(0, by0, 0, by1); gr.addColorStop(0, o.far || P.floor); gr.addColorStop(1, o.near || P.floorL);
+  poly(g, q, gr);
+  g.save(); g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip();
+  g.strokeStyle = o.grid || (P.dark ? 'rgba(255,220,170,.06)' : 'rgba(80,40,10,.12)'); g.lineWidth = 1;
+  const st = o.tile || 1;
+  const seg = (A, B) => { const q2 = cam.clip([A, B, B]); if (q2.length >= 2) { g.beginPath(); g.moveTo(q2[0][0], q2[0][1]); g.lineTo(q2[1][0], q2[1][1]); g.stroke(); } };
+  for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) seg([x, y, z0], [x, y, z1]);
+  for (let z = Math.ceil(z0 / st) * st; z <= z1; z += st) seg([x0, y, z], [x1, y, z]);
+  g.restore();
+  // platform edge (the pendopo stands on a raised base)
+  if (o.edge) {
+    const e = cam.clip([[x0, y, z0], [x1, y, z0], [x1, y - o.edge, z0], [x0, y - o.edge, z0]]);
+    if (e.length > 2) poly(g, e, P.dark ? '#3a3028' : '#a89480');
+  }
+}
+
+/* ================= wayang puppets (generic, original shapes) ================= */
+function puppet(g, x, y, h, flip, col, seed) {
+  srand(seed);
+  g.save(); g.translate(x, y); g.scale(flip ? -1 : 1, 1);
+  const w = h * .34;
+  // stick (gapit) into the banana trunk
+  g.strokeStyle = '#2a1608'; g.lineWidth = Math.max(1, h * .012); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -h * .2); g.stroke();
+  g.fillStyle = col;
+  g.beginPath();
+  g.moveTo(-w * .25, -h * .15); g.quadraticCurveTo(-w * .55, -h * .42, -w * .2, -h * .62); // back of the body
+  g.lineTo(-w * .12, -h * .78); g.quadraticCurveTo(-w * .05, -h * (.9 + rnd() * .06), w * .12, -h * .98); // crown
+  g.lineTo(w * .2, -h * .86); g.quadraticCurveTo(w * .42, -h * .8, w * .36, -h * .72); // face, long nose
+  g.lineTo(w * .2, -h * .7); g.lineTo(w * .24, -h * .6); g.quadraticCurveTo(w * .5, -h * .42, w * .3, -h * .15); g.closePath(); g.fill();
+  // long thin arms
+  g.strokeStyle = col; g.lineWidth = Math.max(1, h * .018);
+  g.beginPath(); g.moveTo(w * .1, -h * .6); g.quadraticCurveTo(w * .55, -h * .45, w * (.45 + rnd() * .3), -h * (.2 + rnd() * .2)); g.stroke();
+  g.beginPath(); g.moveTo(-w * .1, -h * .6); g.quadraticCurveTo(-w * .5, -h * .4, -w * .3, -h * .18); g.stroke();
+  // carved holes (tatahan)
+  g.fillStyle = 'rgba(255,220,150,.35)';
+  for (let i = 0; i < 18; i++) { g.beginPath(); g.arc((rnd() - .5) * w * .5, -h * (.2 + rnd() * .55), h * .008, 0, TAU); g.fill(); }
+  g.restore();
+}
+function sinden(cam, x, z, yaw) { person(cam, x, z, yaw, { kind: 'sinden' }); }
+
+/* ---------- the joglo roof seen from below ---------- */
+function joglo(g, cam, inner, outer, yIn, yOut, layers) {
+  const [ix0, iz0, ix1, iz1] = inner, [ox0, oz0, ox1, oz1] = outer;
+  const wood = P.dark ? '#2a120b' : '#6a3018', woodL = P.dark ? '#3e1a0e' : '#8a4422';
+  // four sloping planes from the eave up to the central square
+  const sides = [
+    [[ox0, yOut, oz0], [ox1, yOut, oz0], [ix1, yIn, iz0], [ix0, yIn, iz0]],
+    [[ox1, yOut, oz0], [ox1, yOut, oz1], [ix1, yIn, iz1], [ix1, yIn, iz0]],
+    [[ox1, yOut, oz1], [ox0, yOut, oz1], [ix0, yIn, iz1], [ix1, yIn, iz1]],
+    [[ox0, yOut, oz1], [ox0, yOut, oz0], [ix0, yIn, iz0], [ix0, yIn, iz1]]];
+  sides.sort((a, b) => cam.dist(...avg(b)) - cam.dist(...avg(a)));
+  for (const q of sides) {
+    const pts = cam.clip(q); if (pts.length < 3) continue;
+    const [x0, y0, x1, y1] = bbox(pts), gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, wood); gr.addColorStop(1, woodL);
+    poly(g, pts, gr);
+    // rafters (usuk) running from the eave to the centre
+    g.strokeStyle = P.dark ? 'rgba(120,60,30,.45)' : 'rgba(60,24,8,.45)'; g.lineWidth = 1.2;
+    for (let i = 1; i < 26; i++) { const t = i / 26, a = cam.p(...lerp3(q[0], q[1], t)), b = cam.p(...lerp3(q[3], q[2], t)); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    g.strokeStyle = P.dark ? 'rgba(0,0,0,.4)' : 'rgba(40,16,4,.35)'; g.lineWidth = 3;
+    for (let i = 1; i < 4; i++) { const t = i / 4, a = cam.p(...lerp3(q[0], q[3], t)), b = cam.p(...lerp3(q[1], q[2], t)); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  }
+  // tumpang sari: nested beam frames stepping inward as they rise
+  let [a0, b0, a1, b1] = inner, y = yIn;
+  for (let L = 0; L < layers; L++) {
+    const ring = [[a0, y, b0], [a1, y, b0], [a1, y, b1], [a0, y, b1]], up = .26, step = .42;
+    const ring2 = [[a0 + step, y + up, b0 + step], [a1 - step, y + up, b0 + step], [a1 - step, y + up, b1 - step], [a0 + step, y + up, b1 - step]];
+    for (let k = 0; k < 4; k++) {
+      const q = [ring[k], ring[(k + 1) % 4], ring2[(k + 1) % 4], ring2[k]].map(p => cam.p(...p));
+      poly(g, q, L % 2 ? (P.dark ? '#5a2414' : '#9a4422') : (P.dark ? '#3a160c' : '#7a3018'), P.dark ? 'rgba(201,154,62,.55)' : 'rgba(217,168,69,.8)', 1.5);
+    }
+    a0 += step; b0 += step; a1 -= step; b1 -= step; y += up;
+  }
+  const top = [[a0, y, b0], [a1, y, b0], [a1, y, b1], [a0, y, b1]].map(p => cam.p(...p));
+  poly(g, top, P.dark ? '#1c0a06' : '#4a1e0c', P.gold, 2);
+  // painted lotus at the centre of the ceiling
+  const c = cam.p((a0 + a1) / 2, y, (b0 + b1) / 2); motif(g, c, Math.abs(top[1][0] - top[0][0]) * 2.2, P.gold);
+}
+
+
+function spotlight(g, cam, me, dark) {
+  const p = cam.p(me.px, 0, me.pz + .5), s = cam.scale(me.px, 0, me.pz);
+  g.save(); g.translate(p[0], p[1]); g.scale(1, .34);
+  const gr = g.createRadialGradient(0, 0, 0, 0, 0, s * 1.9); gr.addColorStop(0, dark ? 'rgba(255,214,140,.42)' : 'rgba(255,246,210,.6)'); gr.addColorStop(1, 'rgba(255,214,140,0)');
+  g.fillStyle = gr; g.fillRect(-s * 2, -s * 2, s * 4, s * 4); g.restore();
+}
+
+/* ================= the "Wayang semalam suntuk" stage inside the game =================
+   The hall, kelir, audience and every body are painted once into a cached layer (L0). The player's own
+   seat is painted into a second layer (L1), so changing ricikan only repaints that seat. Everything that
+   moves is drawn on top each frame in depth order: the nayaga's arms and mallets, the swinging gong discs,
+   the dalang's puppets, glows on struck keys, the flickering blencong and drifting dust. */
+const S = { ready: false, sig: '', meSig: '' };
+const KZ = -3.2;                     // depth of the kelir
+const ME_AT = [.1, 5.6, Math.PI + .05];
+const RNG = { kethuk: [60, 90], kenong: [64, 86], bonang: [58, 86], gender: [45, 84], slenthem: [43, 64], gambang: [55, 96], demung: [48, 67], saron: [60, 84], saron2: [60, 84], peking: [72, 96] };
+const newCv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const up = (p, dy) => [p[0], p[1] + dy, p[2]];
+const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[2] - b[2]) ** 2;
+
+/* an instrument with its nayaga; arms are animated, so the person is built with dyn:true */
+function dseat(cam, id, kind, x, z, yaw, o = {}) {
+  const fx = Math.sin(yaw), fz = -Math.cos(yaw);
+  const back = o.dist ?? ({ bonang: .78, kenong: .62, gender: .66, slenthem: .66, gambang: .66, bambu: .66, kendang: .7, ket: .5, siter: .55 }[kind] || .62);
+  const px = x - fx * back, pz = z - fz * back, mat = o.mat;
+  let hits;
+  if (kind === 'saron') hits = saron(cam, x, z, yaw, { mat });
+  else if (kind === 'demung') hits = saron(cam, x, z, yaw, { w: 1.25, d: .46, h: .3, n: 6, mat });
+  else if (kind === 'peking') hits = saron(cam, x, z, yaw, { w: .8, d: .3, h: .22, mat });
+  else if (kind === 'gender') hits = gender(cam, x, z, yaw, { mat });
+  else if (kind === 'slenthem') hits = gender(cam, x, z, yaw, { w: 1.2, n: 7, h: .46, mat });
+  else if (kind === 'gambang' || kind === 'bambu') hits = gambang(cam, x, z, yaw, { mat, n: kind === 'bambu' ? 9 : 14 });
+  else if (kind === 'bonang') hits = bonang(cam, x, z, yaw, { mat });
+  else if (kind === 'kenong') hits = kenong(cam, x, z, yaw, { mat });
+  else if (kind === 'ket') hits = kenong(cam, x, z, yaw, { n: 2, mat });
+  else if (kind === 'kendang') hits = kendang(cam, x, z, yaw);
+  else if (kind === 'siter') hits = siter(cam, x, z, yaw);
+  const pts = hits ? hits() : [];
+  if (kind === 'bonang') { const lo = pts.slice(7), hi = pts.slice(0, 7); pts.length = 0; pts.push(...lo, ...hi); } // near row first, low to high
+  const sax = kind === 'saron' || kind === 'demung' || kind === 'peking';
+  const n = pts.length, at = f => pts[Math.max(0, Math.min(n - 1, Math.round(f * (n - 1))))];
+  let rest, hmal;
+  if (kind === 'kendang') { rest = pts.map(p => up(p, .06)); hmal = [false, false]; }
+  else if (kind === 'siter') { rest = [up(pts[0], .05), up(pts[1], .05)]; hmal = [false, false]; }
+  else if (sax) { rest = [up(at(.05), .03), up(at(.55), .13)]; hmal = [false, true]; }
+  else if (kind === 'kenong') { rest = [up(pts[0], .11), up(pts[2], .11)]; hmal = [true, true]; }
+  else { rest = [up(at(.3), .11), up(at(.7), .11)]; hmal = [true, true]; }
+  const hands = rest.map((r, i) => ({ rest: r, cur: r.slice(), tgt: r.slice(), th: -9, damp: sax && i === 0 }));
+  const q = person(cam, px, pz, yaw, { dyn: true, hands: hands.map(h => h.cur), hmal, ...o.person });
+  return { id, kind, pts, hands, q, d: q.d - .08, el: pts.map(() => -9), sax, n, me: !!o.me, lift: kind === 'kendang' ? .07 : .14, ph: x * 1.7 };
+}
+
+/* ---------------- static picture ---------------- */
+function paintHall(g, W, H, cam) {
+  const dark = P.dark, PI = Math.PI;
+  const wall = g.createLinearGradient(0, 0, 0, H);
+  if (dark) { wall.addColorStop(0, '#07050a'); wall.addColorStop(1, '#1a0e0a'); } else { wall.addColorStop(0, '#d8c6a4'); wall.addColorStop(1, '#efe2c4'); }
+  g.fillStyle = wall; g.fillRect(0, 0, W, H);
+  floor(g, cam, -12, 12, -9, 14, 0, { tile: 1.2, far: dark ? '#120a07' : '#c2a07a', near: dark ? '#2a170f' : '#e0c49c' });
+  // gebyok: carved wooden wall panels around the hall; in daylight every third panel is an open door
+  for (const [xa, za, xb, zb] of [[-12, -9, 12, -9], [-12, -9, -12, 14], [12, -9, 12, 14]]) {
+    const n = Math.round(Math.hypot(xb - xa, zb - za) / 1.5);
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n, t1 = (i + 1) / n, A = [lerp(xa, xb, t0), 0, lerp(za, zb, t0)], B = [lerp(xa, xb, t1), 0, lerp(za, zb, t1)];
+      const q = cam.clip([A, B, [B[0], 3.9, B[2]], [A[0], 3.9, A[2]]]); if (q.length < 3) continue;
+      const open = !dark && i % 3 === 1;
+      poly(g, q, open ? 'rgba(250,248,236,1)' : (dark ? '#1e0c07' : '#7a3a1c'), dark ? 'rgba(201,154,62,.35)' : 'rgba(80,30,10,.5)', 1.2);
+      if (open) { const r2 = cam.clip([A, B, [B[0], 1.2, B[2]], [A[0], 1.2, A[2]]]); if (r2.length > 2) poly(g, r2, 'rgba(120,170,100,.7)'); continue; }
+      const c = cam.p(...lerp3(A, B, .5).map((v, k) => k === 1 ? 2 : v)); motif(g, c, Math.abs(q[1][0] - q[0][0]) * 1.6, dark ? 'rgba(201,154,62,.5)' : 'rgba(240,200,120,.6)');
+    }
+  }
+  joglo(g, cam, [-4, -3, 4, 6], [-12, -9, 12, 14], 5.2, 3.9, 4);
+  // the kelir, lit from the blencong
+  const kx0 = -6.2, kx1 = 5.4, ky0 = .75, ky1 = 3.35;
+  const scr = [cam.p(kx0, ky0, KZ), cam.p(kx1, ky0, KZ), cam.p(kx1, ky1, KZ), cam.p(kx0, ky1, KZ)];
+  S.kelir = scr;
+  const [sx0, , sx1] = bbox(scr), lampP = cam.p(-.4, 2.35, KZ + .7);
+  const sg = g.createRadialGradient(lampP[0], lampP[1], 4, lampP[0], lampP[1], (sx1 - sx0) * .7);
+  if (dark) { sg.addColorStop(0, '#fff3d0'); sg.addColorStop(.35, '#f0c27a'); sg.addColorStop(1, '#5a3218'); } else { sg.addColorStop(0, '#fffdf4'); sg.addColorStop(1, '#efe4cc'); }
+  poly(g, scr, sg, '#2a0e06', Math.max(2, W / 520));
+  // soft shadows of puppets showing through the screen: painted small and scaled up, a cheap blur
+  { const k = .2, sc = newCv(W * k, H * k), sx = sc.getContext('2d'); sx.scale(k, k); srand(4);
+    for (const [x, h, f] of [[-2.4, 1.9, 0], [1.2, 2.0, 1], [-.6, 1.6, 0]]) { const b = cam.p(x, ky0 + .2, KZ - .02), s = cam.scale(x, 1.5, KZ); puppet(sx, b[0], b[1], h * s, f, dark ? '#2a120a' : '#6a4a30', 40 + x * 10); }
+    g.save(); g.globalAlpha = dark ? .45 : .22; g.imageSmoothingEnabled = true; g.drawImage(sc, 0, 0, W, H); g.restore(); }
+  // banana trunk (gedebog) with the simpingan puppets planted along both sides
+  poly(g, [cam.p(kx0, .55, KZ + .15), cam.p(kx1, .55, KZ + .15), cam.p(kx1, .25, KZ + .15), cam.p(kx0, .25, KZ + .15)], dark ? '#3a4a1e' : '#7a8a3a');
+  const pcols = dark ? ['#8a2a1a', '#c8902a', '#2a4a6a', '#4a2a5a', '#1a1410', '#a8401e'] : ['#a83a24', '#d9a03a', '#3a6a8a', '#6a3a7a', '#2a2018', '#c8582a'];
+  S.pcols = pcols;
+  for (let i = 0; i < 26; i++) {
+    const left = i < 13, x = left ? kx0 + .3 + i * .36 : kx1 - .3 - (i - 13) * .36;
+    if (Math.abs(x + .4) < 1.6) continue;
+    const b = cam.p(x, .55, KZ + .2), s = cam.scale(x, 1.4, KZ);
+    puppet(g, b[0], b[1], (1.1 + (i % 13) * .05) * s, !left, pcols[i % pcols.length], i * 9 + 2);
+  }
+  // audience on mats along both sides, watching the screen
+  srand(8);
+  for (const side of [-1, 1]) for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) {
+    const x = side * (7.2 + r * .9) + (rnd() - .5) * .3, z = -6.6 + k * 1.05 + (rnd() - .5) * .3;
+    person(cam, x, z, -side * .35 + (rnd() - .5) * .3, { kind: rnd() < .4 ? 'sinden' : 'nayaga', h: .86 });
+  }
+  // the dalang's chest (kotak) and the dalang himself; his arms and puppets move
+  add(cam.dist(.9, .3, KZ + 1.4), gg => box(gg, cam, F(.9, KZ + 1.35, -.2), .9, .55, .45, 0, P.wood, { trim: P.gold, top: P.woodD }));
+  const dh = [[-.75, 1.35, KZ + .45], [-.05, 1.15, KZ + .45]];
+  S.dalang = { q: person(cam, -.4, KZ + 1.25, PI + .02, { kind: 'dalang', h: 1.0, dyn: true, hands: dh.map(h => h.slice()), mallet: false }), base: dh,
+    pup: [{ x: -1.0, f: 0, c: pcols[1], seed: 68, ph: 0, t: -9 }, { x: .25, f: 1, c: pcols[0], seed: 79, ph: 2.1, t: -9 }] };
+  S.dalang.d = cam.dist(-.4, 1.4, KZ + .3) - .3;
+  // blencong lamp above the dalang
+  S.blencong = [-.4, 2.35, KZ + .7];
+  LIGHTS.push({ x: -.4, y: 2.35, z: KZ + .7, r: 10, c: '#ffb050', a: dark ? .85 : .15, pool: 5 });
+  add(cam.dist(-.4, 2.35, KZ + .7) - .5, gg => { const p = cam.p(-.4, 2.35, KZ + .7), s = cam.scale(-.4, 2.35, KZ + .7); gg.fillStyle = P.gold; gg.beginPath(); gg.ellipse(p[0], p[1], s * .16, s * .08, 0, 0, TAU); gg.fill(); const t = cam.p(-.4, 5, KZ + .7); gg.strokeStyle = 'rgba(40,20,10,.8)'; gg.lineWidth = 1; gg.beginPath(); gg.moveTo(p[0], p[1]); gg.lineTo(t[0], t[1]); gg.stroke(); });
+  for (let i = 0; i < 3; i++) sinden(cam, 1.9 + i * .62, KZ + 1.6 + i * .12, PI - .25);
+  // the gamelan behind the dalang
+  const L = [];
+  L.push(dseat(cam, 'kendang', 'kendang', -.3, -.2, PI));
+  { const x = -1.7, z = .1, yaw = PI + .15, fx = Math.sin(yaw), fz = -Math.cos(yaw), inst = [x + fx * .32, 0, z + fz * .32];
+    const neck = [inst[0] - .05, .9, inst[2]], bow = [inst[0] + .25, .38, inst[2] + .05];
+    const hands = [{ rest: neck, cur: neck.slice(), tgt: neck, th: -9 }, { rest: bow, cur: bow.slice(), tgt: bow, th: -9 }];
+    L.push({ id: 'rebab', kind: 'rebab', pts: [bow], hands, el: [-9], n: 1, fixed: true, rx: [Math.cos(yaw), Math.sin(yaw)], dir: 1,
+      q: person(cam, x, z, yaw, { kind: 'rebab', inst, dyn: true, hands: hands.map(h => h.cur), mallet: false }) }); }
+  { const x = -2.6, z = -.7, yaw = PI + .45, fx = Math.sin(yaw), fz = -Math.cos(yaw);
+    const hs = [[x + fx * .2, .62, z + fz * .2], [x + fx * .32, .52, z + fz * .32]], hands = hs.map(p => ({ rest: p, cur: p.slice(), tgt: p, th: -9 }));
+    L.push({ id: 'suling', kind: 'suling', pts: [[x + fx * .5, .45, z + fz * .5]], hands, el: [-9], n: 1, fixed: true,
+      q: person(cam, x, z, yaw, { kind: 'suling', dyn: true, hands: hands.map(h => h.cur), mallet: false }) }); }
+  L.push(dseat(cam, 'gender', 'gender', 1.4, .2, PI - .1), dseat(cam, 'slenthem', 'slenthem', 2.9, .9, PI - .35));
+  L.push(dseat(cam, 'bonang', 'bonang', -3.8, 1.2, PI / 2 + .5), dseat(cam, 'gambang', 'gambang', -2.4, 2.4, PI + .3));
+  for (const [id, k, x, z] of [['demung', 'demung', -1.9, 3.6], ['saron', 'saron', -.6, 3.9], ['saronB', 'saron', .7, 3.9], ['saron2', 'saron', 2.0, 3.7], ['peking', 'peking', 3.2, 3.3]]) L.push(dseat(cam, id, k, x, z, PI + (x - .2) * -.08));
+  L.push(dseat(cam, 'kenong', 'kenong', 4.4, 2.0, -PI / 2 - .3), dseat(cam, 'kethuk', 'ket', 5.0, .55, -PI / 2 - .45));
+  // gong and kempul hang in one gayor; their discs swing, so they are drawn every frame
+  S.discs = [];
+  const gp = gayor(cam, 5.6, 4.6, -PI / 2 - .2, [[-.55, 1.05, .5], [.6, 1.15, .36]], { w: 2.3, h: 2.2, dyn: S.discs })();
+  S.discs.forEach(d => d.t = -9);
+  { const x = 5.0, z = 4.65, yaw = PI / 2 + .05, r = up(lerp3(gp[0], gp[1], .5), -.45);
+    const hands = [{ rest: r, cur: r.slice(), tgt: r, th: -9 }];
+    L.push({ id: 'gong', kind: 'gong', pts: gp, hands, el: gp.map(() => -9), n: 2, lift: .3, gong: true,
+      q: person(cam, x, z, yaw, { dyn: true, hands: hands.map(h => h.cur), big: true, malletHead: '#8a2a1a' }) }); }
+  S.seats = L;
+  for (const [x, z] of [[-4, -3], [4, -3]]) pillar(cam, x, z, 5.2, { r: .2 }); // the two front pillars stand behind the viewer, out of frame
+  S.lamps = [];
+  for (const [x, z] of [[-2, 2.2], [2.4, 2.2]]) { lamp(cam, x, 3.4, z, { top: 5.2, r: 5, a: (dark ? .55 : .1) * .7 }); S.lamps.push([x, 3.4, z]); }
+  LIGHTS.forEach(l => l.pool = l.pool || 2.5);
+  paintShadows(g, cam); spotlight(g, cam, { px: ME_AT[0], pz: ME_AT[1] - .62 }, dark); flush(g); lightPass(g, cam, dark ? 1 : .6);
+  // haze toward the front and a vignette
+  const hz = g.createLinearGradient(0, H * .25, 0, H);
+  hz.addColorStop(0, dark ? 'rgba(30,10,4,0)' : 'rgba(255,245,225,0)'); hz.addColorStop(1, dark ? 'rgba(30,10,4,.25)' : 'rgba(255,236,200,.15)');
+  g.fillStyle = hz; g.fillRect(0, 0, W, H);
+  const vg = g.createRadialGradient(W / 2, H * .55, H * .35, W / 2, H * .55, Math.max(W, H) * .62);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, dark ? 'rgba(0,0,0,.6)' : 'rgba(60,30,10,.22)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
+
+/* the player's own seat, in the spotlight, in the material of the chosen ricikan */
+function paintMe(kind, mat) {
+  const cam = S.cam, [x, z, yaw] = ME_AT, g = S.L1.getContext('2d');
+  g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); g.clearRect(0, 0, S.Wv, S.H);
+  QT = 1; SH = []; Q1.length = 0; S.meDiscs = null;
+  let seat;
+  if (kind === 'rebab' || kind === 'suling') {
+    const fx = Math.sin(yaw), fz = -Math.cos(yaw), px = x - fx * .5, pz = z - fz * .5;
+    if (kind === 'rebab') {
+      const inst = [px + fx * .32, 0, pz + fz * .32], neck = [inst[0] - .05, .9, inst[2]], bow = [inst[0] + .25, .38, inst[2] + .05];
+      const hands = [{ rest: neck, cur: neck.slice(), tgt: neck, th: -9 }, { rest: bow, cur: bow.slice(), tgt: bow, th: -9 }];
+      seat = { id: 'me', kind: 'rebab', pts: [bow], hands, el: [-9], n: 1, fixed: true, rx: [Math.cos(yaw), Math.sin(yaw)], dir: 1, me: true,
+        q: person(cam, px, pz, yaw, { kind: 'rebab', inst, dyn: true, hands: hands.map(h => h.cur), mallet: false }) };
+    } else {
+      const hs = [[px + fx * .2, .62, pz + fz * .2], [px + fx * .32, .52, pz + fz * .32]], hands = hs.map(p => ({ rest: p, cur: p.slice(), tgt: p, th: -9 }));
+      seat = { id: 'me', kind: 'suling', pts: [[px + fx * .5, .45, pz + fz * .5]], hands, el: [-9], n: 1, fixed: true, me: true,
+        q: person(cam, px, pz, yaw, { kind: 'suling', dyn: true, hands: hands.map(h => h.cur), mallet: false }) };
+    }
+  } else if (kind === 'kempul') {
+    S.meDiscs = [];
+    const pts = gayor(cam, x, z + .2, yaw, [[-.5, .82, .24], [0, .9, .26], [.5, .82, .22]], { w: 1.6, h: 1.45, dyn: S.meDiscs, mat })();
+    S.meDiscs.forEach(d => d.t = -9);
+    const fx = Math.sin(yaw), fz = -Math.cos(yaw), r = up(pts[1], -.3);
+    const hands = [{ rest: r, cur: r.slice(), tgt: r, th: -9 }];
+    seat = { id: 'me', kind: 'kempulMe', pts, hands, el: pts.map(() => -9), n: 3, lift: .22, gong: true, me: true,
+      q: person(cam, x - fx * .7 + .35, z - fz * .7 + .2, yaw, { dyn: true, hands: hands.map(h => h.cur), big: true, malletHead: '#8a2a1a' }) };
+  } else {
+    const k = { saron: 'saron', gender: 'gender', bonang: 'bonang', kenong: 'kenong', gambang: 'gambang', bambu: 'bambu', angklung: 'bambu', siter: 'siter', sasando: 'siter' }[kind] || 'saron';
+    seat = dseat(cam, 'me', k, x, z, yaw, { mat, me: true, person: { me: true } });
+  }
+  seat.d = seat.q.d - .08; seat.me = true;
+  QT = 0;
+  paintShadows(g, cam); flush(g, Q1);
+  // the spotlight warms the seat a little more than the lamps alone
+  const c = cam.p(x, .5, z - .3), s = cam.scale(x, .5, z);
+  g.globalCompositeOperation = 'source-atop';
+  const tg = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], s * 1.6); tg.addColorStop(0, P.dark ? 'rgba(255,200,120,.22)' : 'rgba(255,240,200,.18)'); tg.addColorStop(1, 'rgba(255,200,120,0)');
+  g.fillStyle = tg; g.fillRect(0, 0, S.Wv, S.H); g.globalCompositeOperation = 'source-over';
+  S.me = seat;
+  const hp = cam.p(seat.q.x, seat.q.H + .2, seat.q.z); S.meLabel = [hp[0], hp[1]];
+}
+
+/* ---------------- public: build ---------------- */
+function build(o) {
+  const sig = [o.W, o.H, o.dpr, o.dark].join(), meSig = o.meKind + '|' + o.mat.join();
+  if (S.ready && sig === S.sig) { if (meSig !== S.meSig) { palette(o.dark ? 'dark' : 'light'); paintMe(o.meKind, o.mat); S.meSig = meSig; } return; }
+  const W = o.W, H = o.H; if (!W || !H) return;
+  const Wv = Math.round(Math.max(W * 1.06, H * 2.05)), dpr = o.dpr;
+  palette(o.dark ? 'dark' : 'light');
+  S.W = W; S.H = H; S.Wv = Wv; S.dpr = dpr; S.dark = o.dark;
+  // keep the vertical framing of the 8:3 concept whatever the stage's shape: wider stages see more of the hall's sides
+  const fov = clamp(2 * Math.atan(.32 * Wv / H), 1.15, 2.0);
+  const cam = camera([4.6, 3.3, 11.5], [-.6, 1.25, -1.2], fov, Wv, H, H * .37); S.cam = cam;
+  S.L0 = newCv(Wv * dpr, H * dpr); S.L1 = newCv(Wv * dpr, H * dpr);
+  const g = S.L0.getContext('2d'); g.scale(dpr, dpr);
+  Q = []; Q1 = []; SH = []; LIGHTS = []; QT = 0;
+  paintHall(g, Wv, H, cam);
+  paintMe(o.meKind, o.mat);
+  S.focus = cam.p(ME_AT[0] - .3, 1, ME_AT[1] - 3)[0];
+  // glow sprite and drifting dust
+  S.glow = newCv(64, 64); { const c = S.glow.getContext('2d'), gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,244,205,1)'); gr.addColorStop(.4, 'rgba(255,196,90,.5)'); gr.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); }
+  srand(31); S.motes = [...Array(34)].map(() => ({ x: rnd() * Wv, y: H * (.15 + rnd() * .75), r: .8 + rnd() * 1.8, v: 4 + rnd() * 8, ph: rnd() * 6 }));
+  S.pan = S.pan || 0; S.panT = S.panT || 0;
+  S.sig = sig; S.meSig = meSig; S.ready = true;
+}
+
+/* ---------------- public: events ---------------- */
+function pickIndex(sd, id, v, meU) {
+  if (sd.n <= 1) return 0;
+  if (sd.me && meU != null) return Math.round(clamp(meU, 0, 1) * (sd.n - 1));
+  if (sd.kind === 'kendang') return v.y === 'dhah' || v.y === 'tung' || v.y === 'dhe' ? 0 : 1;
+  if (id === 'kethuk') return v.i === 'kempyang' ? 1 : 0;
+  const r = RNG[id];
+  if (v.f && r) { const m = 69 + 12 * Math.log2(v.f / 440); return Math.round(clamp((m - r[0]) / (r[1] - r[0]), 0, 1) * (sd.n - 1)); }
+  return (sd.rr = ((sd.rr || 0) + 1) % sd.n);
+}
+function strike(sd, i, now) {
+  const p = sd.pts[i]; if (!p) return;
+  sd.el[i] = now;
+  if (sd.kind === 'rebab') { const b = sd.hands[1]; b.th = now; sd.dir = -(sd.dir || 1); return; }
+  if (sd.kind === 'suling') { sd.hands[0].th = sd.hands[1].th = now; return; }
+  let h;
+  if (sd.kind === 'kendang' || sd.kind === 'siter') h = sd.hands[i] || sd.hands[0];
+  else if (sd.gong) h = sd.hands[0];
+  else if (sd.sax) {
+    h = sd.hands[1];
+    if (sd.prev != null && sd.prev !== i) { const L = sd.hands[0], pp = sd.pts[sd.prev]; L.tgt = up(pp, .01); L.th = now; } // damp the previous key
+  } else {
+    const [A, B] = sd.hands; h = d2(A.cur, p) <= d2(B.cur, p) ? A : B; const o2 = h === A ? B : A;
+    if (now - h.th < .09 && now - o2.th > .09) h = o2;
+  }
+  sd.prev = i;
+  h.tgt = sd.gong ? [p[0] + (S.cam.pos[0] - p[0]) * .02, p[1], p[2] + (S.cam.pos[2] - p[2]) * .02] : up(p, 0); h.th = now;
+}
+const TARGETS = { saron: ['saron', 'saronB'], saron2: ['saron2'], demung: ['demung'], peking: ['peking'], gender: ['gender'], slenthem: ['slenthem'], bonang: ['bonang'], gambang: ['gambang'], kenong: ['kenong'], kethuk: ['kethuk'], kendang: ['kendang'], rebab: ['rebab'], suling: ['suling'], gong: ['gong'], kempul: ['gong'] };
+function hit(id, v, meU) {
+  if (!S.ready) return;
+  const now = performance.now() / 1000;
+  if (id === 'me') {
+    const sd = S.me; if (!sd) return; const i = pickIndex(sd, id, v, meU); strike(sd, i, now);
+    if (S.meDiscs && S.meDiscs[i]) S.meDiscs[i].t = now;
+    return;
+  }
+  const ids = TARGETS[id]; if (!ids) return;
+  for (const sid of ids) {
+    const sd = S.seats.find(s => s.id === sid); if (!sd) continue;
+    if (sd.gong) { const i = id === 'gong' ? 0 : 1; strike(sd, i, now); S.discs[i].t = now; continue; }
+    strike(sd, pickIndex(sd, id, v, meU), now);
+  }
+  if (id === 'kendang') { const p = S.dalang.pup[(S.dalang.k = (S.dalang.k || 0) ^ 1)]; p.t = now; }
+  if (id === 'gong') for (const p of S.dalang.pup) p.t = now;
+}
+
+/* ---------------- public: per-frame drawing ---------------- */
+function moveHands(sd, now, dt, rm) {
+  for (const h of sd.hands) {
+    if (sd.fixed) {
+      if (sd.kind === 'rebab' && h === sd.hands[1]) { // bowing along the fiddle
+        const since = now - h.th, a = since < 1.1 && !rm ? clamp(since / .55, 0, 1) : .5, k = (sd.dir || 1) * (a - .5) * .5;
+        h.cur[0] = h.rest[0] + sd.rx[0] * k; h.cur[2] = h.rest[2] + sd.rx[1] * k; h.cur[1] = h.rest[1];
+      } else if (sd.kind === 'suling') { const s = now - h.th; h.cur[1] = h.rest[1] + (s < .5 && !rm ? Math.sin(s * 40) * .006 : 0); }
+      continue;
+    }
+    const since = now - h.th, back = since > .9 || since < 0 || rm;
+    const T = back ? h.rest : h.tgt, a = Math.min(1, dt * (back ? 4 : 40));
+    h.cur[0] += (T[0] - h.cur[0]) * a; h.cur[2] += (T[2] - h.cur[2]) * a;
+    const lift = h.damp ? .015 : (sd.lift || .14);
+    if (back) h.cur[1] += (T[1] + (rm ? 0 : Math.sin(now * 1.3 + (sd.ph || 0)) * .008) - h.cur[1]) * Math.min(1, dt * 4);
+    else h.cur[1] = T[1] + lift * (1 - Math.exp(-since * 9));
+  }
+}
+function arms(g, sd) {
+  const q = sd.q;
+  if (sd.fixed) { drawArms(g, S.cam, q); return; }
+  // order hands left to right on screen so the arms never cross
+  const hs = sd.hands.map((h, i) => [S.cam.p(...h.cur)[0], h.cur, q.o.hmal ? q.o.hmal[i] : true]).sort((a, b) => a[0] - b[0]);
+  const o = q.o, keep = [o.hands, o.hmal];
+  o.hands = hs.map(h => h[1]); o.hmal = hs.map(h => h[2]);
+  drawArms(g, S.cam, q);
+  o.hands = keep[0]; o.hmal = keep[1];
+}
+function glowAt(g, p, r, a) { if (a <= .01) return; g.globalAlpha = Math.min(1, a); g.drawImage(S.glow, p[0] - r, p[1] - r, r * 2, r * 2); }
+function discs(g, list, now, rm) {
+  const cam = S.cam;
+  for (const D of list) {
+    const s = now - D.t, top = cam.p(...D.top), sw = rm || s < 0 || s > 4 ? 0 : .06 * Math.sin(s * 5.2) * Math.exp(-s * 1.3);
+    g.save(); if (sw) { g.translate(top[0], top[1]); g.rotate(sw); g.translate(-top[0], -top[1]); }
+    D.paint(g); g.restore();
+  }
+}
+function ripples(g, list, now) {
+  const cam = S.cam, ax = [Math.cos(-Math.PI / 2 - .2), Math.sin(-Math.PI / 2 - .2)];
+  for (const D of list) {
+    const s = now - D.t; if (s < 0 || s > 2.6) continue;
+    const c = cam.p(...D.c), sc = cam.scale(...D.c), a = Math.exp(-s * 1.2);
+    g.globalCompositeOperation = 'lighter'; glowAt(g, c, sc * D.r * (1.25 + s * .5), a * .7); g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = P.goldL; g.lineWidth = Math.max(1, sc * .015);
+    for (let i = 0; i < 3; i++) { const f = (s * .8 + i * .33) % 1; g.globalAlpha = a * (1 - f) * .8; poly(g, circ3(cam, D.c, D.r * (1.05 + f * 1.1), D.ax || ax, 30), null, P.goldL, Math.max(1, sc * .015)); }
+    g.globalAlpha = 1;
+  }
+}
+function draw(g, now, dt, o) {
+  if (!S.ready) return false;
+  const cam = S.cam, W = o.W, rm = o.rm, Wv = S.Wv;
+  // panning: follow the pointer, sweep slowly while listening, otherwise rest on the player's seat
+  const target = rm ? 0 : o.listen ? Math.sin(now * .11) * .9 : S.panT;
+  S.pan += (target - S.pan) * Math.min(1, dt * (o.listen ? 1 : 2.2));
+  const base = clamp(S.focus - W / 2, 0, Math.max(0, Wv - W));
+  const off = Math.round((S.pan >= 0 ? base + S.pan * (Wv - W - base) : base + S.pan * base) * 2) / 2;
+  S.off = off;
+  g.save(); g.translate(-off, 0);
+  g.drawImage(S.L0, 0, 0, Wv, S.H);
+  // everything that moves, far to near
+  const items = [];
+  for (const sd of S.seats) items.push([sd.d, () => { moveHands(sd, now, dt, rm); arms(g, sd); }]);
+  items.push([S.discs[0] ? S.discs[0].d : 7, () => discs(g, S.discs, now, rm)]);
+  items.push([S.dalang.d, () => {
+    const D = S.dalang;
+    D.pup.forEach((p, i) => {
+      const s = now - p.t, jump = s >= 0 && s < .8 && !rm ? .07 * Math.exp(-s * 6) : 0;
+      const x = p.x + (rm ? 0 : Math.sin(now * .55 + p.ph) * .14), y = 1.0 + jump + (rm ? 0 : Math.sin(now * 1.1 + p.ph) * .025);
+      const b = cam.p(x, y, KZ + .35), sc = cam.scale(x, 1.4, KZ + .35);
+      puppet(g, b[0], b[1], 1.2 * sc, p.f, p.c, p.seed);
+      const h = D.q.o.hands[i]; h[0] = x + (i ? -.3 : .25); h[1] = y + (i ? .15 : .35); h[2] = KZ + .45;
+    });
+    drawArms(g, cam, D.q);
+  }]);
+  items.push([S.me.d + .01, () => g.drawImage(S.L1, 0, 0, Wv, S.H)]);
+  items.push([S.me.d, () => { moveHands(S.me, now, dt, rm); if (S.meDiscs) discs(g, S.meDiscs, now, rm); arms(g, S.me); }]);
+  items.sort((a, b) => b[0] - a[0]);
+  for (const it of items) { g.save(); it[1](); g.restore(); }
+  // glows on whatever was just struck
+  g.globalCompositeOperation = 'lighter';
+  for (const sd of [...S.seats, S.me]) {
+    for (let i = 0; i < sd.n; i++) {
+      const s = now - sd.el[i]; if (s < 0 || s > .6 || sd.gong) continue;
+      const p = cam.p(...sd.pts[i]), r = cam.scale(...sd.pts[i]) * (sd.me ? .34 : .24) * (1 + s * 1.5);
+      glowAt(g, p, r, Math.exp(-s * 6) * (sd.me ? 1 : .8));
+    }
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  ripples(g, S.discs, now); if (S.meDiscs) ripples(g, S.meDiscs, now);
+  // blencong flicker on the screen, and the two lanterns
+  const fl = rm ? .5 : .5 + .3 * Math.sin(now * 7.3) * Math.sin(now * 3.1 + 1) + .2 * Math.sin(now * 13.7);
+  const gongNow = now - S.discs[0].t, gb = gongNow >= 0 && gongNow < 1.5 ? Math.exp(-gongNow * 2.5) : 0;
+  g.globalCompositeOperation = 'lighter';
+  if (S.kelir) { g.globalAlpha = (S.dark ? .05 + .05 * fl : .02) + gb * (S.dark ? .18 : .1); poly(g, S.kelir, '#ffb860'); }
+  const bp = cam.p(...S.blencong), bs = cam.scale(...S.blencong);
+  glowAt(g, bp, bs * (1.1 + .15 * fl + gb * .8), (S.dark ? .45 : .2) + .15 * fl + gb * .4);
+  for (const l of S.lamps) { const p = cam.p(...l), s = cam.scale(...l); glowAt(g, p, s * .55, (S.dark ? .3 : .12) * (.8 + .4 * (rm ? .5 : Math.sin(now * 5 + l[0]) * .5 + .5))); }
+  if (!rm) for (const m of S.motes) { // dust drifting up through the lamplight
+    m.y -= m.v * dt; if (m.y < S.H * .1) { m.y = S.H * .92; m.x = Math.random() * Wv; }
+    const x = m.x + Math.sin(now * .4 + m.ph) * 10;
+    glowAt(g, [x, m.y], m.r * 4, (S.dark ? .5 : .35) * (.6 + .4 * Math.sin(now * 2 + m.ph)));
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // name tag above the player's own seat
+  if (o.label && o.bright > .7) {
+    const [lx, ly] = S.meLabel; g.font = '700 13px "Plus Jakarta Sans",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+    const tw = g.measureText(o.label).width + 18;
+    g.fillStyle = S.dark ? 'rgba(14,7,5,.72)' : 'rgba(255,248,236,.85)'; g.beginPath(); g.roundRect ? g.roundRect(lx - tw / 2, ly - 22, tw, 22, 11) : g.rect(lx - tw / 2, ly - 22, tw, 22); g.fill();
+    g.fillStyle = S.dark ? '#f6e6cb' : '#2a130b'; g.fillText(o.label, lx, ly - 4);
+  }
+  g.restore();
+  // dim the whole stage per mode so falling notes stay readable
+  if (o.bright < .999) { g.globalAlpha = 1 - o.bright; g.fillStyle = o.bg; g.fillRect(0, 0, W, S.H); g.globalAlpha = 1; }
+  // a soft scrim under the title, score and notation at the top of the stage
+  const bgs = o.bg || '#0e0705', m = bgs[0] === '#' ? [1, 3, 5].map(i => parseInt(bgs.slice(i, i + 2), 16)) : (bgs.match(/\d+(\.\d+)?/g) || [14, 7, 5]), rgb = m.slice(0, 3).join(','), sh = Math.min(190, S.H * (S.H < 360 ? .55 : .36));
+  const sg = g.createLinearGradient(0, 0, 0, sh); sg.addColorStop(0, `rgba(${rgb},.82)`); sg.addColorStop(.55, `rgba(${rgb},.45)`); sg.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = sg; g.fillRect(0, 0, W, sh);
+  return true;
+}
+function pointer(fx) { S.panT = clamp(fx, -1, 1) * .85; }
+return { build, hit, draw, pointer, get ready() { return S.ready; }, get sig() { return S.sig; }, _S: S };
+
+})();
+</script>
 <script>
 {
 const $=q=>document.querySelector(q);
@@ -690,7 +1685,7 @@ function parse(str){
 }
 
 /* ---------- state ---------- */
-const st={mode:'free',ric:'saron',laras:'diatonis',jam:false,tempo:88,kbd:matchMedia('(hover:hover) and (pointer:fine)').matches,vol:80,acc:55,filter:'all',sel:'cublak',speed:1,iringan:true,guide:false};
+const st={mode:'free',ric:'saron',laras:'diatonis',jam:false,tempo:88,kbd:matchMedia('(hover:hover) and (pointer:fine)').matches,vol:80,acc:55,filter:'all',sel:'cublak',speed:1,iringan:true,guide:false,stage:'wayang'};
 let best={}, cur=SONGS[0], run=null, paused=false, lastMode='play', lib=[];
 const save=()=>{try{localStorage.setItem('tabuh.v1',JSON.stringify({st,best}))}catch(e){}};
 
@@ -1196,7 +2191,7 @@ function resize(){
 }
 function readCols(){
   const p=$('#probe'),get=k=>{p.style.color=`var(${k})`;return getComputedStyle(p).color};
-  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut')}; oBuild();
+  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut'),bg:get('--bg')}; oBuild();
 }
 /* ---------- orchestra stage: a whole gamelan ensemble in a pendopo that plays along ----------
    Every accompaniment part, colotomic gong, kendang stroke and the player's own strikes push a visual event;
@@ -1362,6 +2357,7 @@ function oDrawInst(c,it,cols){
   c.restore();
 }
 function oHit(v){
+  if(st.stage==='wayang'){WY.hit(v.i==='me'?'me':OVIS[v.i],v,v.s!=null?(v.s-S_MIN)/(S_TOP-S_MIN):null);return}
   const id=v.i==='me'?'me':OVIS[v.i], it=ORC.it[id]; if(!it) return;
   const now=performance.now()/1000; it.t=now;
   let ei=0;
@@ -1441,7 +2437,19 @@ function oDraw(now,A){
   }
   g.globalAlpha=1; g.lineCap='butt';
 }
+/* the wayang stage (module WY): painted once per size and theme, the player's seat again when the ricikan changes */
+let wyT=0,wyL=0;
+const isDark=()=>{const m=(COL.bg||'').match(/\d+(\.\d+)?/g);return m?(+m[0]*.3+ +m[1]*.59+ +m[2]*.11)<128:true};
+function wyBuild(){
+  if(!W||!H||!COL.gold) return;
+  const o={W,H,dpr,dark:isDark(),meKind:MEK[st.ric]||'saron',mat:MATC[RIC[st.ric].mat]||MATC.perunggu};
+  clearTimeout(wyT);
+  if(!WY.ready||WY.sig===[W,H,dpr,o.dark].join()) WY.build(o); // first paint, or only the player's seat changed
+  else wyT=setTimeout(()=>WY.build(o),140);                     // new size or theme: wait until resizing settles
+}
 function oBuild(){
+  if(st.stage==='wayang'){$('#stage').dataset.bg='wayang';wyBuild();return}
+  delete $('#stage').dataset.bg;
   if(!W||!H||!COL.gold)return; oLayout(); oPaintStatic();
   ORC.glow=oSprite(0,0,64,64,c=>{const gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,244,205,1)');gr.addColorStop(.45,'rgba(255,196,90,.5)');gr.addColorStop(1,'rgba(255,170,60,0)');c.fillStyle=gr;c.fillRect(0,0,64,64)});
   for(const it of ORC.list){
@@ -1479,7 +2487,11 @@ function drawNote(x,y,w,n,hl,fade){
 function draw(T){
   g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
   const hy=H-6, songOn=T!==null&&run;
-  oDraw(performance.now()/1000,songOn?(run.mode==='listen'?.5:.2):.38);
+  if(st.stage==='wayang'){
+    const now=performance.now()/1000, dt=Math.min(.05,Math.max(0,now-(wyL||now))); wyL=now;
+    const bright=songOn?(run.mode==='listen'?1:run.mode==='practice'?.55:.4):.9;
+    WY.draw(g,now,dt,{W,rm:RMQ.matches,listen:songOn&&run.mode==='listen',bright,bg:COL.bg,label:'Kamu · '+RIC[st.ric].n});
+  } else oDraw(performance.now()/1000,songOn?(run.mode==='listen'?.5:.2):.38);
   g.strokeStyle=COL.gold; g.lineWidth=1; g.globalAlpha=.12;
   for(const k in lanes){const L=lanes[k];g.beginPath();g.moveTo(L.x,songOn?0:hy*.55);g.lineTo(L.x,hy);g.stroke()}
   g.globalAlpha=1;
@@ -1664,6 +2676,9 @@ function start(data){
   $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)});
   if(!RIC[st.ric]) st.ric='saron';
   ricSync(); ricInit();
+  segInit('#stgSeg',[['wayang','Wayang'],['sederhana','Sederhana']],()=>st.stage,v=>{st.stage=v;oBuild()});
+  { const sg0=$('#stage'); sg0.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=sg0.getBoundingClientRect();WY.pointer((e.clientX-r.left)/r.width*2-1)});
+    sg0.addEventListener('pointerleave',()=>WY.pointer(0)); }
   segInit('#larSeg',Object.entries(LARAS).map(([k,v])=>[k,v.n]),()=>st.laras,v=>{st.laras=v;$('#larDesc').textContent=LARAS[v].d;if(!run)renderBars(S_MIN,S_MAX)});
   if(!CATS.some(c=>c[0]===st.filter)) st.filter='all';
   syncFil=segInit('#filSeg',CATS.map(([v,l])=>[v,`${l}<span class="ct"></span>`]),()=>st.filter,v=>{st.filter=v;renderPicker()});
