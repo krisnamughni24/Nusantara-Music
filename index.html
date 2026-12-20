@@ -2838,7 +2838,7 @@ function recStart(){
 function recStop(){if(!rec.on)return;rec.on=false;recSync();try{rec.mr.stop()}catch(e){}if(rec.ad){try{outNode.disconnect(rec.ad)}catch(e){}}}
 function recDone(blob){
   const d=$('#recDlg'), url=URL.createObjectURL(blob), mp4=/mp4/.test(blob.type), secs=Math.round((performance.now()-rec.t0)/1000);
-  if(rec.url) URL.revokeObjectURL(rec.url); rec.url=url;
+  if(rec.url) URL.revokeObjectURL(rec.url); rec.url=url; rec.blob=blob;
   const slug=String(rec.title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'rekaman';
   $('#recVid').src=url; const a=$('#recDl'); a.href=url; a.download=`nusantaramusic-${slug}.${mp4?'mp4':'webm'}`;
   $('#recInfo').textContent=`${rec.title} · ${mmss(secs)} · ${(blob.size/1048576).toFixed(1)} MB · ${mp4?'MP4':'WebM'}. Kalau tombol unduh tidak bereaksi, klik kanan pada video lalu pilih simpan.`;
@@ -3052,6 +3052,18 @@ function start(data){
   for(const id of ['#fsBtn','#fsBtn2']) $(id).addEventListener('click',fsToggle);
   for(const id of ['#recBtn','#recBtn2','#recBtn3']) $(id).addEventListener('click',()=>rec.on?recStop():recStart());
   $('#recStop').addEventListener('click',recStop);
+  /* inside the Claude artifact viewer a file is saved through its downloads capability; elsewhere the plain link works */
+  let dlNs=null; try{ if(window.claude&&claude.use) claude.use('downloads').then(n=>{dlNs=n}).catch(()=>{}); }catch(e){}
+  $('#recDl').addEventListener('click',e=>{
+    if(!dlNs||!rec.blob) return; e.preventDefault();
+    dlNs.save({filename:$('#recDl').download,data:rec.blob}).then(()=>toast('Video tersimpan.')).catch(err=>{
+      const c=err&&err.code;
+      if(c==='declined') return;
+      if(c==='rate_limited') toast('Tunggu sebentar, lalu tekan Unduh video lagi.');
+      else if(c==='host_unavailable') toast('Aplikasi ini belum bisa menyimpan file. Buka game di peramban atau komputer untuk mengunduh.');
+      else toast('Video tidak bisa disimpan di sini. Klik kanan pada video lalu pilih simpan.');
+    });
+  });
   { const d=$('#recDlg'), close=()=>{d.close?d.close():d.removeAttribute('open');$('#recVid').pause()};
     $('#recClose').addEventListener('click',close); $('#recAgain').addEventListener('click',()=>{close();recStart()});
     d.addEventListener('click',e=>{if(e.target===d)close()}); }
