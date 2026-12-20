@@ -2,7 +2,7 @@
 
 nusantaramusic (formerly Tabuh; this repository keeps the old name) is a browser game where you play Indonesian gamelan instruments like a piano. Notes fall toward a gold line, Piano Tiles style, while a gamelan orchestra accompanies you.
 
-The whole game is a single self-contained file, `index.html`. It needs no build step and no server code.
+The whole game is a single self-contained file, `index.html`. It needs no build step and no server code. The icon files next to it (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png`) give the browser tab and home-screen shortcuts the nusantaramusic logo; the SVG icon is also inlined in the page, so the tab icon shows even if only `index.html` is copied.
 
 ## Playing
 
