@@ -21,7 +21,9 @@ The whole game is a single self-contained file, `index.html`. It needs no build 
   - Other Nusantara instruments: talempong (Minangkabau), kolintang (Minahasa), sasando (Rote)
 
   All instruments are synthesised in the browser with the Web Audio API; no samples are loaded.
-- **Stage (Panggung)**: two backdrops, picked in the footer.
+- **Layout**: the game fills the screen with no page scrolling. The control dock keeps the ricikan picker, laras, gong accompaniment, tempo and volume in one row on wide screens; on phones and tablets the secondary controls move into a bottom sheet opened with *Atur*. The gear menu also holds the stage, theme (Otomatis, Terang, Gelap) and keyboard-letter options.
+- **Song picker**: categories in a side list (a scrolling row on phones), song settings and MIDI import in compact panels, and a sticky bar with the selected song and the *Main*, *Latihan* and *Dengarkan* buttons.
+- **Stage (Panggung)**: two backdrops, picked in the settings menu.
   - *Wayang* (default): an all-night wayang kulit performance seen from among the musicians. A hall with carved gebyok walls and a joglo roof, the glowing kelir with the blencong lamp, the dalang moving two puppets, pesinden, and an audience sitting on both sides. The gamelan sits in a loose horseshoe, so players face different ways instead of one row facing the front. Every accompaniment part, kendang stroke and colotomic gong makes the matching nayaga strike the key or kettle that sounds; saron players damp the previous key; the gong and kempul swing and ripple; the dalang's puppets jump on kendang strokes. Your chosen ricikan sits in a spotlight, painted in its own material. The view pans gently with the mouse, sweeps across the hall in *Dengarkan*, and is dimmed per mode so notes stay readable (Dengarkan 100%, Main bebas 90%, Latihan 55%, Main 40%). With reduced motion the camera and swinging stop and only the glows remain.
   - *Sederhana*: the earlier lightweight ensemble in a pendopo, for slower devices.
 
