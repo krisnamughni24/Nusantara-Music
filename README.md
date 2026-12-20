@@ -1,17 +1,17 @@
-# nusantaramusic — gamelan piano
+# Nusantara Music — gamelan piano
 
-nusantaramusic (formerly Tabuh; this repository keeps the old name) is a browser game where you play Indonesian gamelan instruments like a piano. Notes fall toward a gold line, Piano Tiles style, while a gamelan orchestra accompanies you.
+Nusantara Music (formerly Tabuh) is a browser game where you play Indonesian gamelan instruments like a piano. Notes fall toward a gold line, Piano Tiles style, while a gamelan orchestra accompanies you.
 
-The whole game is a single self-contained file, `index.html`. It needs no build step and no server code. The icon files next to it (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png`) give the browser tab and home-screen shortcuts the nusantaramusic logo; the SVG icon is also inlined in the page, so the tab icon shows even if only `index.html` is copied.
+The whole game is a single self-contained file, `index.html`. It needs no build step and no server code. The icon files next to it (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png`) give the browser tab and home-screen shortcuts the Nusantara Music logo; the SVG icon is also inlined in the page, so the tab icon shows even if only `index.html` is copied.
 
 ## Playing
 
 - Open `index.html` in a modern browser, or serve the folder with any static host (Vercel, GitHub Pages, Netlify).
 - **Main bebas**: free play in diatonic, pelog or slendro tuning.
-- **Song timeline**: during a song, the red line at the top of the stage is a scrubber. Drag it (or press ← / →, 5 seconds per press) to jump anywhere; the song continues from a little before that point, pause stays as it was. Notes you skipped over are not counted as misses, and a run that was moved is not saved as a record.
-- **Video recording**: the record button (header, or the dock on phones) records the stage, the falling notes, the HUD and the bars together with the game's sound into an MP4 or WebM file, depending on the browser. When you stop, a preview opens with a download button.
-- **Hide and full screen**: the eye button hides the header and controls so only the stage and the bars remain; the corner button switches to full screen. Where full screen is not allowed (some embedded frames, iPhone Safari) the game hides the controls instead. A setting can hide the controls automatically while a song plays.
-- **Mainkan lagu**: pick a song, then choose
+- **Song timeline**: during a song, the player row under the bars has a pause button and a scrubber. Drag the white knob (or press ← / →, 5 seconds per press) to jump anywhere; the song continues from a little before that point, pause stays as it was. Notes you skipped over are not counted as misses, and a run that was moved is not saved as a record.
+- **Video recording**: the *Rec* button (top-left, or in the player row during a song) records the stage with its title and lyric strip, the falling notes, the bars and the player row together with the game's sound into an MP4 or WebM file, depending on the browser. When you stop, a preview opens with a download button.
+- **Hide and full screen**: *Fokus* hides the tools and the controls so only the stage and the bars remain (during a song the player row stays); *Layar* switches to full screen. Where full screen is not allowed (some embedded frames, iPhone Safari) the game hides the controls instead. A setting can hide the controls automatically while a song plays.
+- **Lagu**: the button top-right opens the song sheet; pick a song, then choose
   - *Main*: hit each bar as it reaches the line
   - *Latihan*: the song waits for the right bar
   - *Dengarkan*: the orchestra plays it for you
@@ -24,11 +24,12 @@ The whole game is a single self-contained file, `index.html`. It needs no build 
   - Other Nusantara instruments: talempong (Minangkabau), kolintang (Minahasa), sasando (Rote)
 
   All instruments are synthesised in the browser with the Web Audio API; no samples are loaded.
-- **Layout**: the game fills the screen with no page scrolling. The control dock keeps the ricikan picker, laras, gong accompaniment, tempo and volume in one row on wide screens; on phones and tablets the secondary controls move into a bottom sheet opened with *Atur*. The gear menu also holds a sound mixer (accompaniment and player volume, under the main volume), the stage, theme (Otomatis, Terang, Gelap) and keyboard-letter options.
-- **Song picker**: five categories (Semua, Indonesia, Gending Jawa, Klasik, Dunia, plus MIDI once a file is imported), a difficulty filter (Mudah, Sedang, Sulit) and a sort order (by difficulty, or A–Z), in a side list (a scrolling row on phones), song settings and MIDI import in compact panels, and a sticky bar with the selected song and the *Main*, *Latihan* and *Dengarkan* buttons.
-- **Stage (Panggung)**: two backdrops, picked in the settings menu.
+- **Look and layout**: the interface follows the Nusantara Opera family: the Grandstander typeface, a centred title over the stage, rounded deep-green tool buttons in the top corners (*Rec*, *Fokus*, *Layar* on the left; *Panggung*, *Ricikan*, *Lagu* on the right), and a deep-green deck under the bars. In free play the deck shows the strip of notes you strike plus laras, gong accompaniment, tempo and the gear button; during a song it becomes the player row (pause, scrubber, time, score, record, hide, full screen, settings) and the corner tools step aside so every lane is clear. Everything that opens (songs, ricikan, stage, settings, the recorded video) rises from the bottom as a cream sheet in light mode or a teal sheet in dark mode, with red pill buttons. The game fills the screen with no page scrolling.
+- **Settings (gear)**: a sound mixer (main volume, accompaniment, player), the stage, theme (Otomatis, Terang, Gelap), keyboard letters on the bars, and hiding the controls automatically while a song plays.
+- **Song sheet**: search, five categories as chips (Semua, Indonesia, Gending Jawa, Klasik, Dunia, plus MIDI once a file is imported), a difficulty filter (Mudah, Sedang, Sulit), sort by difficulty (grouped under Mudah, Sedang and Sulit headings) or A–Z, speed, accompaniment and guide-melody switches and MIDI import in one row, compact song cards, and a tray at the bottom with the selected song and the *Main*, *Latihan* and *Dengarkan* buttons.
+- **Stage (Panggung)**: two backdrops, picked from picture cards with the *Panggung* button (or in the settings).
   - *Wayang* (default): an all-night wayang kulit performance seen from among the musicians. A hall with carved gebyok walls and a joglo roof, the glowing kelir with the blencong lamp, the dalang moving two puppets, pesinden, and an audience sitting on both sides. The gamelan sits in a loose horseshoe, so players face different ways instead of one row facing the front. Every accompaniment part, kendang stroke and colotomic gong makes the matching nayaga strike the key or kettle that sounds; saron players damp the previous key; the gong and kempul swing and ripple; the dalang's puppets jump on kendang strokes. Your chosen ricikan sits in a spotlight, painted in its own material. The view pans gently with the mouse, sweeps across the hall in *Dengarkan*, and is dimmed per mode so notes stay readable (Dengarkan 100%, Main bebas 90%, Latihan 55%, Main 40%). With reduced motion the camera and swinging stop and only the glows remain.
-  - *Sederhana*: the earlier lightweight ensemble in a pendopo, for slower devices.
+  - *Pendopo* (Sederhana): the earlier lightweight ensemble in an open pendopo under the sky, for slower devices.
 
 ## Songs
 
