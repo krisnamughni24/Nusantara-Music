@@ -8,6 +8,8 @@ The whole game is a single self-contained file, `index.html`. It needs no build 
 
 - Open `index.html` in a modern browser, or serve the folder with any static host (Vercel, GitHub Pages, Netlify).
 - **Main bebas**: free play in diatonic, pelog or slendro tuning.
+- **Song timeline**: during a song, the red line at the top of the stage is a scrubber. Drag it (or press ← / →, 5 seconds per press) to jump anywhere; the song continues from a little before that point, pause stays as it was. Notes you skipped over are not counted as misses, and a run that was moved is not saved as a record.
+- **Video recording**: the record button (header, or the dock on phones) records the stage, the falling notes, the HUD and the bars together with the game's sound into an MP4 or WebM file, depending on the browser. When you stop, a preview opens with a download button.
 - **Hide and full screen**: the eye button hides the header and controls so only the stage and the bars remain; the corner button switches to full screen. Where full screen is not allowed (some embedded frames, iPhone Safari) the game hides the controls instead. A setting can hide the controls automatically while a song plays.
 - **Mainkan lagu**: pick a song, then choose
   - *Main*: hit each bar as it reaches the line
