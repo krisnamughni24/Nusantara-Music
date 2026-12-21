@@ -79,7 +79,6 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hd{position:absolute;inset:0 0 auto;z-index:6;padding:10px 70px 0;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;color:var(--ink);text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 .hd h1{margin:0;display:flex;align-items:center;justify-content:center;gap:.22em;font-weight:800;font-size:clamp(22px,6.5cqw,32px);line-height:1.05;letter-spacing:.005em;white-space:nowrap}
-#app.run .hd{padding-left:14px;padding-right:14px}
 #hint{margin:4px auto 0;max-width:46ch;line-height:1.3;font-size:15px;text-wrap:balance}
 #hint b{font-weight:600}
 #ricG::before{content:"("}#ricG::after{content:")"}
@@ -91,6 +90,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .fbar{display:none}
 .tl{width:58px;height:56px;padding:4px 0 2px;border:0;border-radius:14px;background:var(--deck);color:var(--on);cursor:pointer;font-size:12px;font-weight:600;line-height:1.15;box-shadow:0 2px 6px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
 .tl svg{display:block;width:26px;height:26px;flex:none}
+#stgBtn{font-size:13px}
 .tl .pic{display:block;width:44px;height:26px;border-radius:7px;background:var(--pic);object-fit:cover}
 .tl .rsw{position:relative;width:9px;height:24px;margin:1px 0 1px;border-radius:3px;box-shadow:inset 0 0 0 1px #3c1e064d}
 .tl .rsw::before,.tl .rsw::after{content:"";position:absolute;top:3px;width:9px;height:19px;border-radius:3px;background:inherit;box-shadow:inherit}
@@ -100,9 +100,10 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 @keyframes recb{to{opacity:.45}}
 .fsb .fs-out,.fsb[aria-pressed=true] .fs-in{display:none}.fsb[aria-pressed=true] .fs-out{display:inline}
 @media(hover:hover){.tl:hover{filter:brightness(1.18)}}
-@container app (min-width:760px){.tools,.fbar{top:10px;gap:8px}#made{left:10px}#tools,.fbar{right:10px}.tl{width:72px;height:60px;font-size:14px}.tl svg{width:30px;height:30px}.tl .pic{width:56px;height:30px}.tl .rsw{height:27px}.tl .rsw::before{height:26px}.tl .rsw::after{height:21px}}
-/* run: the tools step aside so every lane is clear; focus: only the stage and the bars */
-#app.run .tools{display:none}
+@container app (min-width:760px){.tools,.fbar{top:10px;gap:8px}#made{left:10px}#tools,.fbar{right:10px}.tl{width:72px;height:60px;font-size:14px}#stgBtn{font-size:13px}.tl svg{width:30px;height:30px}.tl .pic{width:56px;height:30px}.tl .rsw{height:27px}.tl .rsw::before{height:26px}.tl .rsw::after{height:21px}}
+/* the corner tools never move: while a song runs the bars draw in between them, so no lane falls behind a button */
+#app.run .rk{margin:0 74px}
+/* focus: only the stage and the bars */
 #app.focus .tools,#app.focus .hd .fo,#app.focus .dock .fo{display:none!important}
 #app.focus .fbar{display:flex}#app.focus.run .fbar{display:none}
 #app.focus:not(.run) .dock{display:none}
@@ -134,13 +135,13 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
   </header>
   <div id="made" class="tools">
     <button class="tl recb" id="recBtn" aria-pressed="false" aria-label="Rekam video" title="Rekam video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="#ff5a44"/></svg><span class="rl">Rec</span></button>
-    <button class="tl" id="midiBtn" aria-label="Buka file MIDI" title="Buka file MIDI"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.8 12v6.5M15.2 12v6.5" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 5h3.8v7.5H6.8zM13.4 5h3.8v7.5h-3.8z" fill="currentColor"/></svg>MIDI</button>
+    <button class="tl" id="midiBtn" aria-haspopup="dialog" aria-label="Buka atau simpan MIDI" title="Buka atau simpan MIDI"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.8 12v6.5M15.2 12v6.5" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 5h3.8v7.5H6.8zM13.4 5h3.8v7.5h-3.8z" fill="currentColor"/></svg>MIDI</button>
     <button class="tl fsb" id="fsBtn" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="fs-in" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15"/></g><g class="fs-out" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5V9H3.5M20.5 9H15V3.5M15 20.5V15h5.5M3.5 15H9v5.5"/></g></svg>Layar</button>
   </div>
   <div id="tools" class="tools">
     <button class="tl" id="stgBtn" aria-haspopup="dialog" aria-label="Ganti panggung"><img class="pic" id="stgPic" alt="">Panggung</button>
     <button class="tl" id="ricBtn" aria-haspopup="dialog" aria-label="Ganti ricikan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 16.5h21l-2.4 4.5H3.9z" fill="currentColor"/><g fill="currentColor"><rect x="2.4" y="5" width="3.2" height="10" rx="1.2"/><rect x="6.7" y="6" width="3.2" height="9" rx="1.2"/><rect x="11" y="7" width="3.2" height="8" rx="1.2"/><rect x="15.3" y="8" width="3.2" height="7" rx="1.2"/><rect x="19.6" y="9" width="2.6" height="6" rx="1.2"/></g></svg>Ricikan</button>
-    <button class="tl" id="bookBtn" aria-pressed="false" aria-label="Pilih lagu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5V5l10.5-2v12.5"/><path d="M9 9l10.5-2"/><ellipse cx="6.3" cy="17.8" rx="2.7" ry="2.3" fill="currentColor"/><ellipse cx="16.8" cy="15.8" rx="2.7" ry="2.3" fill="currentColor"/></svg>Lagu</button>
+    <button class="tl" id="bookBtn" aria-haspopup="dialog" aria-label="Pilih lagu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5V5l10.5-2v12.5"/><path d="M9 9l10.5-2"/><ellipse cx="6.3" cy="17.8" rx="2.7" ry="2.3" fill="currentColor"/><ellipse cx="16.8" cy="15.8" rx="2.7" ry="2.3" fill="currentColor"/></svg>Lagu</button>
   </div>
   <div class="fbar" id="fbar">
     <button class="tl recb" id="recBtn2" aria-pressed="false" aria-label="Rekam video" title="Rekam video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="#ff5a44"/></svg><span class="rl">Rec</span></button>
@@ -159,12 +160,12 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .rk{max-width:1240px;margin:0 auto;position:relative}
 .bars{display:flex;gap:clamp(3px,.7cqw,8px);align-items:center;height:clamp(118px,23cqh,228px);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
 .bars::before{content:"";position:absolute;left:-8px;right:-8px;top:20%;bottom:20%;background:#00000042;border-radius:12px}
-.bar{position:relative;flex:1 1 0;height:var(--h);border:0;padding:0;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a);box-shadow:inset 0 0 0 1px rgba(60,30,6,.55),0 5px 0 rgba(24,10,2,.6),0 10px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent;z-index:1}
+.bar{position:relative;flex:1 1 0;height:var(--h);border:0;padding:0;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a);box-shadow:inset 0 0 0 1px rgba(60,30,6,.55),0 5px 0 rgba(24,10,2,.6),0 10px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;-webkit-tap-highlight-color:transparent;z-index:1}
 .bar::before,.bar::after{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2c4,#8c6a2a 60%,#3a2408);top:8px}
 .bar::after{top:auto;bottom:8px}
 .gl{position:absolute;inset:0;background:radial-gradient(65% 55% at 50% 45%,rgba(255,246,205,.95),rgba(255,190,80,.4) 60%,transparent);opacity:0;pointer-events:none}
-.bar .n{position:relative;color:#3b2306;text-shadow:0 1px 0 rgba(255,240,200,.7);line-height:1;font-size:clamp(17px,2.6cqw,30px);font-weight:800}
-.bar kbd{position:absolute;bottom:22px;font:600 13px/1 Grandstander,sans-serif;color:#4a2c08;background:rgba(255,240,200,.55);border-radius:5px;padding:2px 5px}
+.bar .n{position:relative;color:#3b2306;text-shadow:0 1px 0 rgba(255,240,200,.7);line-height:1;font-size:24px;font-weight:800}
+.bar kbd{position:relative;font:600 13px/1 Grandstander,sans-serif;color:#4a2c08;background:rgba(255,240,200,.55);border-radius:5px;padding:2px 5px}
 .nokbd .bar kbd{display:none}
 .bar.off{opacity:.28;cursor:not-allowed}
 .bar.want .gl{animation:want .8s ease-in-out infinite alternate}
@@ -197,13 +198,14 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .tapebar .btn{background:var(--key);box-shadow:none}
 .tune{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;font-size:15px}
 .tune .grp{display:flex;align-items:center;gap:10px;min-height:44px}
-.tune .tp{flex:none}.tune .lar .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.tune .tp input{flex:none;width:110px}
+.tp{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.tune .lar .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tp input{flex:none;width:110px}
+[data-play=listen] .hr{display:none}[data-play=listen] .player{grid-template-columns:48px minmax(0,1fr) auto auto auto}
 .tune output{font-variant-numeric:tabular-nums;width:2.2em;font-size:14px}
 /* player row while a song runs */
-.player{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto auto;column-gap:12px;align-items:center}
+.player{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto auto auto;column-gap:14px;align-items:center}
 .go{width:48px;height:48px;border:0;border-radius:50%;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 var(--redD)}
-.go svg{width:22px;height:22px}
+.go svg{width:25px;height:25px}.go[aria-pressed=true] .play,.go[aria-pressed=false] .pause{display:none}
 .seek{position:relative;height:44px;cursor:pointer;touch-action:none;--p:0%}
 .sk-tr{position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3.5px;border-radius:4px;background:#ffffff4d}
 .sk-tr i{display:block;height:100%;width:var(--p);border-radius:4px;background:var(--hot)}
@@ -224,16 +226,17 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 <footer class="dock" id="dock">
   <div class="tapebar fo" id="tape"><span class="lab">Nada</span><div class="tn" id="tapeN" aria-live="off"></div><button class="btn sm" id="tapeClr">Hapus</button></div>
   <div class="player" id="hud" hidden>
-    <button class="go" id="pauseBtn" aria-label="Jeda"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+    <button class="go" id="pauseBtn" aria-pressed="true" aria-label="Jeda"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M7.5 4.3a1 1 0 0 1 1.5-.9l11.5 7.7a1 1 0 0 1 0 1.7L9 20.5a1 1 0 0 1-1.5-.9z"/><path class="pause" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
     <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Posisi lagu, geser untuk pindah" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
       <div class="sk-tr"><i id="prog"></i><b class="sk-th"></b></div><span class="sk-tip" id="skTip">0:00</span>
     </div>
     <span class="htm" id="hTime"></span>
     <div class="hr"><b id="hScore">0</b><span id="hCombo"></span></div>
+    <label class="tp" for="spd"><span class="lb">Tempo</span><input id="spd" type="range" min="50" max="150" step="5" value="100" aria-valuetext="100%"></label>
     <div class="ics">
-      <button class="ib recb" id="recBtn3" aria-pressed="false" aria-label="Rekam video" title="Rekam video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="#ff5a44"/></svg></button>
+      <button class="ib" id="againBtn" aria-label="Ulangi dari awal" title="Ulangi dari awal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h3v14H5zM19 6.2v11.6a1 1 0 0 1-1.6.8L9.8 12.8a1 1 0 0 1 0-1.6l7.6-5.8a1 1 0 0 1 1.6.8z"/></svg></button>
+      <button class="ib" id="stopBtn" aria-label="Selesai, kembali main bebas" title="Selesai, kembali main bebas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg></button>
       <button class="ib" id="focBtn3" aria-pressed="false" aria-label="Sembunyikan kontrol" title="Sembunyikan kontrol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
-      <button class="ib fsb" id="fsBtn3" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="fs-in" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15"/></g><g class="fs-out" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5V9H3.5M20.5 9H15V3.5M15 20.5V15h5.5M3.5 15H9v5.5"/></g></svg></button>
       <button class="ib sgb" id="setBtn2" aria-expanded="false" aria-controls="sheet" aria-label="Atur suara dan tampilan" title="Atur"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.6 1.5h2.8l.4 2.3c.5.2 1 .5 1.4.8l2.2-.8 1.4 2.4-1.8 1.5c.1.5.1 1.1 0 1.6l1.8 1.5-1.4 2.4-2.2-.8c-.4.3-.9.6-1.4.8l-.4 2.3H8.6l-.4-2.3c-.5-.2-1-.5-1.4-.8l-2.2.8-1.4-2.4L5 9.3a5 5 0 0 1 0-1.6L3.2 6.2l1.4-2.4 2.2.8c.4-.3.9-.6 1.4-.8zM10 6.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z" transform="translate(0 1.5)"/></svg></button>
     </div>
   </div>
@@ -285,11 +288,6 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .list{flex:1;overflow-y:auto;padding:0 18px 20px;overscroll-behavior:contain}
 .msg{margin:6px 0 10px;font-size:15px;font-weight:600;color:var(--warn)}
 .msg:empty{display:none}
-.mdrop{display:none;gap:4px 16px;align-items:center;grid-template-columns:minmax(0,1fr) auto;margin:8px 0 12px;padding:14px 16px;border:2px dashed var(--rim);border-radius:16px}
-#picker[data-f=midi] .mdrop{display:grid}
-.mdrop b{font-size:17px;font-weight:600}
-.mdrop span{grid-column:1;font-size:14px;opacity:.8;line-height:1.35}
-.mdrop .row{grid-area:1/2/3/3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
 .grid>h3{grid-column:1/-1;margin:10px 0 0;font-weight:800;font-size:19px;line-height:1.2}
 .grid>h3 i{font-style:normal;font-weight:500;font-size:14px;opacity:.6;margin-left:4px}
@@ -302,7 +300,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .card .desc{display:none}
 .card[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--card))}
 .card.mid{border-style:dashed;border-color:var(--rim)}.card.mid[aria-pressed=true]{border-color:var(--red)}
-.lvl{display:flex;gap:3px}
+.lvl{display:inline-flex;gap:3px;align-items:center}.card .du{display:flex;align-items:center;gap:9px;font-size:14px}
 .lvl i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .l1 i:nth-child(1),.l2 i:nth-child(-n+2),.l3 i{background:var(--mut)}
 .best{color:var(--gold);font-weight:600}
@@ -379,7 +377,6 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
     <p class="note">Pemain: bilah yang kamu tabuh, melodi pemandu, dan melodi saat mendengarkan. Iringan: gong, kendang, dan ricikan lain.</p>
     </div>
     <div>
-    <h3>Panggung</h3><div class="seg" id="stgSeg" role="group" aria-label="Latar panggung"></div>
     <h3>Tema</h3><div class="seg" id="themeSeg" role="group" aria-label="Tema"></div>
     <h3>Bilah</h3><button class="tog" id="kbdBtn" aria-pressed="true">Tampilkan huruf keyboard</button>
     <h3>Saat lagu berjalan</h3><button class="tog" id="autoFocBtn" aria-pressed="false">Sembunyikan kontrol otomatis</button>
@@ -397,14 +394,8 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
     </div>
     <div class="list">
       <p class="msg" id="msg" role="status"></p>
-      <div class="mdrop">
-        <b>Mainkan file MIDI milikmu</b>
-        <span>Seret file .mid ke layar, atau pilih dari perangkat. Kamu memilih trek yang ditabuh; trek lain dimainkan gamelan.</span>
-        <div class="row"><button class="btn sm" id="impBtn">Pilih file MIDI</button><button class="btn sm alt" id="demoBtn">Coba contoh</button></div>
-        <input type="file" id="midiIn" class="vh" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" tabindex="-1">
-      </div>
       <div class="mp" id="mp" hidden>
-        <div class="mph"><div><b id="mpT"></b><span id="mpI"></span></div><button class="btn sm alt" id="mpDel">Hapus file ini</button></div>
+        <div class="mph"><div><b id="mpT"></b><span id="mpI"></span></div><button class="btn sm alt" id="mpDel">Hapus berkas ini</button></div>
         <div class="opts">
           <div class="grp"><label class="lb" for="mpKey">Nada dasar</label><select id="mpKey"></select></div>
           <button class="tog" id="mpSimp">Sederhanakan akor</button>
@@ -418,13 +409,12 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
     <div class="act">
       <div class="sel"><b id="selT"></b><small id="selM"></small><span class="sd" id="selD"></span></div>
       <div class="modes">
-        <button class="ib2" id="roBtn" aria-expanded="false" aria-controls="ropt" aria-label="Opsi lagu: kecepatan, iringan, dan melodi pemandu" title="Opsi lagu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></button>
+        <button class="ib2" id="roBtn" aria-expanded="false" aria-controls="ropt" aria-label="Opsi lagu: iringan dan melodi pemandu" title="Opsi lagu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg></button>
         <button class="btn alt" id="goLis" title="Orkestra memainkan lagunya, kamu menyimak">Dengarkan</button>
         <button class="btn alt" id="goPrac" title="Lagu menunggu sampai kamu menabuh nada yang benar">Latihan</button>
         <button class="btn" id="goPlay" title="Tabuh tepat waktu dan kumpulkan skor">Main</button>
       </div>
       <div class="ropt" id="ropt" hidden role="group" aria-label="Opsi lagu">
-        <div class="pg"><span class="lb">Kecepatan</span><div class="seg" id="spdSeg" role="group" aria-label="Kecepatan lagu"></div></div>
         <button class="tog" id="irBtn">Iringan gamelan</button>
         <button class="tog" id="gdBtn">Melodi pemandu</button>
       </div>
@@ -441,9 +431,9 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
   <div class="rc pop">
     <svg class="badge" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#b93a22"/><rect x="15.5" y="14" width="6" height="20" rx="2" fill="#fff"/><rect x="26.5" y="14" width="6" height="20" rx="2" fill="#fff"/></svg>
     <h2 id="pzH">Dijeda</h2>
-    <p class="rs">Tekan spasi atau Lanjutkan untuk meneruskan.</p>
+    <p class="rs">Perangkat ini menghentikan suara saat kamu pindah tab.</p>
     <p class="where" id="pWhere"></p>
-    <div class="pair"><button class="btn wide" id="pRes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/></svg>Lanjutkan</button><button class="btn alt" id="pRe">Ulangi</button><button class="btn alt" id="pEx">Keluar</button><button class="btn alt wide" id="pRic">Ganti ricikan</button></div>
+    <div class="pair"><button class="btn wide" id="pRes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/></svg>Lanjutkan</button><button class="btn alt wide" id="pNo">Tutup</button></div>
   </div>
 </section>
 <i id="probe" hidden></i>
@@ -472,9 +462,10 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 /* recording: pick audio or video, then every take of this visit with a player and a save button */
 #recnote{margin:0 0 12px;max-width:62ch}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 0 16px}.duo svg{width:22px;height:22px;flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 4px}.rd.sm .pane p{margin:0 0 12px;max-width:62ch}.rd.sm .pane h3{margin:18px 0 8px;font-size:19px}.rd.sm .pane h3:first-child{margin-top:4px}
 .take{padding:12px 14px;margin:0 0 10px;border-radius:16px;background:var(--card)}.take b{display:block;font-weight:600;margin-bottom:8px}
 .take audio,.take video{display:block;width:100%;height:44px;margin-bottom:10px}.take video{height:auto;max-height:300px;border-radius:12px;background:#000}
-#app:not(.run) #recPill{display:none!important}
+#app:not(.run.focus) #recPill{display:none!important} /* the Rec button shows the time unless the tools are hidden */
 /* bar materials */
 .mat-perunggu{background:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a)}
 .mat-pencon{background:radial-gradient(circle at 50% 30%,#fff1c2 0 3px,#e4b65e 6px,#9a6a24 11px,rgba(90,56,16,.9) 13px,transparent 14px),linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a)}
@@ -484,7 +475,8 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .tl .mat-pencon{background:radial-gradient(circle at 50% 50%,#fff1c2 0 2px,#e4b65e 3px,#9a6a24 5px,transparent 6px),linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a)}
 .bars[data-mat] .bar{background:var(--matbg)}
 .bars[data-mat=perunggu] .bar{--matbg:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a)}
-.bars[data-mat=pencon] .bar{--matbg:radial-gradient(circle at 50% 24%,#fff1c2 0 3px,#e4b65e 6px,#9a6a24 11px,rgba(90,56,16,.9) 13px,transparent 14px),linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a)}
+.bars[data-mat=pencon] .bar{padding-top:17px}.bars[data-mat=pencon] .bar::before,.bars[data-mat=pencon] .bar::after{display:none}
+.bars[data-mat=pencon] .bar{--matbg:radial-gradient(circle at 50% 15px,#fff1c2 0 2px,#e4b65e 5px,#9a6a24 9px,rgba(90,56,16,.9) 10.5px,transparent 11.5px),linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a)}
 .bars[data-mat=kayu] .bar{--matbg:repeating-linear-gradient(176deg,rgba(70,30,8,0) 0 9px,rgba(70,30,8,.18) 9px 11px),linear-gradient(90deg,#5a2c12,#a5652f 16%,#d49a5c 42%,#a8662f 72%,#53270e)}
 .bars[data-mat=bambu] .bar{--matbg:linear-gradient(transparent 0 24%,rgba(78,70,12,.55) 24% 25.5%,rgba(255,250,200,.35) 25.5% 26.5%,transparent 26.5% 74%,rgba(78,70,12,.55) 74% 75.5%,rgba(255,250,200,.35) 75.5% 76.5%,transparent 76.5%),linear-gradient(90deg,#68671f,#b6b259 16%,#e6df98 42%,#b2a852 72%,#5c5918)}
 .bars[data-mat=dawai] .bar{--matbg:linear-gradient(90deg,transparent calc(50% - 1.5px),#f4ead0 calc(50% - 1.5px) calc(50% + 1px),rgba(40,20,8,.6) calc(50% + 1px) calc(50% + 2px),transparent calc(50% + 2px)),linear-gradient(90deg,#3c2011,#76421f 18%,#985a2d 48%,#74401e 80%,#3a1e0f)}
@@ -504,6 +496,13 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
   <div class="pane"><p id="recnote" role="status"></p><div class="duo">
     <button id="recAudio" class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></svg>Audio saja</button>
     <button id="recVideo" class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 11l7-4v10l-7-4z"/></svg>Video</button></div><div id="takes"></div></div>
+</dialog>
+<dialog class="rd sm" id="midDlg" aria-labelledby="midH">
+  <div class="top"><h2 id="midH">MIDI</h2><button class="shut" id="midX" aria-label="Tutup MIDI"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+  <div class="pane"><h3>Buka berkas MIDI</h3><p>Pilih berkas .mid dari perangkatmu, atau seret ke layar. Kamu memilih trek yang ditabuh, trek lain dimainkan gamelan.</p>
+    <div class="acts"><button class="btn" id="impBtn" type="button">Pilih berkas</button><button class="btn alt" id="demoBtn" type="button">Coba contoh</button></div>
+    <input type="file" id="midiIn" class="vh" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" tabindex="-1" aria-label="Berkas MIDI">
+    <h3>Simpan sebagai MIDI</h3><p id="midNow"></p><button class="btn alt" id="midSave" type="button">Simpan MIDI</button><p id="midNote" class="msg" role="status" style="margin:12px 0 0"></p></div>
 </dialog>
 <dialog class="rd" id="ricDlg" aria-labelledby="ricH">
   <div class="rdt">
@@ -2413,9 +2412,11 @@ function audio(){
 /* the start button stays until the browser lets the sound play */
 function soundOn(){if(ac&&ac.state==='running')$('#start').hidden=true}
 function ir(sec){const r=ac.sampleRate,n=Math.floor(r*sec),b=ac.createBuffer(2,n,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=i<r*.012?0:(Math.random()*2-1)*Math.pow(1-i/n,3.2)}return b}
-const songKey=()=>st.mode==='song'?cur.key:0;
-/* laras of the bars right now: chosen laras in free play, the song's own laras (gending) in song mode */
-const curLar=()=>st.mode==='free'?st.laras:(st.mode==='song'&&cur&&cur.laras)||'diatonis';
+/* the running song, or else the chosen one: browsing the list never disturbs what is playing */
+const nowSong=()=>run?run.song:cur;
+const songKey=()=>run?run.song.key:0;
+/* laras of the bars right now: the chosen laras in free play, the song's own laras (gending) while one runs */
+const curLar=()=>run?run.song.laras||'diatonis':st.laras;
 function freqOf(s,R){
   const L=LARAS[curLar()], c=L.c[deg(s)-1]; if(c==null) return 0;
   return 261.63*Math.pow(2,(songKey()+12*R.oct)/12+oc(s)+c/1200);
@@ -2476,7 +2477,7 @@ function strike(s,when,vel=1,guide=false){
 function colot(type,when,s,direct){
   if(!audio()) return; const C=COLOT[type]; when=Math.max(when,ac.currentTime);
   let f=261.63*Math.pow(2,songKey()/12)*C.m;
-  if(s!=null&&(type==='kempul'||type==='kenong')) f=fold(fS(s,songKey(),st.mode==='song'&&cur.laras),type==='kempul'?[43,58]:[70,84]);
+  if(s!=null&&(type==='kempul'||type==='kenong')) f=fold(fS(s,songKey(),run&&run.song.laras),type==='kempul'?[43,58]:[70,84]);
   const out=ac.createGain(); out.gain.value=C.lv; out.connect(direct?plBus:accBus);
   if(C.lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=C.lfo;lg.gain.value=C.lv*.25;l.connect(lg).connect(out.gain);l.start(when);l.stop(when+8)}
   voice(C,f,when,1,out);
@@ -2525,7 +2526,7 @@ function parseMidi(buf){
   const d=new DataView(buf), len=d.byteLength;
   const tag=p=>p+4<=len?String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3)):'';
   let base=0; if(tag(0)==='RIFF'&&tag(8)==='RMID') base=20;
-  if(len<base+14||tag(base)!=='MThd') throw new Error('ini bukan file MIDI');
+  if(len<base+14||tag(base)!=='MThd') throw new Error('ini bukan berkas MIDI');
   const hl=d.getUint32(base+4), ntr=d.getUint16(base+10), div=d.getUint16(base+12);
   if(div&0x8000) throw new Error('format waktu SMPTE belum didukung');
   if(!div) throw new Error('header MIDI rusak');
@@ -2562,7 +2563,7 @@ function parseMidi(buf){
       tracks.push({name:(name||`Trek ${t+1}`)+(chs.length>1?` · kanal ${ch+1}`:''),ch,prog:prog[ch]??-1,notes:ns,drum:ch===9});
     }
   }
-  if(!tracks.length) throw new Error('tidak ada nada di file ini');
+  if(!tracks.length) throw new Error('tidak ada nada di berkas ini');
   return {div,tracks,tempos,tsigs,ks,lyr,title};
 }
 function tempoMap(md){
@@ -2633,11 +2634,11 @@ function makeMidiSong(e,buf){
   const md=parseMidi(buf), tm=tempoMap(md);
   for(const tr of md.tracks) for(const n of tr.notes){n.s0=tm.at(n.t0);n.s1=tm.at(n.t1)}
   const lastTick=Math.max(...md.tracks.map(tr=>tr.notes[tr.notes.length-1].t1));
-  const auto=autoCfg(md); if(auto.player<0) throw new Error('file ini hanya berisi drum, tidak ada trek bernada');
+  const auto=autoCfg(md); if(auto.player<0) throw new Error('berkas ini hanya berisi drum, tidak ada trek bernada');
   const cfg=Object.assign({},auto,e.cfg||{});
   if(!Array.isArray(cfg.inst)||cfg.inst.length!==md.tracks.length) cfg.inst=auto.inst;
   if(!(cfg.player>=0&&cfg.player<md.tracks.length)||md.tracks[cfg.player].drum) cfg.player=auto.player;
-  const song={id:e.id,c:'midi',t:e.name||md.title||'File MIDI',midi:md,tm,gr:grid(md,lastTick),cfg,entry:e,autoDo:detectDo(md),bpm:tm.bpm,m:4,pk:0,lastSec:tm.at(lastTick)};
+  const song={id:e.id,c:'midi',t:e.name||md.title||'Berkas MIDI',midi:md,tm,gr:grid(md,lastTick),cfg,entry:e,autoDo:detectDo(md),bpm:tm.bpm,m:4,pk:0,lastSec:tm.at(lastTick)};
   e.cfg=cfg; refreshMidi(song); return song;
 }
 function refreshMidi(song){
@@ -2646,7 +2647,7 @@ function refreshMidi(song){
   const pn=song.pn, span=Math.max(1,pn[pn.length-1].t-pn[0].t), nps=pn.length/span;
   song.lv=nps<1.8?1:nps<3.2?2:3;
   const tr=song.midi.tracks[song.cfg.player];
-  song.r=`File MIDI · ${song.midi.tracks.length} trek · ${mmss(song.lastSec)}`;
+  song.r=`Berkas MIDI · ${song.midi.tracks.length} trek`;
   song.d=`Kamu menabuh trek “${tr.name}” (${pn.length} nada) · do = ${KN[pc]}`;
 }
 
@@ -2724,18 +2725,18 @@ function buildMidi(song,sp){
   return {song,spb,notes,lines,ev,lead,dur:lastT,bars};
 }
 const visQ=[];
-function updMode(){if(!run)return;$('#hMode').textContent={play:'Main',practice:'Latihan',listen:'Dengarkan'}[run.mode]+' · '+Math.round(st.speed*100)+'% · '+RIC[st.ric].n+(cur.midi?' · MIDI':'')+(cur.laras?' · '+LARAS[cur.laras].n:'')}
+function updMode(){if(!run)return;$('#hMode').textContent={play:'Main',practice:'Latihan',listen:'Dengarkan'}[run.mode]+' · '+Math.round(st.speed*100)+'% · '+RIC[st.ric].n+(run.song.midi?' · MIDI':'')+(run.song.laras?' · '+LARAS[run.song.laras].n:'')}
 function startRun(mode){
   if(!audio()) return;
   if(paused){paused=false;ac.resume()}
-  visQ.length=0; lastMode=mode;
+  run=null; setMode('song'); visQ.length=0; lastMode=mode;
   run=build(cur,st.speed); Object.assign(run,{mode,ei:0,ci:0,ni:0,next:0,gi:-1,bi:0,score:0,combo:0,maxc:0,cnt:{pas:0,bagus:0,lumayan:0,lewat:0,salah:0},done:false});
   if(mode==='practice') run.pt=-1.6; else run.t0=ac.currentTime+run.lead;
   let lo=S_MAX,hi=S_MIN; for(const n of run.notes){if(n.s<lo)lo=n.s;if(n.s>hi)hi=n.s}
   while(hi-lo<7){if(lo>S_MIN)lo--;if(hi-lo<7&&hi<S_MAX)hi++}
   renderBars(lo,hi);
   $('#picker').hidden=$('#result').hidden=$('#pauseOv').hidden=true;
-  $('#hud').hidden=$('#lyric').hidden=false; ovl();
+  $('#hud').hidden=$('#lyric').hidden=false; $('#app').dataset.play=mode; syncGo(); ovl();
   $('#hTitle').textContent=cur.t;
   updMode();
   hud.s=hud.c=hud.tm=null; ly.l=ly.n=-1; updWant(); $('#seek').style.setProperty('--p','0%');
@@ -2744,9 +2745,18 @@ function exitRun(){
   run=null; visQ.length=0;
   if(paused){paused=false;ac&&ac.resume()}
   $('#hud').hidden=$('#lyric').hidden=$('#pauseOv').hidden=true;
-  renderBars(S_MIN,S_MAX);
-  if(st.mode==='song'){$('#picker').hidden=false;renderPicker()}
-  ovl();
+  setMode('free'); renderBars(S_MIN,S_MAX); ovl();
+}
+/* tempo of the running song, changed on the spot: every time in the run is rescaled around the current moment */
+function setSpeed(v){
+  const r=st.speed/v; st.speed=v; save(); if(!run||r===1) return;
+  const T=songT();
+  for(const n of run.notes) n.t*=r;
+  for(const e of run.ev){e.t*=r;if(e.d)e.d*=r}
+  for(const l of run.lines){l.ts*=r;l.te*=r}
+  run.bars=run.bars.map(t=>t*r); run.dur*=r; run.spb*=r; run.lead*=r;
+  if(run.mode==='practice') run.pt*=r; else if(ac) run.t0=ac.currentTime-T*r;
+  updMode();
 }
 const mult=c=>c>=50?4:c>=25?3:c>=10?2:1;
 const JL={pas:'Pas!',bagus:'Bagus',lumayan:'Lumayan'};
@@ -2782,6 +2792,7 @@ function seekPreview(t){
 }
 function seekTo(t){
   if(!run||run.done) return;
+  if(run.rest){run.rest=false;if(ac)ac.suspend()}
   t=Math.max(-.5,Math.min(run.dur,t)); const pre=run.mode==='practice'?0:.8, at=Math.max(-.5,t-pre);
   const ns=run.notes;
   for(const n of ns){
@@ -2793,7 +2804,7 @@ function seekTo(t){
   if(run.mode==='practice'){ run.pt=at; run.next=seekIdx(at); let c=0; while(c<run.ev.length&&run.ev[c].t<at) c++; run.ci=c; updWant(); }
   else { run.t0=ac.currentTime-at; let e=0; while(e<run.ev.length&&run.ev[e].t<at) e++; run.ei=e; }
 }
-function songT(){return !run?0:run.seekT!=null?run.seekT:run.mode==='practice'?run.pt:ac?ac.currentTime-run.t0:0}
+function songT(){return !run?0:run.seekT!=null?run.seekT:run.mode==='practice'?run.pt:ac&&!run.rest?ac.currentTime-run.t0:0}
 function seekInit(){
   const el=$('#seek');
   const tAt=e=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*run.dur};
@@ -2841,15 +2852,16 @@ function updWant(){
 }
 const GR=[[95,'Empu',3],[85,'Niyaga mahir',3],[72,'Niyaga',2],[55,'Cantrik',1],[0,'Terus berlatih',0]];
 function finish(){
-  if(!run||run.done) return; run.done=true;
-  const r=run; updWant();
-  if(r.mode==='listen'){exitRun();return}
+  if(!run||run.done||run.rest) return;
+  /* a song listened to goes back to its start and waits there, as in the Opera, while the last gong rings on */
+  if(run.mode==='listen'){run.rest=true;paused=true;for(const n of run.notes)n.j=null;run.ni=run.bi=0;ly.l=ly.n=-1;syncGo();return}
+  run.done=true; const r=run; updWant();
   const c=r.cnt,N=Math.max(1,r.notes.filter(n=>n.j!=='skip').length);
   const acc=r.mode==='play'?(c.pas+c.bagus*.75+c.lumayan*.45)/N*100:c.pas/Math.max(1,c.pas+c.salah)*100;
   let g=GR.find(x=>acc>=x[0]); if(g[1]==='Empu'&&(r.mode!=='play'||c.lewat)) g=GR[1];
   let isNew=false;
-  if(r.mode==='play'&&!r.seeked&&!r.away){const b=best[cur.id];if(r.score>0&&(!b||r.score>b.s)){best[cur.id]={s:Math.round(r.score),g:g[1]};isNew=true;save()}}
-  $('#rSong').textContent=cur.t+' · '+(r.mode==='play'?'Main':'Latihan')+' '+Math.round(st.speed*100)+'%';
+  if(r.mode==='play'&&!r.seeked&&!r.away){const b=best[r.song.id];if(r.score>0&&(!b||r.score>b.s)){best[r.song.id]={s:Math.round(r.score),g:g[1]};isNew=true;save()}}
+  cur=r.song; $('#rSong').textContent=cur.t+' · '+(r.mode==='play'?'Main':'Latihan')+' '+Math.round(st.speed*100)+'%';
   $('#rGrade').textContent=g[1];
   const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.2 6.1 20.6l1.4-6.6-5-4.6 6.6-.7z" fill="${on?'var(--hot)':'none'}" stroke="var(--hot)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   $('#rStars').innerHTML=[0,1,2].map(i=>star(i<g[2])).join('');
@@ -2859,13 +2871,13 @@ function finish(){
   const tot=Math.max(1,...rows.map(x=>x[1]),N);
   $('#rStats').innerHTML=rows.map(([k,v])=>`<div class="st"><span>${k}</span><span class="bw"><i style="width:${v/tot*100}%"></i></span><em>${v}</em></div>`).join('');
   $('#rNew').hidden=!isNew&&!((r.seeked||r.away)&&r.mode==='play'); if(r.seeked&&r.mode==='play') $('#rNew').textContent='Lagu sempat digeser, jadi skor ini tidak dicatat sebagai rekor.'; else if(r.away&&r.mode==='play') $('#rNew').textContent='Tab sempat ditinggal saat lagu berjalan, jadi skor ini tidak dicatat sebagai rekor.'; else $('#rNew').textContent='Rekor baru!';
-  run=null; visQ.length=0;
-  $('#hud').hidden=$('#lyric').hidden=true; $('#result').hidden=false; ovl();
+  run=null; visQ.length=0; $('#picker').hidden=true;
+  $('#hud').hidden=$('#lyric').hidden=true; setMode('free'); renderBars(S_MIN,S_MAX); $('#result').hidden=false; ovl();
 }
 const ovl=()=>{$('#app').classList.toggle('ovl',!$('#picker').hidden||!$('#result').hidden);$('#app').classList.toggle('run',!$('#hud').hidden);applyFocus()};
 /* hiding the controls: by hand with the eye button, or automatically while a song is playing */
 let focusOn=false;
-function applyFocus(){const on=focusOn||(!!st.autoFocus&&!!run&&!run.done);$('#app').classList.toggle('focus',on);
+function applyFocus(){const on=focusOn||(!!st.autoFocus&&!!run&&!run.done&&!paused);$('#app').classList.toggle('focus',on);
   for(const b of [$('#focBtn'),$('#focBtn3')]){b.setAttribute('aria-pressed',String(on))}
   const f3=$('#focBtn3');f3.setAttribute('aria-label',on?'Tampilkan kontrol':'Sembunyikan kontrol');f3.title=f3.getAttribute('aria-label')}
 let toastT=0;
@@ -2883,13 +2895,20 @@ async function fsToggle(){
     if(screen.orientation&&screen.orientation.lock&&matchMedia('(pointer:coarse)').matches) screen.orientation.lock('landscape').catch(()=>{});
   }catch(e){focusOn=true;applyFocus();toast('Layar penuh tidak didukung di sini, jadi kontrol disembunyikan. Ketuk ikon mata untuk menampilkannya lagi.')}
 }
+/* pause in place: the picture holds still and the round button turns into play */
+function syncGo(){const b=$('#pauseBtn'),on=!!run&&!paused;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'Jeda ':'Putar ')+(run?run.song.t:''));b.title=on?'Jeda':'Putar';applyFocus()}
 function pause(){
   if(!run||run.done||paused) return; paused=true;
   if(run.mode!=='practice'&&ac) ac.suspend();
-  $('#pWhere').textContent=cur?`${cur.t} · ${$('#hTime').textContent}`:'';
-  $('#pauseOv').hidden=false;
+  syncGo();
 }
-function resume(){if(!paused)return;paused=false;$('#pauseOv').hidden=true;if(ac)ac.resume()}
+function resume(){
+  if(!paused) return; $('#pauseOv').hidden=true;
+  if(run&&run.rest){cur=run.song;startRun(run.mode);return}
+  paused=false; if(ac)ac.resume(); syncGo();
+}
+/* a scored song waits while a window covers the falling notes; listening and practice carry on */
+function holdSong(){if(run&&!run.done&&!paused&&run.mode==='play')pause()}
 
 /* ---------- scheduler ---------- */
 const jam={i:0,next:0};
@@ -2931,11 +2950,12 @@ function flashBar(s,bad){
 }
 const tape=[];
 function hit(s){
-  if(s<S_MIN||s>S_TOP||paused||!barsEl.querySelector(`[data-s="${s}"]`)) return;
+  if(paused&&!(run&&run.rest)){toast('Lagu sedang dijeda. Tekan tombol putar atau spasi untuk melanjutkan.');return}
+  if(s<S_MIN||s>S_TOP||!barsEl.querySelector(`[data-s="${s}"]`)) return;
   if(LARAS[curLar()].c[deg(s)-1]==null){flashBar(s,true);return}
   if(!audio()) return;
   strike(s,ac.currentTime,1); flashBar(s);
-  if(run&&!run.done){if(run.mode==='play')judgePlay(s);else if(run.mode==='practice')judgePractice(s)}
+  if(run&&!run.done&&!run.rest){if(run.mode==='play')judgePlay(s);else if(run.mode==='practice')judgePractice(s)}
   else{spawnFree(s);if(st.mode==='free'){tape.push(s);if(tape.length>48)tape.shift();const t=$('#tapeN');t.innerHTML=tape.map(nHTML).join('');t.scrollLeft=t.scrollWidth}}
 }
 const act=new Map();
@@ -2946,9 +2966,14 @@ barsEl.addEventListener('pointerup',up); barsEl.addEventListener('pointercancel'
 addEventListener('keydown',e=>{
   const tg=e.target.tagName;
   if(tg==='SELECT'||(tg==='INPUT'&&e.target.type!=='range')) return;
-  if($('#ricDlg').open||$('#stgDlg').open||$('#recDlg').open){if(e.code==='Escape'||e.code==='Space'||e.code==='Enter'||e.code==='Tab'||run)return}
-  if(e.code==='Escape'&&!run&&!$('#picker').hidden){setMode('free');$('#bookBtn').focus();return}
-  if(e.code==='Space'&&(run||paused)){e.preventDefault();paused?resume():pause();return}
+  if(tg==='INPUT'&&/^(Arrow|Home|End|Page)/.test(e.code)) return; // the slider's own keys
+  if(document.querySelector('dialog[open]')){if(e.code==='Escape'||e.code==='Space'||e.code==='Enter'||e.code==='Tab'||run)return}
+  if(!$('#picker').hidden){if(e.code==='Escape')closePicker();return}
+  if($('#sheet').classList.contains('open')||!$('#pauseOv').hidden) return;
+  /* Space pauses and plays, unless the keyboard has walked to a button that Space should press */
+  if(e.code==='Space'&&run){
+    const b=e.target.closest&&e.target.closest('button'); if(b&&b.id!=='pauseBtn'&&!b.classList.contains('bar')&&b.matches(':focus-visible')&&b.dataset.tab) return;
+    e.preventDefault(); if(b) b.blur(); paused?resume():pause(); return}
   if(e.code==='Escape'){if(paused)resume();else if(run)pause();return}
   if(run&&!run.done&&(e.code==='ArrowLeft'||e.code==='ArrowRight')&&!e.repeat){e.preventDefault();seekTo(Math.max(0,songT())+(e.code==='ArrowRight'?5:-5));return}
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey) return;
@@ -2956,7 +2981,14 @@ addEventListener('keydown',e=>{
   e.preventDefault(); hit(s);
 });
 /* the music keeps going in a background tab; a scored song played while away is not kept as a record */
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!run.done&&run.mode==='play'&&!paused)run.away=true});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(run&&!run.done&&run.mode==='play'&&!paused)run.away=true;return}
+  /* a phone may silence the page itself; coming back then offers to carry on, as in the Opera */
+  if(run&&!run.done&&!paused&&run.mode!=='practice'&&ac&&ac.state!=='running'){pause();$('#pWhere').textContent=`${run.song.t} · ${$('#hTime').textContent.replace(/ /g,' ')}`;$('#pauseOv').hidden=false;$('#pRes').focus()}
+});
+/* remember whether a button got its focus from the Tab key */
+{ let tab=false; addEventListener('keydown',e=>{tab=e.key==='Tab'},true); addEventListener('pointerdown',()=>{tab=false},true);
+  document.addEventListener('focusin',e=>{if(e.target.dataset){if(tab)e.target.dataset.tab='1';else delete e.target.dataset.tab}}); }
 
 /* ---------- canvas ---------- */
 const cv=$('#cv'), g=cv.getContext('2d'), FALL=2.1;
@@ -3083,7 +3115,7 @@ const REC_T={audio:['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio
 const REC_ASK='Pilih yang mau direkam. Video merekam panggung, bilah, dan baris pemutar beserta suaranya, tanpa tombol di pojok atas.';
 function recClock(){const t=rec.on?mmss((performance.now()-rec.t0)/1000):'';for(const f of document.querySelectorAll('.recb .rl'))f.textContent=rec.on?t:'Rec';$('#recT').textContent=t.padStart(5,'0')}
 function recSync(){for(const b of document.querySelectorAll('.recb')){b.setAttribute('aria-pressed',String(rec.on));b.setAttribute('aria-label',rec.on?'Hentikan rekaman':'Rekam audio atau video');b.title=b.getAttribute('aria-label')}$('#recPill').hidden=!rec.on;recClock()}
-function recShow(){const d=$('#recDlg');if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function recShow(){holdSong();const d=$('#recDlg');if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function recOpen(){$('#recnote').textContent=REC_ASK;recShow()}
 function recStart(kind){
   if(rec.on) return; const film=kind==='video';
@@ -3101,7 +3133,7 @@ function recStart(kind){
   const d=$('#recDlg'); if(d.open) d.close();
   const chunks=[]; mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   mr.onstop=()=>recDone(new Blob(chunks,{type:(mr.mimeType||type||(film?'video/webm':'audio/webm')).split(';')[0]}),film);
-  Object.assign(rec,{on:true,film,mr,c,g:c&&c.getContext('2d'),ad,t0:performance.now(),title:run?cur.t:'Main bebas'});
+  Object.assign(rec,{on:true,film,mr,c,g:c&&c.getContext('2d'),ad,t0:performance.now(),title:run?run.song.t:'Main bebas'});
   mr.start(1000); recSync(); rec.tick=setInterval(recClock,250); if(film) requestAnimationFrame(recFrame);
   toast(`Merekam ${film?'video':'audio'}. Mainkan sesuatu, lalu tekan Rec lagi untuk berhenti.`);
 }
@@ -3123,11 +3155,11 @@ function recTakes(){
   }));
 }
 /* inside the Claude artifact viewer a file is saved through its downloads capability; elsewhere a plain download link */
-function recSave(t){
-  const note=m=>$('#recnote').textContent=m;
-  if(!dlNs){const a=document.createElement('a');a.href=t.url;a.download=t.file;document.body.append(a);a.click();a.remove();note('Tersimpan: '+t.file);return}
-  dlNs.save({filename:t.file,data:t.blob}).then(()=>note('Tersimpan: '+t.file)).catch(err=>{const c=err&&err.code;
-    note(c==='declined'?'Penyimpanan dibatalkan.':c==='rate_limited'?'Tunggu sebentar, lalu coba lagi.':c==='host_unavailable'?'Aplikasi ini belum bisa menyimpan file. Buka game di peramban atau komputer untuk mengunduh.':c==='too_large'?'Rekaman terlalu besar untuk disimpan. Rekam lebih singkat.':'Rekaman belum tersimpan. Coba lagi.')});
+const recSave=t=>saveFile(t.file,t.blob,m=>$('#recnote').textContent=m);
+function saveFile(name,data,note){
+  if(!dlNs){const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);note('Tersimpan: '+name);return}
+  dlNs.save({filename:name,data}).then(()=>note('Tersimpan: '+name)).catch(err=>{const c=err&&err.code;
+    note(c==='declined'?'Penyimpanan dibatalkan.':c==='rate_limited'?'Tunggu sebentar, lalu coba lagi.':c==='host_unavailable'?'Aplikasi ini belum bisa menyimpan berkas. Buka halaman ini di peramban.':c==='too_large'?'Rekaman terlalu besar untuk disimpan. Rekam lebih singkat.':'Berkas belum tersimpan. Coba lagi.')});
 }
 /* a hidden tab draws nothing, so a video take holds still (and its clock with it) until the tab is back */
 document.addEventListener('visibilitychange',()=>{
@@ -3187,12 +3219,16 @@ function recFrame(){
   // the deck row: the song player, or the strip of struck notes
   if(B.row&&B.row.id==='hud'){
     const pb=$('#pauseBtn'), r=gbr(pb); box(pb,'#b93a22'); g2.fillStyle='#fff';
-    const u=r.width/24*k, px=X(r.left), py=Y(r.top); g2.fillRect(px+6*u,py+4.5*u,4.2*u,15*u); g2.fillRect(px+13.8*u,py+4.5*u,4.2*u,15*u);
+    const u=r.width/24*k, px=X(r.left), py=Y(r.top); if(paused){g2.beginPath();g2.moveTo(px+17.5*u,py+12*u);g2.lineTo(px+8.5*u,py+18*u);g2.lineTo(px+8.5*u,py+6*u);g2.closePath();g2.fill()}
+    else{g2.fillRect(px+7.5*u,py+7*u,3*u,10*u);g2.fillRect(px+13.5*u,py+7*u,3*u,10*u)}
     const tr=gbr($('.sk-tr')), p=(parseFloat($('#seek').style.getPropertyValue('--p'))||0)/100;
     g2.fillStyle='rgba(255,255,255,.3)'; rrect(g2,X(tr.left),Y(tr.top),tr.width*k,tr.height*k,4*k); g2.fill();
     g2.fillStyle=COL.hot||'#ff7a4d'; rrect(g2,X(tr.left),Y(tr.top),Math.max(tr.height,tr.width*p)*k,tr.height*k,4*k); g2.fill();
     g2.fillStyle='#fff'; g2.beginPath(); g2.arc(X(tr.left+tr.width*p),Y(tr.top+tr.height/2),10*k,0,7); g2.fill();
     text($('#hTime')); text($('#hScore'),'right'); text($('#hCombo'),'right');
+    { const sp=$('#spd'), q=gbr(sp), f=(sp.value-sp.min)/(sp.max-sp.min), y=q.top+q.height/2, x=q.left+8+f*(q.width-16); text(sp.previousElementSibling);
+      g2.fillStyle='rgba(255,255,255,.3)'; rrect(g2,X(q.left),Y(y-3.5),q.width*k,7*k,4*k); g2.fill();
+      g2.fillStyle=COL.hot||'#ff7a4d'; rrect(g2,X(q.left),Y(y-3.5),(x-q.left)*k,7*k,4*k); g2.fill(); g2.beginPath(); g2.arc(X(x),Y(y),8*k,0,7); g2.fill(); }
   } else if(B.row){
     box(B.row); box(B.row.querySelector('.lab')); text(B.row.querySelector('.lab'),'center');
     g2.fillStyle=COL.hot||'#ff7a4d'; const lr=gbr(B.row.querySelector('.lab')); g2.fillRect(X(lr.right-2),Y(lr.top),2*k,lr.height*k);
@@ -3214,6 +3250,7 @@ function loop(){
   if(run&&!run.done){
     if(run.seekT!=null) T=run.seekT;
     else if(run.mode==='practice'){if(!paused&&ac)stepPractice(dt);if(run)T=run.pt}
+    else if(run.rest) T=0;
     else if(ac){T=ac.currentTime-run.t0;if(run.mode==='play')checkMiss(T);if(T>run.dur+2.2)finish()}
     if(run&&!run.done&&T!==null) updHud(T); else T=null;
   }
@@ -3235,17 +3272,63 @@ function importBuf(buf,name){
   while(lib.length>8) removeSong(lib.shift().id);
   removeSong(e.id); SONGS.push(song); saveLib();
   st.sel=song.id; cur=song; st.filter='midi'; syncFil&&syncFil(); save();
-  if(st.mode!=='song') setMode('song'); else renderPicker();
+  if($('#midDlg').open) $('#midDlg').close();
+  openPicker();
   const tr=song.midi.tracks[song.cfg.player];
   msg(`“${name}” dimuat: ${song.midi.tracks.length} trek. Kamu menabuh “${tr.name}”; ganti trek atau ricikan di panel di bawah.`);
 }
 function importFile(file){
   if(!file) return;
-  if(file.size>3e6){msg('File terlalu besar. Batasnya 3 MB.');return}
-  const name=file.name.replace(/\.(mid|midi|kar|rmi)$/i,'')||'File MIDI';
-  const go=buf=>{try{importBuf(buf,name)}catch(err){if(st.mode!=='song')setMode('song');msg(`Gagal membaca “${file.name}”: ${err.message}.`)}};
-  if(file.arrayBuffer) file.arrayBuffer().then(go,()=>msg('File tidak bisa dibaca.'));
+  if(file.size>3e6){midOpen('Berkas terlalu besar. Batasnya 3 MB.');return}
+  const name=file.name.replace(/\.(mid|midi|kar|rmi)$/i,'')||'Berkas MIDI';
+  const go=buf=>{try{importBuf(buf,name)}catch(err){midOpen(`“${file.name}” tidak bisa dibuka: ${err.message}.`)}};
+  if(file.arrayBuffer) file.arrayBuffer().then(go,()=>midOpen('Berkas tidak bisa dibaca.'));
   else{const fr=new FileReader();fr.onload=()=>go(fr.result);fr.readAsArrayBuffer(file)}
+}
+/* the MIDI window: open a file, or save the current song as one */
+function midOpen(note=''){
+  holdSong(); const d=$('#midDlg'); $('#midNote').textContent=note;
+  $('#midNow').textContent=`Lagu saat ini: ${nowSong().t}.${dlNs?' Berkas .mid disimpan di dalam .zip.':''}`;
+  if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}
+}
+const GMP={saron:11,demung:11,peking:9,slenthem:11,gender:11,bonang:14,kenong:14,gambang:12,siter:15,rebab:110,suling:77,gangsa:11,reyong:14,jegog:12,angklung:108,kacapi:107,kolintang:12,talempong:14,sasando:46,kempul:14,gong:14,kethuk:115,kempyang:115};
+const GMD={dhah:36,tung:45,tak:38,ket:37,ceng:42};
+/* A standard MIDI file of the whole arrangement at the current tempo. Pelog and slendro keep their tuning through
+   pitch bend, so their parts are written one note at a time per channel. */
+function writeMidi(song){
+  const r=build(song,st.speed), DIV=480, tk=t=>Math.max(0,Math.round(t/r.spb*DIV)), parts=new Map(), drums=[];
+  const put=(id,name,t,d,f,v)=>{if(!parts.has(id))parts.set(id,{id,name,l:[]});const m=69+12*Math.log2(f/440),n=Math.round(m);parts.get(id).l.push({a:tk(t),z:Math.max(tk(t)+20,tk(t+d)-6),n,b:Math.max(0,Math.min(16383,8192+Math.round((m-n)*4096))),v:Math.max(1,Math.min(127,Math.round(v*127)))})};
+  r.notes.forEach((n,i)=>{const nx=r.notes[i+1];put('me',RIC[st.ric].n+' (melodi)',n.t,Math.min(nx?nx.t-n.t:r.spb*2,r.spb*4),fS(n.s,song.key+12,song.laras),.8)});
+  for(const e of r.ev){
+    if(e.k==='a'&&ORK[e.inst]&&e.inst!=='off'&&e.inst!=='kendang') put(e.inst,ORK[e.inst].n,e.t,e.d,fold(e.f,ORK[e.inst].r),e.v);
+    else if(e.k==='c'){const C=COLOT[e.y];let f=261.63*Math.pow(2,song.key/12)*C.m;if(e.s!=null&&(e.y==='kempul'||e.y==='kenong'))f=fold(fS(e.s,song.key,song.laras),e.y==='kempul'?[43,58]:[70,84]);put('c'+e.y,e.y[0].toUpperCase()+e.y.slice(1),e.t,e.y==='gong'?r.spb*4:e.y==='kethuk'?r.spb/2:r.spb*2,f,e.y==='kethuk'?.45:.7)}
+    else if(e.k==='d') drums.push({a:tk(e.t),z:tk(e.t)+60,n:GMD[e.y]||37,v:Math.max(1,Math.min(127,Math.round((e.v||.8)*110)))});
+  }
+  const vq=n=>{const o=[n&127];while(n>>=7)o.unshift(n&127|128);return o}, u32=n=>[n>>>24,n>>16&255,n>>8&255,n&255], enc=new TextEncoder();
+  const chunk=ev=>{ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let at=0;const o=[];for(const [t,,d] of ev){o.push(...vq(t-at),...d);at=t}o.push(0,255,47,0);return [77,84,114,107,...u32(o.length),...o]};
+  const title=t=>{const b=[...enc.encode(t)].slice(0,120);return [255,3,b.length,...b]}, us=Math.round(r.spb*1e6), beats=Math.max(1,Math.min(16,song.m||4));
+  const all=[chunk([[0,0,title(song.t)],[0,1,[255,81,3,us>>16&255,us>>8&255,us&255]],[0,2,[255,88,4,beats,2,24,8]]])]; let c=0;
+  for(const p of parts.values()){
+    const ch=Math.min(15,c<9?c:c+1); c++; const bent=p.l.some(n=>Math.abs(n.b-8192)>40), ev=[[0,0,title(p.name)],[0,1,[192+ch,GMP[p.id==='me'?st.ric.replace(/^(gender|bonang)p$/,'$1'):p.id.replace(/^c(?=gong|ken|kem|keth)/,'')]??11]]];
+    p.l.sort((a,b)=>a.a-b.a);
+    p.l.forEach((n,i)=>{for(let j=i+1;j<p.l.length&&p.l[j].a<n.z;j++)if(p.l[j].a>n.a&&(bent||p.l[j].n===n.n)){n.z=p.l[j].a;break}
+      if(bent)ev.push([n.a,3,[224+ch,n.b&127,n.b>>7]]);ev.push([n.a,4,[144+ch,n.n,n.v]],[n.z,2,[128+ch,n.n,0]])});
+    all.push(chunk(ev));
+  }
+  if(drums.length) all.push(chunk([[0,0,title('Kendang')],...drums.flatMap(n=>[[n.a,4,[153,n.n,n.v]],[n.z,2,[137,n.n,0]]])]));
+  return new Uint8Array([77,84,104,100,0,0,0,6,0,1,0,all.length,DIV>>8,DIV&255,...all.flat()]);
+}
+/* claude.ai saves no .mid files, so there one travels in an uncompressed .zip */
+function zipOne(name,data){
+  let crc=~0; for(const b of data){crc^=b;for(let k=0;k<8;k++)crc=crc>>>1^(crc&1?0xEDB88320:0)} crc=~crc>>>0;
+  const n=new TextEncoder().encode(name), le=(v,c)=>Array.from({length:c},(_,k)=>v>>>k*8&255), w=new Date(), time=w.getHours()<<11|w.getMinutes()<<5|w.getSeconds()>>1, day=w.getFullYear()-1980<<9|w.getMonth()+1<<5|w.getDate();
+  const info=[...le(20,2),...le(0x800,2),...le(0,2),...le(time,2),...le(day,2),...le(crc,4),...le(data.length,4),...le(data.length,4),...le(n.length,2),...le(0,2)];
+  const local=[0x50,0x4B,3,4,...info,...n], central=[0x50,0x4B,1,2,...le(20,2),...info,...le(0,2),...le(0,2),...le(0,2),...le(0,4),...le(0,4),...n], at=local.length+data.length, out=new Uint8Array(at+central.length+22);
+  out.set(local); out.set(data,local.length); out.set(central,at); out.set([0x50,0x4B,5,6,...le(0,4),...le(1,2),...le(1,2),...le(central.length,4),...le(at,4),...le(0,2)],at+central.length); return out;
+}
+function midSave(){
+  const s=nowSong(), n=s.t.replace(/[^\p{L}\p{N} ._-]+/gu,'').trim().slice(0,60)||'Nusantara Music', note=m=>$('#midNote').textContent=m, mid=writeMidi(s);
+  if(dlNs) saveFile(n+'.zip',new Blob([zipOne(n+'.mid',mid)],{type:'application/zip'}),note); else saveFile(n+'.mid',new Blob([mid],{type:'audio/midi'}),note);
 }
 function loadLib(){
   try{lib=JSON.parse(localStorage.getItem('tabuh.midi.v1')||'[]')}catch(e){lib=[]}
@@ -3308,7 +3391,7 @@ function ricInit(){
   $('#ricQ').addEventListener('input',ricGrid);
   $('#ricGrid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;st.ric=b.dataset.k;save();ricSync();ricGrid();ricPreview();$('#ricGrid [aria-pressed=true]').focus({preventScroll:true})});
   $('#ricBtn').addEventListener('click',()=>{
-    if(run&&!paused&&!run.done&&run.mode!=='listen') pause();
+    holdSong();
     ricTab=RIC[st.ric].g; $('#ricQ').value=''; ricGrid();
     $('#ricMsg').textContent=paused&&ac&&ac.state==='suspended'?'Lagu sedang dijeda, jadi contoh bunyi tidak diputar. Ricikan yang kamu pilih langsung dipakai saat lagu dilanjutkan.':'';
     if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
@@ -3320,18 +3403,25 @@ function ricInit(){
 }
 function togInit(id,key,after){const b=$(id);const sync=()=>b.setAttribute('aria-pressed',String(!!st[key]));b.addEventListener('click',()=>{st[key]=!st[key];sync();save();after&&after()});sync();return sync}
 const nz=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* length of a song in seconds at its own tempo */
+const DUR=new WeakMap();
+function durOf(s){
+  if(s.midi) return s.lastSec;
+  if(!DUR.has(s)) DUR.set(s,s.L.reduce((a,[str])=>a+parse(str).reduce((x,n)=>x+n.b,0),0)*Math.max(1,s.x||1)*60/s.bpm);
+  return DUR.get(s);
+}
 function renderPicker(){
   const q=nz($('#q').value.trim());
   const list=SONGS.filter(s=>inCat(s,st.filter)&&inLv(s)&&(!q||nz(s.t+' '+s.r+' '+s.d).includes(q)));
   const az=(a,b)=>nz(a.t).localeCompare(nz(b.t),'id');
-  list.sort(st.sort==='az'?az:(a,b)=>a.lv-b.lv||az(a,b));
-  for(const b of $('#filSeg').children) b.querySelector('.ct').textContent=SONGS.filter(s=>inCat(s,b.dataset.v)).length||'';
-  $('#picker').dataset.f=st.filter; $('#fBtn').classList.toggle('on',(st.lvf||'0')!=='0'||st.sort==='az');
-  const card=s=>{const b=best[s.id];return `<button class="card${s.midi?' mid':''}" data-id="${esc(s.id)}" aria-pressed="${s.id===st.sel}"><b>${esc(s.t)}</b><span class="reg">${esc(s.r)}</span><span class="meta"><span class="lvl l${s.lv}" title="${LV[s.lv]}" aria-label="${LV[s.lv]}"><i></i><i></i><i></i></span>${b?`<span class="best">Rekor ${fmt(b.s)} · ${b.g}</span>`:''}</span></button>`};
-  const grouped=st.sort!=='az'?[1,2,3].map(lv=>{const g=list.filter(s=>s.lv===lv);return g.length?`<h3>${LV[lv]} <i>${g.length} lagu</i></h3>`+g.map(card).join(''):''}).join(''):list.map(card).join('');
-  $('#grid').innerHTML=list.length?grouped:st.filter==='midi'&&!q?'':`<p class="empty">${q?'Tidak ada lagu yang cocok dengan pencarian ini.':st.filter==='midi'?'Belum ada file MIDI yang dibuka.':'Belum ada lagu di kategori ini.'}</p>`;
+  list.sort(st.sort==='az'?az:st.sort==='du'?(a,b)=>durOf(a)-durOf(b)||az(a,b):(a,b)=>a.lv-b.lv||az(a,b));
+  for(const b of $('#filSeg').children){const n=SONGS.filter(s=>inCat(s,b.dataset.v)).length;b.querySelector('.ct').textContent=n||'';b.hidden=!n}
+  $('#picker').dataset.f=st.filter; $('#fBtn').classList.toggle('on',(st.lvf||'0')!=='0'||st.sort!=='lv');
+  const card=s=>{const b=best[s.id];return `<button class="card${s.midi?' mid':''}" data-id="${esc(s.id)}" aria-pressed="${s.id===st.sel}"><b>${esc(s.t)}</b><span class="reg">${esc(s.r)}</span><span class="meta"><span class="du"><span class="lvl l${s.lv}" title="${LV[s.lv]}" aria-label="${LV[s.lv]}"><i></i><i></i><i></i></span>${mmss(durOf(s))}</span>${b?`<span class="best">Rekor ${fmt(b.s)} · ${b.g}</span>`:''}</span></button>`};
+  const grouped=st.sort==='lv'?[1,2,3].map(lv=>{const g=list.filter(s=>s.lv===lv);return g.length?`<h3>${LV[lv]} <i>${g.length} lagu</i></h3>`+g.map(card).join(''):''}).join(''):list.map(card).join('');
+  $('#grid').innerHTML=list.length?grouped:`<p class="empty">${q?'Tidak ada lagu yang cocok dengan pencarian ini.':'Belum ada lagu di kategori ini.'}</p>`;
   $('#selT').textContent=cur.t;
-  { const b=best[cur.id]; $('#selM').textContent=[cur.r,LV[cur.lv],b?'rekor '+fmt(b.s):''].filter(Boolean).join(' · '); $('#selD').textContent=cur.d||''; }
+  { const b=best[cur.id]; $('#selM').textContent=[cur.r,LV[cur.lv],mmss(durOf(cur)),b?'rekor '+fmt(b.s):''].filter(Boolean).join(' · '); $('#selD').textContent=cur.d||''; }
   renderMidiPanel();
 }
 function renderMidiPanel(){
@@ -3353,14 +3443,19 @@ function renderMidiPanel(){
   if(cfg.simp) notes.push('Akor dan nada yang terlalu rapat disederhanakan menjadi satu nada teratas.');
   $('#mpN').textContent=notes.join(' ');
 }
+/* free play, or a song on the bars; the song list is a window over either */
 function setMode(m){
-  if(run||paused) exitRun();
-  st.mode=m; $('#app').dataset.mode=m; save();
-  $('#bookBtn').setAttribute('aria-pressed',String(m==='song'));
-  $('#result').hidden=true; $('#picker').hidden=m!=='song'; $('#tape').hidden=m!=='free';
-  if(m==='free'){jam.i=0;if(ac)jam.next=ac.currentTime+.08}
-  renderBars(S_MIN,S_MAX); if(m==='song'){renderPicker();showSel()}
-  ovl();
+  st.mode=m; $('#app').dataset.mode=m; save(); $('#tape').hidden=m!=='free';
+  if(m==='free'){delete $('#app').dataset.play;jam.i=0;if(ac)jam.next=ac.currentTime+.08}
+}
+function openPicker(){
+  holdSong(); $('#result').hidden=true;
+  if(st.filter==='midi'&&!SONGS.some(s=>s.midi)){st.filter='all';syncFil&&syncFil()}
+  $('#picker').hidden=false; renderPicker(); showSel(); ovl();
+}
+function closePicker(){
+  $('#picker').hidden=true; if(run&&cur!==run.song){cur=run.song;st.sel=cur.id;save()}
+  ovl(); $('#bookBtn').focus({preventScroll:true});
 }
 /* the song list opens at the chosen song, as the Opera's catalogue does */
 function showSel(n=3){const L=$('#picker .list'),c=$('#grid [aria-pressed=true]');if(!L||!c){if(L)L.scrollTop=0;return}
@@ -3371,16 +3466,15 @@ function start(data){
   if(data&&data.st){Object.assign(st,data.st);best=data.best||best}
   loadLib();
   cur=SONGS.find(s=>s.id===st.sel)||SONGS[0]; st.sel=cur.id;
-  $('#bookBtn').addEventListener('click',()=>setMode('song'));
-  $('#start').addEventListener('click',()=>{if(!audio())return;ricPreview();toast('Tabuh bilah dengan klik, sentuhan, atau tombol huruf. Tekan Lagu untuk memilih lagu.')}); $('#pkX').addEventListener('click',()=>{setMode('free');$('#bookBtn').focus()});
-  $('#picker').addEventListener('click',e=>{if(e.target===$('#picker'))setMode('free')});
+  $('#bookBtn').addEventListener('click',openPicker);
+  $('#start').addEventListener('click',()=>{if(!audio())return;ricPreview();toast('Tabuh bilah dengan klik, sentuhan, atau tombol huruf. Tekan Lagu untuk memilih lagu.')}); $('#pkX').addEventListener('click',closePicker);
+  $('#picker').addEventListener('click',e=>{if(e.target===$('#picker'))closePicker()});
   if(!RIC[st.ric]) st.ric='saron';
   ricSync(); ricInit();
-  const stgSync=segInit('#stgSeg',STGS.map(([v])=>[v,{wayang:'Pendopo',desa:'Desa',keraton:'Keraton',pesisir:'Pesisir',hujan:'Hujan'}[v]]),()=>st.stage,v=>{st.stage=v;oBuild();stgShow()});
   { const d=$('#stgDlg'), close=()=>{d.close?d.close():d.removeAttribute('open')};
     $('#stgGrid').innerHTML=STGS.map(([v,n,t])=>`<button type="button" data-v="${v}"><img alt="" data-v="${v}" width="400" height="236"><b>${n}</b><i>${t}</i></button>`).join('');
-    $('#stgGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.stage=b.dataset.v;oBuild();stgSync();save();stgShow();close()});
-    $('#stgBtn').addEventListener('click',()=>{stgShow();if(d.showModal)d.showModal();else d.setAttribute('open','');const c=$('#stgGrid [aria-current=true]');if(c)c.focus({preventScroll:true});stgCards()});
+    $('#stgGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.stage=b.dataset.v;oBuild();save();stgShow();close()});
+    $('#stgBtn').addEventListener('click',()=>{holdSong();stgShow();if(d.showModal)d.showModal();else d.setAttribute('open','');const c=$('#stgGrid [aria-current=true]');if(c)c.focus({preventScroll:true});stgCards()});
     $('#stgX').addEventListener('click',close); d.addEventListener('click',e=>{if(e.target===d)close()});
     d.addEventListener('close',()=>$('#stgBtn').focus({preventScroll:true})); stgShow(); }
   /* theme: follow the device, or force light or dark */
@@ -3389,15 +3483,15 @@ function start(data){
   /* settings: a popover on wide screens, a bottom sheet on narrow ones */
   { const sh=$('#sheet'),bts=[$('#setBtn'),$('#setBtn2')]; let last=bts[0];
     const setOpen=o=>{sh.classList.toggle('open',o);for(const b of bts)b.setAttribute('aria-expanded',String(o));document.body.classList.toggle('sheet-open',o);if(o)setTimeout(()=>$('#sheetX').focus({preventScroll:true}),60)};
-    for(const b of bts) b.addEventListener('click',e=>{e.stopPropagation();last=b;setOpen(!sh.classList.contains('open'))});
+    for(const b of bts) b.addEventListener('click',e=>{e.stopPropagation();last=b;holdSong();setOpen(!sh.classList.contains('open'))});
     const shut=()=>{setOpen(false);if(last.offsetParent)last.focus({preventScroll:true})};
     $('#sheetX').addEventListener('click',shut); $('#sheetBg').addEventListener('click',shut);
     addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('open')){shut();e.preventDefault();e.stopImmediatePropagation()}},true); }
   $('#focBtn').addEventListener('click',()=>{focusOn=true;applyFocus();$('#focX').focus()});
   $('#focX').addEventListener('click',()=>{focusOn=false;if(st.autoFocus&&run&&!run.done){st.autoFocus=false;syncAutoFoc();save()}applyFocus();$('#focBtn').focus()});
-  for(const id of ['#fsBtn','#fsBtn2','#fsBtn3']) $(id).addEventListener('click',fsToggle);
+  for(const id of ['#fsBtn','#fsBtn2']) $(id).addEventListener('click',fsToggle);
   $('#focBtn3').addEventListener('click',()=>{if($('#app').classList.contains('focus'))$('#focX').click();else{focusOn=true;applyFocus()}});
-  for(const id of ['#recBtn','#recBtn2','#recBtn3']) $(id).addEventListener('click',()=>rec.on?recStop():recOpen());
+  for(const id of ['#recBtn','#recBtn2']) $(id).addEventListener('click',()=>rec.on?recStop():recOpen());
   $('#recStop').addEventListener('click',recStop);
   $('#recAudio').addEventListener('click',()=>recStart('audio')); $('#recVideo').addEventListener('click',()=>recStart('video'));
   try{ if(window.claude&&claude.use) claude.use('downloads').then(n=>{dlNs=n}).catch(()=>{}); }catch(e){}
@@ -3416,12 +3510,14 @@ function start(data){
   if(!STAGES.includes(st.stage)) st.stage='wayang';
   if(!CATS.some(c=>c[0]===st.filter)) st.filter='all';
   segInit('#lvSeg',[['0','Semua'],['1','Mudah'],['2','Sedang'],['3','Sulit']],()=>st.lvf||'0',v=>{st.lvf=v;renderPicker()});
-  segInit('#sortSeg',[['lv','Tingkat'],['az','Abjad A–Z']],()=>st.sort||'lv',v=>{st.sort=v;renderPicker()});
-  $('#midiBtn').addEventListener('click',()=>{st.filter='midi';setMode('song');syncFil()});
+  segInit('#sortSeg',[['lv','Tingkat'],['az','Abjad A–Z'],['du','Durasi']],()=>st.sort||'lv',v=>{st.sort=v;renderPicker()});
+  $('#midiBtn').addEventListener('click',()=>midOpen()); $('#midSave').addEventListener('click',midSave);
+  { const d=$('#midDlg'), close=()=>{d.close?d.close():d.removeAttribute('open')}; $('#midX').addEventListener('click',close); d.addEventListener('click',e=>{if(e.target===d)close()}); }
   syncFil=segInit('#filSeg',CATS.map(([v,l])=>[v,`${l}<span class="ct"></span>`]),()=>st.filter,v=>{st.filter=v;renderPicker()});
   /* a search looks through every category */
   $('#q').addEventListener('input',()=>{if($('#q').value.trim()&&st.filter!=='all'){st.filter='all';syncFil();save()}renderPicker()});
-  segInit('#spdSeg',[['0.5','50%'],['0.75','75%'],['1','100%']],()=>st.speed,v=>{st.speed=+v});
+  { const sp=$('#spd'), show=()=>{const v=Math.round(st.speed*100);sp.value=v;sp.setAttribute('aria-valuetext',v+'%');sp.title='Tempo '+v+'%'}; show();
+    sp.addEventListener('input',()=>{setSpeed(+sp.value/100);show()}); }
   { const fb=$('#fBtn'), fp=$('#fPanel'); fb.addEventListener('click',()=>{const o=fp.hidden;fp.hidden=!o;fb.setAttribute('aria-expanded',String(o))}); }
   { const rb=$('#roBtn'), rp=$('#ropt'), set=o=>{rp.hidden=!o;rb.setAttribute('aria-expanded',String(o))};
     rb.addEventListener('click',e=>{e.stopPropagation();set(rp.hidden)});
@@ -3441,20 +3537,21 @@ function start(data){
   $('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const was=curLar();st.sel=b.dataset.id;cur=SONGS.find(s=>s.id===st.sel)||SONGS[0];msg('');if(curLar()!==was&&!run)renderBars(S_MIN,S_MAX);renderPicker();save()});
   $('#grid').addEventListener('dblclick',e=>{if(e.target.closest('.card'))startRun('play')});
   $('#goPlay').onclick=()=>startRun('play'); $('#goPrac').onclick=()=>startRun('practice'); $('#goLis').onclick=()=>startRun('listen');
-  $('#pauseBtn').onclick=pause; $('#pRes').onclick=resume; $('#pRe').onclick=()=>startRun(run?run.mode:lastMode); $('#pEx').onclick=exitRun; $('#pRic').onclick=()=>$('#ricBtn').click();
-  $('#rAgain').onclick=()=>startRun(lastMode); $('#rBack').onclick=()=>{$('#result').hidden=true;exitRun()};
+  $('#pauseBtn').onclick=()=>paused?resume():pause(); $('#againBtn').onclick=()=>{if(!run)return;cur=run.song;startRun(run.mode)}; $('#stopBtn').onclick=()=>{exitRun();$('#bookBtn').focus({preventScroll:true})};
+  $('#pRes').onclick=resume; $('#pNo').onclick=()=>{$('#pauseOv').hidden=true};
+  $('#rAgain').onclick=()=>startRun(lastMode); $('#rBack').onclick=openPicker;
   $('#tapeClr').onclick=()=>{tape.length=0;$('#tapeN').innerHTML=''};
   $('#larDesc').textContent=LARAS[st.laras].d; $('#larN').textContent=LARAS[st.laras].n.toLowerCase();
   /* MIDI controls */
   const fin=$('#midiIn');
   $('#impBtn').onclick=()=>fin.click();
   fin.addEventListener('change',()=>{importFile(fin.files[0]);fin.value=''});
-  $('#demoBtn').onclick=()=>{try{importBuf(fromB64(DEMO),'Cublak-Cublak Suweng (contoh aransemen gamelan)')}catch(err){msg('Contoh gagal dimuat: '+err.message)}};
+  $('#demoBtn').onclick=()=>{try{importBuf(fromB64(DEMO),'Cublak-Cublak Suweng (contoh aransemen gamelan)')}catch(err){midOpen('Contoh gagal dimuat: '+err.message)}};
   $('#mpTr').addEventListener('change',e=>{const t=e.target;if(!cur.midi)return;if(t.name==='mpPl'){cur.cfg.player=+t.value}else if(t.dataset.i!==undefined){cur.cfg.inst[+t.dataset.i]=t.value}cfgChanged()});
   $('#mpKey').addEventListener('change',e=>{cur.cfg.key=e.target.value==='auto'?'auto':+e.target.value;cfgChanged()});
   $('#mpSimp').onclick=()=>{cur.cfg.simp=!cur.cfg.simp;cfgChanged()};
   $('#mpGong').onclick=()=>{cur.cfg.gong=!cur.cfg.gong;cfgChanged()};
-  $('#mpDel').onclick=()=>{if(!cur.midi)return;const id=cur.id;lib=lib.filter(x=>x.id!==id);removeSong(id);saveLib();delete best[id];cur=SONGS[0];st.sel=cur.id;save();msg('File MIDI dihapus dari daftar.');renderPicker()};
+  $('#mpDel').onclick=()=>{if(!cur.midi)return;const id=cur.id;lib=lib.filter(x=>x.id!==id);removeSong(id);saveLib();delete best[id];cur=SONGS[0];st.sel=cur.id;save();msg('Berkas MIDI dihapus dari daftar.');renderPicker()};
   const stg=$('#stage'); let dragN=0;
   const isFile=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
   addEventListener('dragenter',e=>{if(!isFile(e))return;e.preventDefault();dragN++;stg.classList.add('drag')});
@@ -3466,7 +3563,8 @@ function start(data){
   const ro2=new ResizeObserver(lanesCache); ro2.observe(barsEl);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readCols);
   new MutationObserver(readCols).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  readCols(); setMode(st.mode); resize();
+  if(!(st.speed>=.5&&st.speed<=1.5)) st.speed=1;
+  readCols(); setMode('free'); renderBars(S_MIN,S_MAX); ovl(); resize();
   requestAnimationFrame(loop);
 }
 window.claude?.hot?.snapshot?.(()=>({st:{...st},best}));
