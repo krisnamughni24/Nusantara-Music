@@ -25,7 +25,7 @@
   --red:#b93a22;--redD:#7d2413;--hot:#ff7a4d;--now:#ffd45e;--warn:light-dark(#b93a22,#ff9a72);
   --bg:light-dark(#fbf1dc,#1c0e08);--gold:light-dark(#8a5806,#e8bb5e);--goldL:#f2d27f;
   --line:light-dark(#3a1a0c1f,#fbeedd1f);--shade:0 -10px 40px #00000059;--px:max(14px,2.4cqw);
-  --vh:100vh;--fw:min(100vw,calc(var(--vh) * 4 / 3));--fh:min(var(--vh),calc(100vw * 3 / 4))}
+  --vh:100vh;--fw:min(100vw,calc(var(--vh) * 16 / 9));--fh:min(var(--vh),calc(100vw * 9 / 16))}
 @supports (height:100dvh){:root{--vh:100dvh}}
 :root[data-stage=desa]{--deck:light-dark(#2a2a52,#12142c)}:root[data-stage=keraton]{--deck:light-dark(#5a1614,#2a0a09)}:root[data-stage=pesisir]{--deck:light-dark(#183a5c,#0b1c30)}:root[data-stage=hujan]{--deck:light-dark(#2e3644,#161b24)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -59,7 +59,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .shut{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;color:inherit}
 .shut svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* turn the phone: below 600 px wide and upright the 4:3 frame is too small to play */
+/* turn the phone: below 600 px wide and upright the 16:9 frame is too small to play */
 #rot{display:none}
 @media (orientation:portrait) and (max-width:600px){html:not(.rotok) #rot{position:fixed;inset:0;z-index:2000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:var(--deck);color:var(--on)}}
 #rot svg{width:96px;height:96px;animation:rot 2.4s ease-in-out infinite}
@@ -69,11 +69,11 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 </style>
 </head>
 <body>
-<div id="rot" role="dialog" aria-labelledby="rotH"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M29 43.5h6" stroke-linecap="round"/><path d="M52 34a20 20 0 0 1-14 22" stroke-linecap="round"/><path d="M33 53l5 3.5-1 -6" stroke-linecap="round"/></svg><h2 id="rotH">Putar HP-mu</h2><p>Nusantara Music dimainkan mendatar, dalam bingkai 4:3.</p><button id="rotOk">Tetap tegak saja</button></div>
+<div id="rot" role="dialog" aria-labelledby="rotH"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M29 43.5h6" stroke-linecap="round"/><path d="M52 34a20 20 0 0 1-14 22" stroke-linecap="round"/><path d="M33 53l5 3.5-1 -6" stroke-linecap="round"/></svg><h2 id="rotH">Putar HP-mu</h2><p>Nusantara Music dimainkan mendatar, dalam bingkai layar lebar 16:9.</p><button id="rotOk">Tetap tegak saja</button></div>
 <div id="app" data-mode="free">
 
 <style>
-/* the whole game lives in one 4:3 frame; everything inside sizes itself from the frame, not the window */
+/* the whole game lives in one 16:9 landscape frame; everything inside sizes itself from the frame, not the window */
 #app{position:relative;display:flex;flex-direction:column;width:var(--fw);height:var(--fh);overflow:hidden;container:app/size;contain:layout paint;box-shadow:0 0 50px #00000073}
 /* ---------- stage, with the title in the middle and a column of tools in each top corner ---------- */
 .stage{position:relative;flex:1 1 auto;min-height:150px;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
