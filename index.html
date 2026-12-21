@@ -25,7 +25,7 @@
   --red:#b93a22;--redD:#7d2413;--hot:#ff7a4d;--now:#ffd45e;--warn:light-dark(#b93a22,#ff9a72);
   --bg:light-dark(#fbf1dc,#1c0e08);--gold:light-dark(#8a5806,#e8bb5e);--goldL:#f2d27f;
   --line:light-dark(#3a1a0c1f,#fbeedd1f);--shade:0 -10px 40px #00000059;--px:max(14px,2.4vw)}
-:root[data-stage=sederhana]{--deck:light-dark(#5a3916,#2a1a0b)}
+:root[data-stage=desa]{--deck:light-dark(#2a2a52,#12142c)}:root[data-stage=keraton]{--deck:light-dark(#5a1614,#2a0a09)}:root[data-stage=pesisir]{--deck:light-dark(#183a5c,#0b1c30)}:root[data-stage=hujan]{--deck:light-dark(#2e3644,#161b24)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -84,7 +84,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .fbar{display:none}
 .tl{width:58px;height:56px;padding:4px 0 2px;border:0;border-radius:14px;background:var(--deck);color:var(--on);cursor:pointer;font-size:12px;font-weight:600;line-height:1.15;box-shadow:0 2px 6px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
 .tl svg{display:block;width:26px;height:26px;flex:none}
-.tl .pic{width:44px;height:26px;border-radius:7px;background:var(--pic)}
+.tl .pic{display:block;width:44px;height:26px;border-radius:7px;background:var(--pic);object-fit:cover}
 .tl .rsw{position:relative;width:9px;height:24px;margin:1px 0 1px;border-radius:3px;box-shadow:inset 0 0 0 1px #3c1e064d}
 .tl .rsw::before,.tl .rsw::after{content:"";position:absolute;top:3px;width:9px;height:19px;border-radius:3px;background:inherit;box-shadow:inherit}
 .tl .rsw::before{right:12px;top:-1px;height:23px}.tl .rsw::after{left:12px;top:2px;height:18px}
@@ -129,7 +129,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
     <button class="tl fsb" id="fsBtn" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="fs-in" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15"/></g><g class="fs-out" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5V9H3.5M20.5 9H15V3.5M15 20.5V15h5.5M3.5 15H9v5.5"/></g></svg>Layar</button>
   </div>
   <div id="tools" class="tools">
-    <button class="tl" id="stgBtn" aria-haspopup="dialog" aria-label="Ganti panggung"><svg class="pic" id="stgPic" viewBox="0 24 400 222" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>Panggung</button>
+    <button class="tl" id="stgBtn" aria-haspopup="dialog" aria-label="Ganti panggung"><img class="pic" id="stgPic" alt="">Panggung</button>
     <button class="tl" id="ricBtn" aria-haspopup="dialog" aria-label="Ganti ricikan"><i class="rsw" id="ricSw"></i>Ricikan</button>
     <button class="tl" id="bookBtn" aria-pressed="false" aria-label="Pilih lagu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5V5l10.5-2v12.5"/><path d="M9 9l10.5-2"/><ellipse cx="6.3" cy="17.8" rx="2.7" ry="2.3" fill="currentColor"/><ellipse cx="16.8" cy="15.8" rx="2.7" ry="2.3" fill="currentColor"/></svg>Lagu</button>
   </div>
@@ -430,10 +430,11 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .rg .card .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;opacity:.8;line-height:1.35}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;padding:0 16px}
 .cards button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 6px 12px;border:3px solid transparent;border-radius:16px;background:var(--card);cursor:pointer;text-align:left;font-size:17px;font-weight:600;line-height:1.2}
-.cards svg{display:block;width:100%;height:auto;margin-bottom:6px;border-radius:11px;background:var(--pic)}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:400/236;object-fit:cover;margin-bottom:6px;border-radius:11px;background:var(--pic)}
 .cards b,.cards i{padding:0 6px}.cards b{font-weight:600}
 .cards i{font-style:normal;font-weight:500;font-size:14px;opacity:.8}
 .cards [aria-current=true]{border-color:var(--red)}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cards button{font-size:15px}.cards i{font-size:13px}}
 .rv{width:min(760px,100%)}
 .rv video{width:calc(100% - 32px);max-height:56vh;border-radius:14px;background:#000;display:block;margin:0 16px 14px}
 .rv .row{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px}
@@ -472,7 +473,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 <dialog class="rd" id="stgDlg" aria-labelledby="stgH">
   <div class="rdt">
     <div class="top"><h2 id="stgH">Pilih panggung</h2><button class="shut" id="stgX" aria-label="Tutup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
-    <p class="how">Latar di belakang bilah. Penabuhnya ikut memukul setiap nada yang berbunyi.</p>
+    <p class="how">Wayang semalam suntuk dalam lima suasana. Dalang, sinden, dan para penabuhnya tetap sama; yang berubah hanya tempat, cahaya, dan langitnya.</p>
   </div>
   <div class="cards" id="stgGrid"></div>
 </dialog>
@@ -1014,7 +1015,7 @@ function floor(g, cam, x0, x1, z0, z1, y = 0, o = {}) {
   const st = o.tile || 1;
   const seg = (A, B) => { const q2 = cam.clip([A, B, B]); if (q2.length >= 2) { g.beginPath(); g.moveTo(q2[0][0], q2[0][1]); g.lineTo(q2[1][0], q2[1][1]); g.stroke(); } };
   for (let x = Math.ceil(x0 / st) * st; x <= x1; x += st) seg([x, y, z0], [x, y, z1]);
-  for (let z = Math.ceil(z0 / st) * st; z <= z1; z += st) seg([x0, y, z], [x1, y, z]);
+  if (o.lines !== 'x') for (let z = Math.ceil(z0 / st) * st; z <= z1; z += st) seg([x0, y, z], [x1, y, z]);
   g.restore();
   // platform edge (the pendopo stands on a raised base)
   if (o.edge) {
@@ -1048,9 +1049,9 @@ function puppet(g, x, y, h, flip, col, seed) {
 function sinden(cam, x, z, yaw) { person(cam, x, z, yaw, { kind: 'sinden' }); }
 
 /* ---------- the joglo roof seen from below ---------- */
-function joglo(g, cam, inner, outer, yIn, yOut, layers) {
+function joglo(g, cam, inner, outer, yIn, yOut, layers, col) {
   const [ix0, iz0, ix1, iz1] = inner, [ox0, oz0, ox1, oz1] = outer;
-  const wood = P.dark ? '#2a120b' : '#6a3018', woodL = P.dark ? '#3e1a0e' : '#8a4422';
+  const wood = col ? col.wood : P.dark ? '#2a120b' : '#6a3018', woodL = col ? col.woodL : P.dark ? '#3e1a0e' : '#8a4422';
   // four sloping planes from the eave up to the central square
   const sides = [
     [[ox0, yOut, oz0], [ox1, yOut, oz0], [ix1, yIn, iz0], [ix0, yIn, iz0]],
@@ -1075,12 +1076,12 @@ function joglo(g, cam, inner, outer, yIn, yOut, layers) {
     const ring2 = [[a0 + step, y + up, b0 + step], [a1 - step, y + up, b0 + step], [a1 - step, y + up, b1 - step], [a0 + step, y + up, b1 - step]];
     for (let k = 0; k < 4; k++) {
       const q = [ring[k], ring[(k + 1) % 4], ring2[(k + 1) % 4], ring2[k]].map(p => cam.p(...p));
-      poly(g, q, L % 2 ? (P.dark ? '#5a2414' : '#9a4422') : (P.dark ? '#3a160c' : '#7a3018'), P.dark ? 'rgba(201,154,62,.55)' : 'rgba(217,168,69,.8)', 1.5);
+      poly(g, q, col ? (L % 2 ? col.a : col.b) : L % 2 ? (P.dark ? '#5a2414' : '#9a4422') : (P.dark ? '#3a160c' : '#7a3018'), P.dark ? 'rgba(201,154,62,.55)' : 'rgba(217,168,69,.8)', col ? 2 : 1.5);
     }
     a0 += step; b0 += step; a1 -= step; b1 -= step; y += up;
   }
   const top = [[a0, y, b0], [a1, y, b0], [a1, y, b1], [a0, y, b1]].map(p => cam.p(...p));
-  poly(g, top, P.dark ? '#1c0a06' : '#4a1e0c', P.gold, 2);
+  poly(g, top, col ? col.top : P.dark ? '#1c0a06' : '#4a1e0c', P.gold, 2);
   // painted lotus at the centre of the ceiling
   const c = cam.p((a0 + a1) / 2, y, (b0 + b1) / 2); motif(g, c, Math.abs(top[1][0] - top[0][0]) * 2.2, P.gold);
 }
@@ -1093,6 +1094,423 @@ function spotlight(g, cam, me, dark) {
   g.fillStyle = gr; g.fillRect(-s * 2, -s * 2, s * 4, s * 4); g.restore();
 }
 
+
+/* ================= stage variants =================
+   Every variant keeps the kelir, the dalang, the sinden, the audience and the whole gamelan with its
+   players exactly where they are; only the hall around them, what lies beyond it, and the light change.
+   Open-air variants paint the world outside into a layer of its own (S.BG), so rain, twinkling stars and
+   the glittering sea can move behind the hall, which is painted with see-through openings. */
+const SCN = {};
+
+/* ---------- 2D helpers for the world outside ---------- */
+const horizonY = cam => cam.p(-.6, cam.pos[1], -2500)[1];
+function vgrad(g, y0, y1, stops) { const gr = g.createLinearGradient(0, y0, 0, y1); for (const [o, c] of stops) gr.addColorStop(o, c); return gr; }
+function halo(g, x, y, r, col, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, hexA(col, a)); gr.addColorStop(1, hexA(col, 0));
+  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function starField(g, W, hy, n, seed) {
+  srand(seed);
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * W, y = rnd() * rnd() * hy * .96, r = .45 + rnd() * rnd() * 1.3, a = .25 + rnd() * .7;
+    g.fillStyle = `rgba(255,248,230,${a.toFixed(2)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    if (rnd() < .3) S.fx.stars.push([x, y, r * 1.6, rnd() * 6]);
+  }
+}
+function moonAt(g, x, y, r, col, crescent) {
+  halo(g, x, y, r * 6, col, .14); halo(g, x, y, r * 2.4, col, .28);
+  const c = newCv(r * 2 + 4, r * 2 + 4), m = c.getContext('2d'), o = r + 2;
+  m.fillStyle = col; m.beginPath(); m.arc(o, o, r, 0, TAU); m.fill();
+  if (crescent) { m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.arc(o + r * .5, o - r * .22, r * .92, 0, TAU); m.fill(); }
+  else { m.fillStyle = 'rgba(150,130,100,.16)'; for (const [dx, dy, rr] of [[-.3, -.2, .28], [.25, .1, .22], [-.05, .38, .18], [.35, -.35, .12]]) { m.beginPath(); m.arc(o + dx * r, o + dy * r, rr * r, 0, TAU); m.fill(); } }
+  g.drawImage(c, x - o, y - o);
+}
+function ridge(g, W, hy, col, seed, peaks, amp) { // a range of hills or volcanoes along the horizon
+  srand(seed); g.fillStyle = col; g.beginPath(); g.moveTo(0, hy + 2);
+  const N = 120;
+  for (let i = 0; i <= N; i++) {
+    const x = i / N * W; let h = 0;
+    for (const [px, ph, pw] of peaks) h = Math.max(h, ph * Math.max(0, 1 - Math.abs(x - px * W) / (pw * W)) ** 1.5);
+    h += amp * (.5 + .3 * Math.sin(i * .9 + seed) + rnd() * .3);
+    g.lineTo(x, hy - h);
+  }
+  g.lineTo(W, hy + 2); g.closePath(); g.fill();
+}
+function treeline(g, W, y, h, col, seed) {
+  srand(seed); g.fillStyle = col; g.beginPath(); g.moveTo(0, y + 2); g.lineTo(0, y);
+  let x = 0; while (x < W) { const r = h * (.35 + rnd() * .65); g.arc(x + r, y - r * .15, r, Math.PI, 0); x += r * (1.3 + rnd() * .9); }
+  g.lineTo(W, y); g.lineTo(W, y + 2); g.closePath(); g.fill();
+}
+function palmS(g, x, y, h, lean, col) {
+  const tx = x + lean * h * .32, ty = y - h;
+  g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = Math.max(1.2, h * .035);
+  g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * h * .04, y - h * .62, tx, ty); g.stroke();
+  g.fillStyle = col;
+  for (let i = 0; i < 9; i++) {
+    const a = -Math.PI / 2 + (i - 4) * .42 + lean * .2, L = h * (.3 + (i % 3) * .045);
+    const ex = tx + Math.cos(a) * L, ey = ty + Math.sin(a) * L * .5 + L * .36;
+    const mx = tx + Math.cos(a) * L * .55, my = ty + Math.sin(a) * L * .55 - L * .06;
+    const w = L * .1, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
+    g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(mx + nx, my + ny, ex, ey); g.quadraticCurveTo(mx - nx, my - ny, tx, ty); g.fill();
+  }
+}
+function houseS(g, x, y, w, h, wall, roof, win) {
+  g.fillStyle = wall; g.fillRect(x - w * .4, y - h * .52, w * .8, h * .52);
+  g.fillStyle = roof; g.beginPath(); g.moveTo(x - w * .56, y - h * .47); g.lineTo(x - w * .18, y - h); g.lineTo(x + w * .18, y - h); g.lineTo(x + w * .56, y - h * .47); g.closePath(); g.fill();
+  if (win) { for (const f of [-.24, .1]) { halo(g, x + (f + .07) * w, y - h * .27, w * .22, win, .35); g.fillStyle = win; g.fillRect(x + f * w, y - h * .36, w * .13, h * .17); } }
+}
+function treeS(g, x, y, h, col) { // a big round banyan
+  g.fillStyle = col; g.fillRect(x - h * .05, y - h * .5, h * .1, h * .5);
+  for (const [dx, dy, r] of [[0, -.72, .32], [-.3, -.6, .24], [.3, -.62, .26], [-.15, -.9, .22], [.18, -.88, .2]]) { g.beginPath(); g.arc(x + dx * h, y + dy * h, r * h, 0, TAU); g.fill(); }
+}
+// a village scattered between the horizon and the yard: drop = pixels below the horizon, so a thing of
+// m metres standing there is m * drop / 3.3 pixels tall (the eye is 3.3 m above the ground)
+function village(g, W, hy, H, c, seed) {
+  srand(seed);
+  const items = [];
+  for (let i = 0; i < Math.round(W / 55); i++) items.push(['h', rnd() * W, H * (.02 + rnd() * .1)]);
+  for (let i = 0; i < Math.round(W / 110); i++) items.push(['p', rnd() * W, H * (.03 + rnd() * .12)]);
+  for (let i = 0; i < Math.round(W / 420) + 1; i++) items.push(['t', rnd() * W, H * (.03 + rnd() * .06)]);
+  items.sort((a, b) => a[2] - b[2]);
+  for (const [k, x, d] of items) {
+    const y = hy + d, s = d / 3.3;
+    if (k === 'h') houseS(g, x, y, (7 + rnd() * 5) * s, (5 + rnd() * 2) * s, c.wall, c.roof, c.win && rnd() < .7 ? c.win : null);
+    else if (k === 'p') palmS(g, x, y, (8 + rnd() * 5) * s, (rnd() - .5) * .8, c.palm);
+    else treeS(g, x, y, (11 + rnd() * 5) * s, c.tree);
+  }
+}
+
+/* ---------- 3D props ---------- */
+function mats(g, cam, dark, list, o = {}) { // woven pandan mats (tikar) with red bands, under the gamelan and the audience
+  const far = o.far || (dark ? '#2c2214' : '#cdb07a'), near = o.near || (dark ? '#4a3820' : '#e8d29c'), band = o.band || (dark ? 'rgba(170,50,36,.6)' : 'rgba(176,52,40,.7)');
+  for (const [x0, x1, z0, z1] of list) {
+    floor(g, cam, x0, x1, z0, z1, .004, { tile: o.weave ? 99 : .45, far, near, grid: o.weave ? 'rgba(0,0,0,0)' : dark ? 'rgba(255,220,160,.07)' : 'rgba(90,60,20,.16)' });
+    const fx = f => lerp(x0, x1, f), fz = f => lerp(z0, z1, f), Q = (a, b, c, d) => { const q = cam.clip([[a, .006, c], [b, .006, c], [b, .006, d], [a, .006, d]]); if (q.length > 2) poly(g, q, band); };
+    if (o.weave) { const q = cam.clip([[x0, .005, z0], [x1, .005, z0], [x1, .005, z1], [x0, .005, z1]]); if (q.length > 2) {
+      g.save(); g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip();
+      g.strokeStyle = o.weave; g.lineWidth = 1; const L = (x1 - x0) + (z1 - z0);
+      for (let d = -L; d < L; d += .3) for (const sg of [1, -1]) { const a = cam.clip([[x0 + d, .006, z0], [x0 + d + sg * (z1 - z0), .006, z1], [x0 + d + sg * (z1 - z0), .006, z1]]); if (a.length > 1) { g.beginPath(); g.moveTo(a[0][0], a[0][1]); g.lineTo(a[1][0], a[1][1]); g.stroke(); } }
+      g.restore(); } }
+    else for (const [a, b] of [[.05, .09], [.91, .95]]) { Q(fx(a), fx(b), z0, z1); Q(x0, x1, fz(a), fz(b)); }
+    const q = cam.clip([[x0, .005, z0], [x1, .005, z0], [x1, .005, z1], [x0, .005, z1]]);
+    if (q.length > 2) poly(g, q, null, dark ? 'rgba(160,90,40,.45)' : 'rgba(150,70,30,.5)', 2);
+  }
+}
+const MATS = [[-5.4, 6.4, -2.8, 7.8], [6.5, 10, -7.4, -.6], [-10, -6.5, -7.4, -.6]];
+function pole(cam, x, z, h, col, w = .1) {
+  shadow(x, z, .2, .2, .2);
+  add(cam.dist(x, h * .4, z), gg => box(gg, cam, F(x, z, 0), w, w, h, 0, col));
+}
+function gawang(cam, dark) { // the kelir's wooden frame, needed once there is no wall behind it
+  const c = dark ? '#2a120a' : '#6a3018', x0 = -6.45, x1 = 5.65;
+  for (const x of [x0, x1]) add(cam.dist(x, 1.8, KZ) - .05, gg => box(gg, cam, F(x, KZ, 0), .16, .16, 3.65, 0, c, { trim: P.gold, trimW: 1.5 }));
+  add(cam.dist(-.4, 3.6, KZ) - .05, gg => box(gg, cam, F(-.4, KZ, 0), x1 - x0 + .3, .18, .16, 3.5, c, { trim: P.gold, motif: true }));
+}
+function strand(cam, A, B, sag, step, col, bulbs) { // a wire of light bulbs hanging between two poles
+  const n = Math.max(2, Math.round(Math.hypot(B[0] - A[0], B[2] - A[2]) / step)), pts = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, p = lerp3(A, B, t); p[1] -= sag * 4 * t * (1 - t); pts.push(p); }
+  const mid = pts[n >> 1];
+  add(cam.dist(...mid) - .3, gg => {
+    gg.strokeStyle = 'rgba(30,20,12,.7)'; gg.lineWidth = 1; gg.beginPath();
+    pts.forEach((p, i) => { const s = cam.p(...p); i ? gg.lineTo(s[0], s[1]) : gg.moveTo(s[0], s[1]); }); gg.stroke();
+    for (let i = 1; i < n; i++) { const p = pts[i], s = cam.p(p[0], p[1] - .07, p[2]), r = Math.max(1.2, cam.scale(...p) * .045); gg.fillStyle = col; gg.beginPath(); gg.arc(s[0], s[1], r, 0, TAU); gg.fill(); }
+  });
+  for (let i = 1; i < n; i++) { const p = [pts[i][0], pts[i][1] - .07, pts[i][2]]; S.fx.bulbs.push(p); if (bulbs && i % 4 === 2) LIGHTS.push({ x: p[0], y: p[1], z: p[2], r: 2.6, c: '#ffcf7a', a: P.dark ? .32 : .06, pool: 1.6 }); }
+}
+function torch(cam, x, z) { // obor: a bamboo stick with an oil flame
+  const h = 1.95, dark = P.dark;
+  pole(cam, x, z, h, dark ? '#4a3a1e' : '#b89458', .08);
+  add(cam.dist(x, h, z) - .1, gg => {
+    const p = cam.p(x, h + .12, z), s = cam.scale(x, h, z);
+    gg.fillStyle = '#3a220e'; gg.fillRect(p[0] - s * .06, p[1] + s * .02, s * .12, s * .12);
+    const gr = gg.createRadialGradient(p[0], p[1], 0, p[0], p[1] - s * .05, s * .16); gr.addColorStop(0, '#fff2c0'); gr.addColorStop(.5, '#ffb040'); gr.addColorStop(1, 'rgba(230,80,20,.8)');
+    gg.fillStyle = gr; gg.beginPath(); gg.moveTo(p[0], p[1] - s * .3); gg.quadraticCurveTo(p[0] + s * .1, p[1] - s * .05, p[0], p[1] + s * .05); gg.quadraticCurveTo(p[0] - s * .1, p[1] - s * .05, p[0], p[1] - s * .3); gg.fill();
+  });
+  LIGHTS.push({ x, y: h + .1, z, r: 4.2, c: '#ff9a3c', a: dark ? .62 : .14, pool: 3 });
+  S.fx.torches.push([x, h + .1, z]);
+}
+function penjor(cam, x, z, dir) { // tall arching bamboo with young-palm-leaf (janur) decorations
+  const dark = P.dark, col = dark ? '#5a4a26' : '#c9a860', jan = dark ? '#7a6a34' : '#ecd27a';
+  const pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14; pts.push([x + dir * 2.2 * t * t, 7.2 * t - 1.1 * t * t * t, z + .3 * t]); }
+  shadow(x, z, .25, .25, .25);
+  add(cam.dist(x, 2, z), gg => {
+    for (let i = 0; i < 14; i++) { const a = cam.p(...pts[i]), b = cam.p(...pts[i + 1]); gg.strokeStyle = col; gg.lineCap = 'round'; gg.lineWidth = Math.max(1, cam.scale(...pts[i]) * (.12 - i * .006)); gg.beginPath(); gg.moveTo(a[0], a[1]); gg.lineTo(b[0], b[1]); gg.stroke(); }
+    for (let i = 4; i < 14; i++) { const p = cam.p(...pts[i]), s = cam.scale(...pts[i]); gg.fillStyle = jan; gg.beginPath(); gg.moveTo(p[0] - s * .1, p[1]); gg.lineTo(p[0] + s * .1, p[1]); gg.lineTo(p[0] + s * .02, p[1] + s * (.35 + (i % 2) * .15)); gg.closePath(); gg.fill(); }
+    const t = cam.p(...pts[14]), s = cam.scale(...pts[14]); gg.strokeStyle = jan; gg.lineWidth = Math.max(1, s * .03); gg.beginPath(); gg.moveTo(t[0], t[1]); gg.lineTo(t[0], t[1] + s * .9); gg.stroke();
+    gg.fillStyle = jan; gg.beginPath(); gg.ellipse(t[0], t[1] + s * 1.05, s * .14, s * .22, 0, 0, TAU); gg.fill();
+  });
+}
+function tratag(g, cam, cols, o = {}) { // the striped canopy of a village performance, seen from beneath
+  const [x0, x1, z0, z1] = o.box || [-10, 10, -7.6, 14], y = o.y || 4.3, yv = o.yv || 3.9;
+  const n = Math.round(x1 - x0);
+  for (let i = 0; i < n; i++) {
+    const a = x0 + i * (x1 - x0) / n, b = a + (x1 - x0) / n, q = cam.clip([[a, y, z0], [b, y, z0], [b, y, z1], [a, y, z1]]);
+    if (q.length > 2) poly(g, q, shade(cols[i % 2], -.22), 'rgba(0,0,0,.18)', 1);
+  }
+  for (const [A, B] of [[[x0, z0], [x1, z0]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]]]) {
+    const len = Math.hypot(B[0] - A[0], B[1] - A[1]), m = Math.round(len / .9);
+    for (let k = 0; k < m; k++) {
+      const pts = [], at = (t, yy) => [lerp(A[0], B[0], t), yy, lerp(A[1], B[1], t)], t0 = k / m, t1 = (k + 1) / m;
+      pts.push(at(t0, y), at(t1, y));
+      for (let j = 8; j >= 0; j--) { const u = j / 8; pts.push(at(lerp(t0, t1, u), yv - .1 * Math.sin(u * Math.PI))); }
+      const q = cam.clip(pts); if (q.length > 2) poly(g, q, cols[k % 2], 'rgba(40,10,5,.35)', 1);
+    }
+  }
+  for (const x of [x0, x1]) for (let z = z0; z <= z1 + .01; z += (z1 - z0) / 4) pole(cam, x, z, y, o.pole || '#6a6058', .09);
+}
+
+/* ---------- 1. Pendopo joglo: the original hall ---------- */
+function gebyok(g, cam, dark) {
+  for (const [xa, za, xb, zb] of [[-12, -9, 12, -9], [-12, -9, -12, 14], [12, -9, 12, 14]]) {
+    const n = Math.round(Math.hypot(xb - xa, zb - za) / 1.5);
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n, t1 = (i + 1) / n, A = [lerp(xa, xb, t0), 0, lerp(za, zb, t0)], B = [lerp(xa, xb, t1), 0, lerp(za, zb, t1)];
+      const q = cam.clip([A, B, [B[0], 3.9, B[2]], [A[0], 3.9, A[2]]]); if (q.length < 3) continue;
+      const open = !dark && i % 3 === 1;
+      poly(g, q, open ? 'rgba(250,248,236,1)' : (dark ? '#1e0c07' : '#7a3a1c'), dark ? 'rgba(201,154,62,.35)' : 'rgba(80,30,10,.5)', 1.2);
+      if (open) { const r2 = cam.clip([A, B, [B[0], 1.2, B[2]], [A[0], 1.2, A[2]]]); if (r2.length > 2) poly(g, r2, 'rgba(120,170,100,.7)'); continue; }
+      const c = cam.p(...lerp3(A, B, .5).map((v, k) => k === 1 ? 2 : v)); motif(g, c, Math.abs(q[1][0] - q[0][0]) * 1.6, dark ? 'rgba(201,154,62,.5)' : 'rgba(240,200,120,.6)');
+    }
+  }
+}
+SCN.wayang = {
+  wall: d => d ? ['#07050a', '#1a0e0a'] : ['#d8c6a4', '#efe2c4'],
+  floor(g, cam, dark) { floor(g, cam, -12, 12, -9, 14, 0, { tile: 1.2, far: dark ? '#120a07' : '#c2a07a', near: dark ? '#2a170f' : '#e0c49c' }); },
+  walls: gebyok,
+  roof(g, cam) { joglo(g, cam, [-4, -3, 4, 6], [-12, -9, 12, 14], 5.2, 3.9, 4); },
+  props(cam, dark) {
+    for (const [x, z] of [[-4, -3], [4, -3]]) pillar(cam, x, z, 5.2, { r: .2 });
+    for (const [x, z] of [[-2, 2.2], [2.4, 2.2]]) { lamp(cam, x, 3.4, z, { top: 5.2, r: 5, a: (dark ? .55 : .1) * .7 }); S.lamps.push([x, 3.4, z]); }
+  },
+  motes: 'dust',
+};
+
+/* ---------- 2. Halaman desa: open yard under the stars (late-afternoon light in the light theme) ---------- */
+SCN.desa = {
+  open: true, motes: 'fire', vig: .36,
+  grade: d => d ? 'rgba(50,70,160,.16)' : 'rgba(255,150,80,.12)',
+  outside(g, W, H, cam, dark) {
+    const hy = horizonY(cam), v0 = S.base, vw = S.vw;
+    if (dark) {
+      g.fillStyle = vgrad(g, 0, hy, [[0, '#060b26'], [.55, '#16235a'], [1, '#3a4c8e']]); g.fillRect(0, 0, W, hy + 1);
+      starField(g, W, hy, Math.round(W / 5), 11);
+      moonAt(g, v0 + vw * .82, hy * .5, Math.max(5, H * .024), '#fff1c4', true);
+      ridge(g, W, hy, '#1c2550', 3, [[.24, H * .12, .2], [.31, H * .09, .1], [.78, H * .07, .18]], H * .01);
+      g.fillStyle = vgrad(g, hy, H, [[0, '#232a4e'], [.18, '#1a1a2c'], [1, '#2a1f14']]); g.fillRect(0, hy, W, H - hy);
+      treeline(g, W, hy + H * .01, H * .03, '#11163a', 7);
+      village(g, W, hy, H, { wall: '#1a1d3a', roof: '#0d1028', win: '#ffbe62', palm: '#0a0d22', tree: '#0c1028' }, 21);
+      halo(g, v0 + vw * .82, hy * .5, H * .5, '#c8d4ff', .08);
+    } else {
+      g.fillStyle = vgrad(g, 0, hy, [[0, '#7290d2'], [.5, '#e7a8a4'], [.85, '#ffc98c'], [1, '#ffe2aa']]); g.fillRect(0, 0, W, hy + 1);
+      halo(g, v0 + vw * .2, hy - H * .015, H * .2, '#ffb460', .45); moonAt(g, v0 + vw * .2, hy - H * .02, Math.max(6, H * .03), '#fff4d4', false);
+      ridge(g, W, hy, '#a08ab2', 3, [[.24, H * .12, .2], [.31, H * .09, .1], [.78, H * .07, .18]], H * .01);
+      g.fillStyle = vgrad(g, hy, H, [[0, '#b48c6a'], [.3, '#bf9468'], [1, '#d8b282']]); g.fillRect(0, hy, W, H - hy);
+      treeline(g, W, hy + H * .01, H * .028, '#7a6070', 7);
+      village(g, W, hy, H, { wall: '#9a7a66', roof: '#874632', win: null, palm: '#5e4c56', tree: '#6a5560' }, 21);
+    }
+  },
+  floor(g, cam, dark) {
+    floor(g, cam, -16, 16, -9, 14, 0, { tile: 99, far: dark ? 'rgba(42,26,18,0)' : 'rgba(176,122,82,0)', near: dark ? '#3a2416' : '#c48a5c', grid: 'rgba(0,0,0,0)' });
+    mats(g, cam, dark, MATS, dark ? { far: '#3a3018', near: '#5e4c26', weave: 'rgba(20,12,4,.32)' } : { far: '#d9c07e', near: '#f0dc9c', weave: 'rgba(120,80,20,.3)' });
+  },
+  props(cam, dark) {
+    gawang(cam, dark);
+    const bam = dark ? '#5a4a2a' : '#c8a868', y = 4.1;
+    for (const [x, z] of [[-9.6, -8], [-9.6, 1.5], [-9.6, 11], [9.2, -8], [9.2, 1.5]]) pole(cam, x, z, y + .15, bam, .1);
+    const bc = dark ? '#ffe2a0' : '#fff3d0';
+    strand(cam, [-9.6, y, -8], [9.2, y, -8], .5, .75, bc, true);
+    strand(cam, [-9.6, y, -8], [-9.6, y, 1.5], .45, .75, bc, true); strand(cam, [-9.6, y, 1.5], [-9.6, y, 11], .45, .75, bc, true);
+    strand(cam, [9.2, y, -8], [9.2, y, 1.5], .45, .75, bc, true);
+    penjor(cam, -8.8, -8.9, 1); penjor(cam, 8.4, -8.9, -1);
+    for (const [x, z] of [[-8.4, -4.8], [-8.4, 2.6], [-6, -2.6], [6.4, -7.8], [-6.6, 6.2], [7.4, -1.8]]) torch(cam, x, z);
+    strand(cam, [-9.6, y, 1.5], [9.2, y, 1.5], .5, .75, bc, true);
+    strand(cam, [-9.6, y, 11], [9.2, y, -8], .6, .8, bc, false);
+  },
+};
+
+/* ---------- 3. Bangsal keraton: a palace hall in red lacquer and gold ---------- */
+function wallQuad(A, B, u0, u1, y0, y1) { const a = lerp3(A, B, u0), b = lerp3(A, B, u1); return [[a[0], y0, a[2]], [b[0], y0, b[2]], [b[0], y1, b[2]], [a[0], y1, a[2]]]; }
+function palaceWalls(g, cam, dark) {
+  const red = dark ? '#3a0c0a' : '#8a1e16', plaster = dark ? '#24120d' : '#f2e6cc', gold = P.gold, goldL = P.goldL;
+  for (const [xa, za, xb, zb] of [[-12, -9, 12, -9], [-12, -9, -12, 14], [12, -9, 12, 14]]) {
+    const A = [xa, 0, za], B = [xb, 0, zb], len = Math.hypot(xb - xa, zb - za), n = Math.round(len / 2.4);
+    for (let i = 0; i < n; i++) {
+      const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2, pw = len / n;
+      let q = cam.clip(wallQuad(A, B, u0, u1, 0, 3.9)); if (q.length < 3) continue;
+      poly(g, q, plaster, dark ? 'rgba(201,154,62,.3)' : 'rgba(120,60,20,.35)', 1);
+      q = cam.clip(wallQuad(A, B, u0, u1, 0, .95)); if (q.length > 2) poly(g, q, red, gold, 1.5);
+      q = cam.clip(wallQuad(A, B, u0, u1, 3.35, 3.9)); if (q.length > 2) { poly(g, q, dark ? '#4a1a0c' : '#a8382a', gold, 1.5); const c = cam.p(...lerp3(A, B, um).map((v, k) => k === 1 ? 3.62 : v)); motif(g, c, Math.abs(q[1][0] - q[0][0]) * 1.4, goldL); }
+      // every other bay is an arched doorway onto the courtyard; the rest carry a gilded panel
+      const half = Math.min(.6, pw * .26), w0 = um - half / len, w1 = um + half / len, lw = Math.max(1.5, cam.scale(...lerp3(A, B, um)) * .05);
+      if (i % 2 === 0) {
+        const top = 2.2, outline = [lerp3(A, B, w0), lerp3(A, B, w1)];
+        for (let k = 0; k <= 12; k++) { const t = k / 12 * Math.PI, p = lerp3(A, B, um + Math.cos(t) * half / len); outline.push([p[0], top + Math.sin(t) * half, p[2]]); }
+        const oq = cam.clip(outline); if (oq.length > 2) {
+          const [bx0, by0, bx1, by1] = bbox(oq), gr = g.createLinearGradient(0, by0, 0, by1);
+          if (dark) { gr.addColorStop(0, '#0a1234'); gr.addColorStop(.7, '#121a3a'); gr.addColorStop(1, '#1c1a20'); } else { gr.addColorStop(0, '#d6e4f0'); gr.addColorStop(.75, '#f4efe2'); gr.addColorStop(1, '#e2d2b4'); }
+          poly(g, oq, gr, gold, lw);
+          if (dark) { const lp = cam.p(...lerp3(A, B, um).map((v, k) => k === 1 ? 1.4 : v)); halo(g, lp[0], lp[1], (bx1 - bx0) * .45, '#ffb860', .5); g.fillStyle = '#ffd890'; g.beginPath(); g.arc(lp[0], lp[1], Math.max(1, (bx1 - bx0) * .05), 0, TAU); g.fill(); }
+        }
+      } else {
+        const pq = cam.clip(wallQuad(A, B, w0, w1, 1.25, 3.05)); if (pq.length > 2) { poly(g, pq, red, gold, lw); const c = cam.p(...lerp3(A, B, um).map((v, k) => k === 1 ? 2.15 : v)); motif(g, c, Math.abs(pq[1][0] - pq[0][0]) * 2.4, goldL); }
+      }
+    }
+  }
+}
+function marble(g, cam, dark) {
+  floor(g, cam, -12, 12, -9, 14, 0, { tile: 1.2, far: dark ? '#17110f' : '#dcd3c6', near: dark ? '#2a201c' : '#f3eee6', grid: dark ? 'rgba(255,230,200,.06)' : 'rgba(110,80,50,.16)' });
+  const st = 1.2, ck = dark ? 'rgba(255,236,210,.045)' : 'rgba(120,90,60,.11)';
+  for (let x = -12; x < 12; x += st) for (let z = -9; z < 14; z += st) {
+    if ((Math.round(x / st) + Math.round(z / st)) % 2) continue;
+    const q = cam.clip([[x, 0, z], [x + st, 0, z], [x + st, 0, z + st], [x, 0, z + st]]); if (q.length > 2) poly(g, q, ck);
+  }
+  // a royal carpet under the gamelan
+  const [x0, x1, z0, z1] = [-5.4, 6.4, -2.8, 7.8];
+  floor(g, cam, x0, x1, z0, z1, .004, { tile: 40, far: dark ? '#3a0a0a' : '#7a1a14', near: dark ? '#5a1210' : '#9a2a1c', grid: 'rgba(0,0,0,0)' });
+  for (const k of [.12, .35]) { const q = cam.clip([[x0 + k, .006, z0 + k], [x1 - k, .006, z0 + k], [x1 - k, .006, z1 - k], [x0 + k, .006, z1 - k]]); if (q.length > 2) poly(g, q, null, P.gold, 2); }
+}
+function chandelier(cam, x, y, z) {
+  const dark = P.dark;
+  add(cam.dist(x, y, z) - .25, gg => {
+    const top = cam.p(x, 5.4, z), c = cam.p(x, y, z), s = cam.scale(x, y, z);
+    gg.strokeStyle = 'rgba(120,90,30,.9)'; gg.lineWidth = Math.max(1, s * .015); gg.beginPath(); gg.moveTo(top[0], top[1]); gg.lineTo(c[0], c[1] - s * .25); gg.stroke();
+    const ring = []; for (let i = 0; i < 24; i++) { const t = i / 24 * TAU; ring.push(cam.p(x + Math.cos(t) * .5, y, z + Math.sin(t) * .5)); }
+    poly(gg, ring, null, P.gold, Math.max(1.5, s * .04));
+    for (let i = 0; i < 8; i++) { const t = i / 8 * TAU, wx = x + Math.cos(t) * .5, wz = z + Math.sin(t) * .5, b = cam.p(wx, y, wz), tp = cam.p(wx, y + .16, wz);
+      gg.strokeStyle = '#f6ecd8'; gg.lineWidth = Math.max(1, s * .03); gg.beginPath(); gg.moveTo(b[0], b[1]); gg.lineTo(tp[0], tp[1]); gg.stroke();
+      gg.fillStyle = '#ffe2a0'; gg.beginPath(); gg.arc(tp[0], tp[1] - s * .03, Math.max(1, s * .03), 0, TAU); gg.fill();
+      const d = cam.p(wx, y - .22, wz); gg.strokeStyle = dark ? 'rgba(255,240,210,.6)' : 'rgba(255,255,255,.8)'; gg.lineWidth = 1; gg.beginPath(); gg.moveTo(b[0], b[1]); gg.lineTo(d[0], d[1]); gg.stroke(); }
+    gg.fillStyle = P.gold; gg.beginPath(); gg.ellipse(c[0], c[1] - s * .1, s * .08, s * .14, 0, 0, TAU); gg.fill();
+  });
+  LIGHTS.push({ x, y: y + .1, z, r: 6.5, c: '#ffd890', a: dark ? .6 : .12, pool: 3.6 });
+  S.lamps.push([x, y + .08, z]);
+}
+SCN.keraton = {
+  wall: d => d ? ['#0a0604', '#1a0c08'] : ['#efe4cf', '#f7efe0'],
+  floor: marble, walls: palaceWalls,
+  roof(g, cam, dark) { joglo(g, cam, [-4, -3, 4, 6], [-12, -9, 12, 14], 5.2, 3.9, 4, dark ? { wood: '#3a0a08', woodL: '#5a120e', a: '#6a1a12', b: '#4a0e0a', top: '#240604' } : { wood: '#8a1a12', woodL: '#a82a1c', a: '#b8382a', b: '#8a1e16', top: '#5a0e0a' }); },
+  props(cam, dark) {
+    const col = dark ? '#4a0c0a' : '#9a1e16';
+    for (const [x, z] of [[-4, -3], [4, -3], [-8, -8.2], [-4, -8.2], [4, -8.2], [8, -8.2], [-10.6, -4], [-10.6, 1.2], [-10.6, 6.4]]) pillar(cam, x, z, 5.2, { r: .22, col });
+    for (const [x, z] of [[-2, 2.2], [2.4, 2.2], [-7.6, -3.6]]) chandelier(cam, x, 3.45, z);
+  },
+  motes: 'dust',
+};
+
+/* ---------- 4. Pesisir: a wooden stage on the beach, the full moon on the sea (low sun in the light theme) ---------- */
+SCN.pesisir = {
+  open: true, motes: 'none', vig: .36,
+  outside(g, W, H, cam, dark) {
+    const hy = horizonY(cam), v0 = S.base, vw = S.vw;
+    g.fillStyle = vgrad(g, 0, hy, dark ? [[0, '#050c26'], [.55, '#12245a'], [1, '#33508e']] : [[0, '#5aa2dc'], [.6, '#a6cfea'], [1, '#ffe0ac']]); g.fillRect(0, 0, W, hy + 1);
+    if (dark) starField(g, W, hy, Math.round(W / 7), 17);
+    const mx = v0 + vw * .3, mr = Math.max(7, H * .04), my = hy - mr * 1.2;
+    if (dark) moonAt(g, mx, my, mr, '#fff3d6', false); else { halo(g, mx, my, H * .25, '#ffc870', .5); moonAt(g, mx, my, mr * .9, '#fff8e0', false); }
+    ridge(g, W, hy, dark ? '#0c1632' : '#6f8fb0', 9, [[.82, H * .045, .12], [.9, H * .025, .08]], H * .002);
+    // sea, from the horizon to a shore line 17 m behind the kelir (slanted, the camera looks across it)
+    const a = cam.p(-40, 0, -17), b = cam.p(30, 0, -17), sy = x => a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+    const yl = sy(0), yr = sy(W), yMax = Math.max(yl, yr);
+    g.fillStyle = vgrad(g, hy, yMax, dark ? [[0, '#24447a'], [1, '#0e1f3e']] : [[0, '#2f7fb6'], [1, '#62b1cf']]);
+    g.beginPath(); g.moveTo(0, hy); g.lineTo(W, hy); g.lineTo(W, yr); g.lineTo(0, yl); g.closePath(); g.fill();
+    // the path of light on the water
+    srand(5); const gl = dark ? '#fff0c8' : '#fffbe8';
+    for (let k = 0; k < 90; k++) {
+      const t = (k / 90) ** 1.25, y = hy + (sy(mx) - hy) * t, w = mr * (.3 + 3 * t) * (.4 + rnd() * .8), x = mx + (rnd() - .5) * mr * (.5 + 2.5 * t);
+      g.fillStyle = hexA(gl, (.55 - .35 * t) * (.5 + rnd() * .5)); g.fillRect(x - w / 2, y, w, Math.max(1, 1 + t * 2));
+      if (k % 2 === 0) S.fx.glints.push([x, y, w * .7, rnd() * 6]);
+    }
+    // jukung boats, lights on at night
+    for (const [f, t] of [[.55, .3], [.72, .55], [.12, .4], [.9, .2]]) {
+      const x = v0 + vw * f, y = hy + (sy(x) - hy) * t, s = Math.max(.6, (y - hy) / 3.3);
+      g.fillStyle = dark ? '#060c1c' : '#3a4656';
+      g.beginPath(); g.moveTo(x - s * 3, y - s * .4); g.quadraticCurveTo(x, y + s * .5, x + s * 3, y - s * .4); g.lineTo(x + s * 2.2, y - s * .1); g.lineTo(x - s * 2.2, y - s * .1); g.closePath(); g.fill();
+      g.fillRect(x - s * .05, y - s * 2.4, Math.max(1, s * .1), s * 2.2);
+      g.strokeStyle = g.fillStyle; g.lineWidth = Math.max(.8, s * .06); g.beginPath(); g.moveTo(x - s * 2.6, y + s * .1); g.lineTo(x + s * 2.6, y + s * .1); g.stroke();
+      if (dark) { halo(g, x + s * .1, y - s * 1.2, s * 2, '#ffc060', .5); S.fx.boats.push([x + s * .1, y - s * 1.2, s * 1.6]); }
+    }
+    // beach
+    g.fillStyle = vgrad(g, Math.min(yl, yr), H, dark ? [[0, '#3a3a40'], [1, '#3e362c']] : [[0, '#dcc292'], [1, '#efdcb2']]);
+    g.beginPath(); g.moveTo(0, yl); g.lineTo(W, yr); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+    g.strokeStyle = dark ? 'rgba(220,230,255,.35)' : 'rgba(255,255,255,.85)'; g.lineWidth = 2;
+    for (const off of [0, -3]) { g.beginPath(); for (let x = 0; x <= W; x += 12) { const y = sy(x) + off + Math.sin(x * .05) * 1.4; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.globalAlpha = off ? .5 : 1; g.stroke(); }
+    g.globalAlpha = 1;
+    // coconut palms along the beach, in perspective
+    for (const [x, z, h, l] of [[-14, -13, 9, .35], [-18, -11, 11, .15], [-12.5, -15.5, 8, -.25], [13, -14, 10, -.3], [17, -12, 9, -.1], [-22, -14, 10, .2]]) {
+      const p = cam.p(x, 0, z), s = cam.scale(x, 0, z); palmS(g, p[0], p[1], h * s, l, dark ? '#050a18' : '#4a4838');
+    }
+  },
+  floor(g, cam, dark) {
+    floor(g, cam, -10.5, 10.5, -8.6, 14, 0, { tile: .32, lines: 'x', far: dark ? '#2a1c12' : '#a87448', near: dark ? '#46301e' : '#d09c68', grid: dark ? 'rgba(0,0,0,.45)' : 'rgba(80,40,10,.35)' });
+    srand(12); for (let x = -10.5; x < 10.5; x += .32) { const k = rnd(); if (k < .45) continue; const q = cam.clip([[x, .003, -8.6], [x + .32, .003, -8.6], [x + .32, .003, 14], [x, .003, 14]]); if (q.length > 2) poly(g, q, k < .75 ? (dark ? 'rgba(0,0,0,.14)' : 'rgba(90,50,20,.1)') : (dark ? 'rgba(255,220,170,.05)' : 'rgba(255,240,210,.16)')); }
+  },
+  props(cam, dark) {
+    gawang(cam, dark);
+    const wood = dark ? '#3a2a1c' : '#8a6a48';
+    for (const [x, z] of [[-10.3, -8.4], [-10.3, 1], [-10.3, 10], [9.8, -8.4], [3.6, -8.5]]) {
+      pole(cam, x, z, 3.7, wood, .12);
+      const lx = x + (x < 0 ? .4 : -.4); lamp(cam, lx, 3.05, z, { top: 3.62, r: 4.6, a: dark ? .5 : .1, c: '#ffb860' }); S.lamps.push([lx, 3.05, z]);
+    }
+    // a fishing net drying on a rack at the side
+    add(cam.dist(-11.2, 1.5, -4.2), gg => {
+      const c = dark ? 'rgba(150,160,180,.35)' : 'rgba(60,50,40,.45)', bar = (y, z) => cam.p(-11.2, y, z);
+      gg.strokeStyle = dark ? '#3a2a1c' : '#7a5a3a'; gg.lineWidth = 2; const b0 = bar(2.6, -6.4), b1 = bar(2.6, -2); gg.beginPath(); gg.moveTo(b0[0], b0[1]); gg.lineTo(b1[0], b1[1]); gg.stroke();
+      for (const z of [-6.4, -2]) { const t = bar(2.7, z), f = bar(0, z); gg.beginPath(); gg.moveTo(t[0], t[1]); gg.lineTo(f[0], f[1]); gg.stroke(); }
+      gg.strokeStyle = c; gg.lineWidth = 1;
+      for (let i = 0; i <= 14; i++) { const z = -6.3 + i * .3; gg.beginPath(); for (let j = 0; j <= 10; j++) { const y = 2.55 - j * .2, zz = z + Math.sin(j * .5 + i) * .05, p = bar(y - .15 * Math.sin(i / 14 * Math.PI), zz); j ? gg.lineTo(p[0], p[1]) : gg.moveTo(p[0], p[1]); } gg.stroke(); }
+      for (let j = 0; j <= 10; j++) { gg.beginPath(); for (let i = 0; i <= 14; i++) { const z = -6.3 + i * .3, p = bar(2.55 - j * .2 - .15 * Math.sin(i / 14 * Math.PI), z); i ? gg.lineTo(p[0], p[1]) : gg.moveTo(p[0], p[1]); } gg.stroke(); }
+    });
+  },
+  grade: d => d ? 'rgba(60,100,180,.24)' : 'rgba(255,200,120,.06)',
+};
+
+/* ---------- 5. Malam hujan: under a striped tratag while the rain pours outside ---------- */
+SCN.hujan = {
+  open: true, motes: 'none', rain: true, vig: .4,
+  outside(g, W, H, cam, dark) {
+    const hy = horizonY(cam);
+    g.fillStyle = vgrad(g, 0, hy, dark ? [[0, '#0e131e'], [1, '#34405a']] : [[0, '#7c8590'], [1, '#b6bcc4']]); g.fillRect(0, 0, W, hy + 1);
+    srand(3); for (let i = 0; i < 10; i++) halo(g, rnd() * W, hy * rnd(), H * (.08 + rnd() * .1), dark ? '#0a0e16' : '#6a737e', .6);
+    ridge(g, W, hy, dark ? '#141a26' : '#8d949e', 4, [[.3, H * .06, .25]], H * .008);
+    g.fillStyle = vgrad(g, hy, H, dark ? [[0, '#283246'], [.3, '#1e2533'], [1, '#22201e']] : [[0, '#8c8e8c'], [1, '#a59e92']]); g.fillRect(0, hy, W, H - hy);
+    treeline(g, W, hy + H * .012, H * .03, dark ? '#0f131c' : '#7a7f80', 5);
+    // houses through the rain; their lit windows stretch into streaks on the wet ground
+    srand(14);
+    for (let i = 0; i < Math.round(W / 90); i++) {
+      const x = rnd() * W, d = H * (.02 + rnd() * .07), y = hy + d, s = d / 3.3, lit = dark && rnd() < .75;
+      houseS(g, x, y, (7 + rnd() * 5) * s, (5 + rnd() * 2) * s, dark ? '#151a24' : '#8a8580', dark ? '#0e121a' : '#6e6862', lit ? '#ffb85a' : null);
+      if (lit) { const gr = g.createLinearGradient(0, y, 0, y + d * 1.8); gr.addColorStop(0, 'rgba(255,184,90,.35)'); gr.addColorStop(1, 'rgba(255,184,90,0)'); g.fillStyle = gr; g.fillRect(x - s * 1.2, y, s * 2.4, d * 1.8); }
+    }
+    // mist over the far fields and faint rain already falling
+    g.fillStyle = vgrad(g, hy - H * .05, hy + H * .12, dark ? [[0, 'rgba(40,50,66,0)'], [.5, 'rgba(40,50,66,.45)'], [1, 'rgba(40,50,66,0)']] : [[0, 'rgba(200,205,212,0)'], [.5, 'rgba(200,205,212,.55)'], [1, 'rgba(200,205,212,0)']]);
+    g.fillRect(0, hy - H * .05, W, H * .17);
+    g.strokeStyle = dark ? 'rgba(170,190,220,.1)' : 'rgba(255,255,255,.22)'; g.lineWidth = 1; g.beginPath();
+    for (let i = 0; i < W * .5; i++) { const x = rnd() * W, y = rnd() * H, l = 6 + rnd() * 12; g.moveTo(x, y); g.lineTo(x - l * .18, y + l); } g.stroke();
+  },
+  floor(g, cam, dark) {
+    floor(g, cam, -10, 10, -7.6, 14, 0, { tile: 60, far: dark ? '#161a22' : '#8e8e88', near: dark ? '#262a30' : '#a9a69a', grid: 'rgba(0,0,0,0)' });
+    mats(g, cam, dark, MATS.map(m => [Math.max(-9.9, m[0]), Math.min(9.9, m[1]), Math.max(-7.5, m[2]), m[3]]), dark ? { far: '#20201e', near: '#34302a', band: 'rgba(120,40,34,.55)' } : { far: '#b7a888', near: '#cfc2a2' });
+    // lights mirrored in the wet ground: long streaks running toward the viewer
+    const refl = [[-2, 2.2], [2.4, 2.2], ...[...Array(9)].map((_, i) => [-9 + i * 2.25, -7.5]), ...[...Array(6)].map((_, i) => [-9.9, -6 + i * 3.4]), ...[...Array(9)].map((_, i) => [-9 + i * 2.25, 0])];
+    g.save(); g.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+    for (const [x, z] of refl) { const a = cam.p(x, 0, z), b = cam.p(x, 0, z + 2.6), w = Math.max(2, cam.scale(x, 0, z) * .1), gr = g.createLinearGradient(a[0], a[1], b[0], b[1]);
+      gr.addColorStop(0, dark ? 'rgba(255,200,120,.32)' : 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,200,120,0)');
+      g.strokeStyle = gr; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    g.restore();
+  },
+  roof(g, cam, dark) { tratag(g, cam, dark ? ['#4a3c30', '#4a1612'] : ['#efe3cc', '#a8342a'], { pole: dark ? '#4a4a4a' : '#8a8a86', y: 4.02, yv: 3.68 }); },
+  props(cam, dark) {
+    gawang(cam, dark);
+    const bc = dark ? '#ffe2a0' : '#fff3d0', y = 3.6;
+    strand(cam, [-9.9, y, -7.5], [9.9, y, -7.5], .25, .7, bc, true);
+    strand(cam, [-9.9, y, -7.5], [-9.9, y, 3], .25, .7, bc, true); strand(cam, [-9.9, y, 3], [-9.9, y, 13], .25, .7, bc, true);
+    strand(cam, [9.9, y, -7.5], [9.9, y, 3], .25, .7, bc, true);
+    strand(cam, [-9.9, 3.85, 0], [9.9, 3.85, 0], .3, .7, bc, true);
+    for (const [x, z] of [[-2, 2.2], [2.4, 2.2]]) { lamp(cam, x, 3.35, z, { top: 4.02, r: 5, a: (dark ? .55 : .1) * .7 }); S.lamps.push([x, 3.35, z]); }
+  },
+  grade: d => d ? 'rgba(40,62,100,.3)' : 'rgba(80,95,115,.2)',
+};
+
+const SCN_IDS = Object.keys(SCN);
 /* ================= the "Wayang semalam suntuk" stage inside the game =================
    The hall, kelir, audience and every body are painted once into a cached layer (L0). The player's own
    seat is painted into a second layer (L1), so changing ricikan only repaints that seat. Everything that
@@ -1139,25 +1557,15 @@ function dseat(cam, id, kind, x, z, yaw, o = {}) {
 }
 
 /* ---------------- static picture ---------------- */
-function paintHall(g, W, H, cam) {
-  const dark = P.dark, PI = Math.PI;
-  const wall = g.createLinearGradient(0, 0, 0, H);
-  if (dark) { wall.addColorStop(0, '#07050a'); wall.addColorStop(1, '#1a0e0a'); } else { wall.addColorStop(0, '#d8c6a4'); wall.addColorStop(1, '#efe2c4'); }
-  g.fillStyle = wall; g.fillRect(0, 0, W, H);
-  floor(g, cam, -12, 12, -9, 14, 0, { tile: 1.2, far: dark ? '#120a07' : '#c2a07a', near: dark ? '#2a170f' : '#e0c49c' });
-  // gebyok: carved wooden wall panels around the hall; in daylight every third panel is an open door
-  for (const [xa, za, xb, zb] of [[-12, -9, 12, -9], [-12, -9, -12, 14], [12, -9, 12, 14]]) {
-    const n = Math.round(Math.hypot(xb - xa, zb - za) / 1.5);
-    for (let i = 0; i < n; i++) {
-      const t0 = i / n, t1 = (i + 1) / n, A = [lerp(xa, xb, t0), 0, lerp(za, zb, t0)], B = [lerp(xa, xb, t1), 0, lerp(za, zb, t1)];
-      const q = cam.clip([A, B, [B[0], 3.9, B[2]], [A[0], 3.9, A[2]]]); if (q.length < 3) continue;
-      const open = !dark && i % 3 === 1;
-      poly(g, q, open ? 'rgba(250,248,236,1)' : (dark ? '#1e0c07' : '#7a3a1c'), dark ? 'rgba(201,154,62,.35)' : 'rgba(80,30,10,.5)', 1.2);
-      if (open) { const r2 = cam.clip([A, B, [B[0], 1.2, B[2]], [A[0], 1.2, A[2]]]); if (r2.length > 2) poly(g, r2, 'rgba(120,170,100,.7)'); continue; }
-      const c = cam.p(...lerp3(A, B, .5).map((v, k) => k === 1 ? 2 : v)); motif(g, c, Math.abs(q[1][0] - q[0][0]) * 1.6, dark ? 'rgba(201,154,62,.5)' : 'rgba(240,200,120,.6)');
-    }
-  }
-  joglo(g, cam, [-4, -3, 4, 6], [-12, -9, 12, 14], 5.2, 3.9, 4);
+function paintHall(g, W, H, cam, bg) {
+  const dark = P.dark, PI = Math.PI, sc = SCN[S.scene] || SCN.wayang;
+  S.fx = { stars: [], glints: [], boats: [], bulbs: [], torches: [], motes: sc.motes || 'dust', rain: !!sc.rain };
+  S.lamps = [];
+  if (bg) sc.outside(bg, W, H, cam, dark);
+  else { const wc = sc.wall(dark), wall = g.createLinearGradient(0, 0, 0, H); wall.addColorStop(0, wc[0]); wall.addColorStop(1, wc[1]); g.fillStyle = wall; g.fillRect(0, 0, W, H); }
+  sc.floor(g, cam, dark);
+  if (sc.walls) sc.walls(g, cam, dark);
+  if (sc.roof) sc.roof(g, cam, dark);
   // the kelir, lit from the blencong
   const kx0 = -6.2, kx1 = 5.4, ky0 = .75, ky1 = 3.35;
   const scr = [cam.p(kx0, ky0, KZ), cam.p(kx1, ky0, KZ), cam.p(kx1, ky1, KZ), cam.p(kx0, ky1, KZ)];
@@ -1222,17 +1630,17 @@ function paintHall(g, W, H, cam) {
     L.push({ id: 'gong', kind: 'gong', pts: gp, hands, el: gp.map(() => -9), n: 2, lift: .3, gong: true,
       q: person(cam, x, z, yaw, { dyn: true, hands: hands.map(h => h.cur), big: true, malletHead: '#8a2a1a' }) }); }
   S.seats = L;
-  for (const [x, z] of [[-4, -3], [4, -3]]) pillar(cam, x, z, 5.2, { r: .2 }); // the two front pillars stand behind the viewer, out of frame
-  S.lamps = [];
-  for (const [x, z] of [[-2, 2.2], [2.4, 2.2]]) { lamp(cam, x, 3.4, z, { top: 5.2, r: 5, a: (dark ? .55 : .1) * .7 }); S.lamps.push([x, 3.4, z]); }
+  sc.props(cam, dark);
   LIGHTS.forEach(l => l.pool = l.pool || 2.5);
-  paintShadows(g, cam); spotlight(g, cam, { px: ME_AT[0], pz: ME_AT[1] - .62 }, dark); flush(g); lightPass(g, cam, dark ? 1 : .6);
+  paintShadows(g, cam); spotlight(g, cam, { px: ME_AT[0], pz: ME_AT[1] - .62 }, dark); flush(g);
+  if (sc.grade) { g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = sc.grade(dark); g.fillRect(0, 0, W, H); g.restore(); }
+  lightPass(g, cam, dark ? 1 : .6);
   // haze toward the front and a vignette
   const hz = g.createLinearGradient(0, H * .25, 0, H);
   hz.addColorStop(0, dark ? 'rgba(30,10,4,0)' : 'rgba(255,245,225,0)'); hz.addColorStop(1, dark ? 'rgba(30,10,4,.25)' : 'rgba(255,236,200,.15)');
   g.fillStyle = hz; g.fillRect(0, 0, W, H);
   const vg = g.createRadialGradient(W / 2, H * .55, H * .35, W / 2, H * .55, Math.max(W, H) * .62);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, dark ? 'rgba(0,0,0,.6)' : 'rgba(60,30,10,.22)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, dark ? `rgba(0,0,0,${sc.vig || .6})` : 'rgba(60,30,10,.22)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
 }
 
 /* the player's own seat, in the spotlight, in the material of the chosen ricikan */
@@ -1279,24 +1687,30 @@ function paintMe(kind, mat) {
 
 /* ---------------- public: build ---------------- */
 function build(o) {
-  const sig = [o.W, o.H, o.dpr, o.dark].join(), meSig = o.meKind + '|' + o.mat.join();
+  const scene = SCN[o.scene] ? o.scene : 'wayang', sig = [o.W, o.H, o.dpr, o.dark, scene].join(), meSig = o.meKind + '|' + o.mat.join();
   if (S.ready && sig === S.sig) { if (meSig !== S.meSig) { palette(o.dark ? 'dark' : 'light'); paintMe(o.meKind, o.mat); S.meSig = meSig; } return; }
   const W = o.W, H = o.H; if (!W || !H) return;
   const Wv = Math.round(Math.max(W * 1.06, H * 2.05)), dpr = o.dpr;
   palette(o.dark ? 'dark' : 'light');
-  S.W = W; S.H = H; S.Wv = Wv; S.dpr = dpr; S.dark = o.dark;
+  S.W = W; S.H = H; S.Wv = Wv; S.dpr = dpr; S.dark = o.dark; S.scene = scene;
   // keep the vertical framing of the 8:3 concept whatever the stage's shape: wider stages see more of the hall's sides
   const fov = clamp(2 * Math.atan(.32 * Wv / H), 1.15, 2.0);
   const cam = camera([4.6, 3.3, 11.5], [-.6, 1.25, -1.2], fov, Wv, H, H * .37); S.cam = cam;
   S.L0 = newCv(Wv * dpr, H * dpr); S.L1 = newCv(Wv * dpr, H * dpr);
   const g = S.L0.getContext('2d'); g.scale(dpr, dpr);
+  S.BG = SCN[scene].open ? newCv(Wv * dpr, H * dpr) : null;
+  const bg = S.BG && S.BG.getContext('2d'); if (bg) bg.scale(dpr, dpr);
+  S.vw = W; S.base = clamp(cam.p(ME_AT[0] - .3, 1, ME_AT[1] - 3)[0] - W / 2, 0, Math.max(0, Wv - W));
   Q = []; Q1 = []; SH = []; LIGHTS = []; QT = 0;
-  paintHall(g, Wv, H, cam);
+  paintHall(g, Wv, H, cam, bg);
   paintMe(o.meKind, o.mat);
   S.focus = cam.p(ME_AT[0] - .3, 1, ME_AT[1] - 3)[0];
   // glow sprite and drifting dust
   S.glow = newCv(64, 64); { const c = S.glow.getContext('2d'), gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,244,205,1)'); gr.addColorStop(.4, 'rgba(255,196,90,.5)'); gr.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); }
+  S.glowF = newCv(64, 64); { const c = S.glowF.getContext('2d'), gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,220,1)'); gr.addColorStop(.35, 'rgba(240,250,150,.55)'); gr.addColorStop(1, 'rgba(220,240,120,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); }
   srand(31); S.motes = [...Array(34)].map(() => ({ x: rnd() * Wv, y: H * (.15 + rnd() * .75), r: .8 + rnd() * 1.8, v: 4 + rnd() * 8, ph: rnd() * 6 }));
+  S.rain = S.fx.rain ? [...Array(Math.round(Wv / 5))].map(() => ({ x: rnd() * (Wv + 60), y: rnd() * H, l: 10 + rnd() * 14, v: 520 + rnd() * 380 })) : null;
+  S.flash = { t: -9, next: 6 + rnd() * 6 };
   S.pan = S.pan || 0; S.panT = S.panT || 0;
   S.sig = sig; S.meSig = meSig; S.ready = true;
 }
@@ -1406,6 +1820,7 @@ function draw(g, now, dt, o) {
   const off = Math.round((S.pan >= 0 ? base + S.pan * (Wv - W - base) : base + S.pan * base) * 2) / 2;
   S.off = off;
   g.save(); g.translate(-off, 0);
+  if (S.BG) { g.drawImage(S.BG, 0, 0, Wv, S.H); backFx(g, now, dt, rm, off, W); }
   g.drawImage(S.L0, 0, 0, Wv, S.H);
   // everything that moves, far to near
   const items = [];
@@ -1445,11 +1860,20 @@ function draw(g, now, dt, o) {
   const bp = cam.p(...S.blencong), bs = cam.scale(...S.blencong);
   glowAt(g, bp, bs * (1.1 + .15 * fl + gb * .8), (S.dark ? .45 : .2) + .15 * fl + gb * .4);
   for (const l of S.lamps) { const p = cam.p(...l), s = cam.scale(...l); glowAt(g, p, s * .55, (S.dark ? .3 : .12) * (.8 + .4 * (rm ? .5 : Math.sin(now * 5 + l[0]) * .5 + .5))); }
-  if (!rm) for (const m of S.motes) { // dust drifting up through the lamplight
+  frontFx(g, now, rm);
+  const mk = S.fx.motes === 'fire' && !S.dark ? 'dust' : S.fx.motes;
+  if (!rm && mk === 'dust') for (const m of S.motes) { // dust drifting up through the lamplight
     m.y -= m.v * dt; if (m.y < S.H * .1) { m.y = S.H * .92; m.x = Math.random() * Wv; }
     const x = m.x + Math.sin(now * .4 + m.ph) * 10;
     glowAt(g, [x, m.y], m.r * 4, (S.dark ? .5 : .35) * (.6 + .4 * Math.sin(now * 2 + m.ph)));
   }
+  if (!rm && mk === 'fire') { const sp = S.glow; S.glow = S.glowF; // fireflies wander over the yard and blink
+    for (const m of S.motes) {
+      m.x += Math.cos(now * .5 + m.ph * 3) * 14 * dt; m.y += Math.sin(now * .7 + m.ph * 2) * 9 * dt;
+      if (m.y < S.H * .3) m.y = S.H * .9; if (m.y > S.H) m.y = S.H * .35;
+      glowAt(g, [m.x, m.y], m.r * 3.2, Math.max(0, Math.sin(now * 1.3 + m.ph * 4)) ** 2 * .9);
+    }
+    S.glow = sp; }
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   // name tag above the player's own seat
   if (o.label && o.bright > .7) {
@@ -1463,12 +1887,67 @@ function draw(g, now, dt, o) {
   if (o.bright < .999) { g.globalAlpha = 1 - o.bright; g.fillStyle = o.bg; g.fillRect(0, 0, W, S.H); g.globalAlpha = 1; }
   // a soft scrim under the title, score and notation at the top of the stage
   const bgs = o.bg || '#0e0705', m = bgs[0] === '#' ? [1, 3, 5].map(i => parseInt(bgs.slice(i, i + 2), 16)) : (bgs.match(/\d+(\.\d+)?/g) || [14, 7, 5]), rgb = m.slice(0, 3).join(','), sh = Math.min(190, S.H * (S.H < 360 ? .55 : .36));
-  const sg = g.createLinearGradient(0, 0, 0, sh); sg.addColorStop(0, `rgba(${rgb},.82)`); sg.addColorStop(.55, `rgba(${rgb},.45)`); sg.addColorStop(1, `rgba(${rgb},0)`);
+  const sg = g.createLinearGradient(0, 0, 0, sh); sg.addColorStop(0, `rgba(${rgb},.62)`); sg.addColorStop(.55, `rgba(${rgb},.26)`); sg.addColorStop(1, `rgba(${rgb},0)`);
   g.fillStyle = sg; g.fillRect(0, 0, W, sh);
   return true;
 }
+/* the moving parts of each variant: behind the hall (seen only through its openings) and in front of it */
+function backFx(g, now, dt, rm, off, W) {
+  const F = S.fx, H = S.H, dark = S.dark;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [x, y, r, ph] of F.stars) { if (x < off - 4 || x > off + W + 4) continue; const a = rm ? .35 : .2 + .45 * Math.max(0, Math.sin(now * 1.6 + ph * 3)); g.fillStyle = `rgba(255,248,225,${a.toFixed(2)})`; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  const gc = dark ? '255,240,200' : '255,252,235';
+  for (const [x, y, w, ph] of F.glints) { const a = rm ? .25 : Math.max(0, Math.sin(now * 2.4 + ph * 5)) * (dark ? .55 : .7); if (a > .02) { g.fillStyle = `rgba(${gc},${a.toFixed(2)})`; g.fillRect(x - w / 2, y, w, 1.4); } }
+  for (const [x, y, r] of F.boats) glowAt(g, [x, y], r * (1 + (rm ? 0 : .12 * Math.sin(now * 3 + x))), .55);
+  g.restore(); g.globalAlpha = 1;
+  if (S.rain) {
+    if (!rm) for (const d of S.rain) { d.y += d.v * dt; d.x -= d.v * dt * .14; if (d.y > H) { d.y = -d.l; d.x = off + Math.random() * (W + 80); } }
+    g.strokeStyle = dark ? 'rgba(190,210,240,.5)' : 'rgba(255,255,255,.6)'; g.lineWidth = 1.2; g.beginPath();
+    for (const d of S.rain) { g.moveTo(d.x, d.y); g.lineTo(d.x - d.l * .14, d.y + d.l); } g.stroke();
+    if (dark && !rm) { // now and then lightning lights up the sky behind the canopy
+      if (now > S.flash.next) { S.flash.t = now; S.flash.next = now + 9 + Math.random() * 12; }
+      const s = now - S.flash.t, a = s < 0 || s > .9 ? 0 : (.55 * Math.exp(-s * 7) + .35 * Math.exp(-Math.abs(s - .22) * 18));
+      if (a > .01) { g.fillStyle = `rgba(200,215,255,${a.toFixed(3)})`; g.fillRect(off, 0, W, H); }
+    }
+  }
+}
+function frontFx(g, now, rm) {
+  const F = S.fx, cam = S.cam;
+  for (const t of F.torches) { const p = cam.p(...t), s = cam.scale(...t), f = rm ? .5 : .5 + .3 * Math.sin(now * 9 + t[0]) * Math.sin(now * 4.3 + t[2]) + .2 * Math.sin(now * 15 + t[0]); glowAt(g, p, s * (.55 + .12 * f), (S.dark ? .55 : .25) + .2 * f); }
+  for (const b of F.bulbs) { const p = cam.p(...b), s = cam.scale(...b); glowAt(g, p, Math.max(3, s * .22), (S.dark ? .45 : .18) * (rm ? 1 : .85 + .15 * Math.sin(now * 2 + b[0] * 3 + b[2]))); }
+}
+
+/* a still picture of a variant for the stage cards; the live stage is left exactly as it was */
+function preview(o) {
+  const keep = { ...S }, keepP = P, w = o.w, h = o.h, k = o.k || 1;
+  try {
+    palette(o.dark ? 'dark' : 'light');
+    const Wv = Math.round(Math.max(w * 1.06, h * 2.05)), fov = clamp(2 * Math.atan(.32 * Wv / h), 1.15, 2.0);
+    const cam = camera([4.6, 3.3, 11.5], [-.6, 1.25, -1.2], fov, Wv, h, h * .37);
+    Object.assign(S, { cam, W: w, H: h, Wv, dpr: k, dark: !!o.dark, scene: SCN[o.scene] ? o.scene : 'wayang' });
+    S.vw = w; S.base = clamp(cam.p(ME_AT[0] - .3, 1, ME_AT[1] - 3)[0] - w / 2, 0, Math.max(0, Wv - w));
+    const L0 = newCv(Wv * k, h * k), g = L0.getContext('2d'); g.scale(k, k);
+    const BG = SCN[S.scene].open ? newCv(Wv * k, h * k) : null, bg = BG && BG.getContext('2d'); if (bg) bg.scale(k, k);
+    Q = []; Q1 = []; SH = []; LIGHTS = []; QT = 0;
+    paintHall(g, Wv, h, cam, bg);
+    S.L1 = newCv(Wv * k, h * k); paintMe(o.meKind || 'saron', o.mat || ['#6e4214', '#c99549', '#f6dc9c']);
+    for (const sd of S.seats) arms(g, sd);
+    const out = newCv(w * k, h * k), c = out.getContext('2d'); c.scale(k, k); c.translate(-S.base, 0);
+    if (BG) c.drawImage(BG, 0, 0, Wv, h);
+    c.drawImage(L0, 0, 0, Wv, h); c.drawImage(S.L1, 0, 0, Wv, h);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    S.glow = keep.glow || S.glow;
+    if (S.glow) { for (const t of S.fx.torches) { const p = cam.p(...t), s = cam.scale(...t); glowAt(c, p, s * .6, S.dark ? .6 : .25); } for (const b of S.fx.bulbs) { const p = cam.p(...b), s = cam.scale(...b); glowAt(c, p, Math.max(3, s * .22), S.dark ? .45 : .18); } }
+    c.restore();
+    if (SCN[S.scene].rain) { srand(2); c.strokeStyle = S.dark ? 'rgba(190,210,240,.45)' : 'rgba(255,255,255,.6)'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i < Wv / 4; i++) { const x = rnd() * Wv, y = rnd() * h, l = 6 + rnd() * 8; c.moveTo(x, y); c.lineTo(x - l * .14, y + l); } c.stroke(); }
+    return out;
+  } finally {
+    for (const key of Object.keys(S)) if (!(key in keep)) delete S[key];
+    Object.assign(S, keep); P = keepP; Q = []; Q1 = []; SH = []; LIGHTS = []; QT = 0;
+  }
+}
 function pointer(fx) { S.panT = clamp(fx, -1, 1) * .85; }
-return { build, hit, draw, pointer, get ready() { return S.ready; }, get sig() { return S.sig; }, _S: S };
+return { build, hit, draw, pointer, preview, scenes: SCN_IDS, get ready() { return S.ready; }, get sig() { return S.sig; }, _S: S };
 
 })();
 </script>
@@ -2437,276 +2916,28 @@ function resize(){
 }
 function readCols(){
   const p=$('#probe'),get=k=>{p.style.color=`var(${k})`;return getComputedStyle(p).color};
-  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut'),bg:get('--bg'),deck:get('--deck')}; oBuild();
+  COL={ink:get('--ink'),gold:get('--gold'),goldL:get('--goldL'),hot:get('--hot'),mut:get('--mut'),bg:get('--bg'),deck:get('--deck')}; oBuild(); setTimeout(()=>stgShow(),0);
 }
-/* ---------- orchestra stage: a whole gamelan ensemble in a pendopo that plays along ----------
+/* ---------- the stage behind the bars: an all-night wayang performance (module WY) in one of its variants ----------
    Every accompaniment part, colotomic gong, kendang stroke and the player's own strikes push a visual event;
-   the matching nayaga swings a mallet onto the bar or kettle that sounded. Static parts are cached per row. */
-const OIT=[ // id, row (0 back, 1 middle, 2 front), x in units from the centre, kind, elements, width in units, priority, MIDI range
- ['kethuk',0,-7,'ket',2,1.3,3,[60,90]],['kenong',0,-4.6,'kenong',5,3,1,[64,86]],['siter',0,-1.9,'siter',9,1.9,3,[55,90]],['suling',0,.5,'suling',1,0,3],['kempul',0,3.1,'kempul',3,2.3,1,[40,62]],['gong',0,5.9,'gong',1,2.5,0],
- ['bonang',1,-5.6,'bonang',14,4,0,[58,86]],['rebab',1,-2.6,'rebab',1,0,2],['kendang',1,-.5,'kendang',2,1.8,1],['gender',1,1.9,'gender',10,2.7,1,[45,84]],['slenthem',1,4.4,'gender',7,2.2,2,[43,64]],['gambang',1,6.8,'gambang',12,2.6,2,[55,96]],
- ['demung',2,-6.1,'saron',6,2.3,1,[48,67]],['saron',2,-3.45,'saron',7,2.3,0,[60,84]],['me',2,0,'me',7,3.3,0],['saron2',2,3.45,'saron',7,2.3,2,[60,84]],['peking',2,6.1,'saron',7,2.1,1,[72,96]]
-];
-const OMOB={kenong:-3.3,kempul:.9,gong:3.5,bonang:-3,kendang:.25,gender:3.05,saron:-3.45,me:0,peking:3.45}; // narrow screens: fewer, larger players
+   the matching nayaga swings a mallet onto the bar or kettle that sounded. */
 const OVIS={saron:'saron',demung:'demung',peking:'peking',gender:'gender',bonang:'bonang',gambang:'gambang',slenthem:'slenthem',kenong:'kenong',kempul:'kempul',gong:'gong',kethuk:'kethuk',kempyang:'kethuk',kendang:'kendang',siter:'siter',rebab:'rebab',suling:'suling',gangsa:'saron2',reyong:'bonang',jegog:'slenthem',angklung:'peking',kacapi:'siter',kolintang:'gambang',talempong:'bonang',sasando:'siter'};
 /* how the player's own ricikan is drawn in the spotlight */
 const MEK={saron:'saron',demung:'saron',peking:'saron',gangsa:'saron',kantilan:'saron',slenthem:'gender',gender:'gender',genderp:'gender',bonang:'bonang',bonangp:'bonang',reyong:'bonang',talempong:'bonang',kenong:'kenong',kempul:'kempul',gambang:'gambang',kolintang:'gambang',rindik:'bambu',calung:'bambu',jegog:'bambu',angklung:'angklung',siter:'siter',kacapi:'siter',sasando:'sasando',rebab:'rebab',suling:'suling'};
 const MATC={perunggu:['#6e4214','#c99549','#f6dc9c'],pencon:['#6e4214','#c99549','#f6dc9c'],kayu:['#4a2410','#a5652f','#dea56a'],bambu:['#4f4c12','#b2a852','#ece6a6'],dawai:['#3a1e0f','#8d5229','#c98a55']};
-const ORC={u:0,list:[],it:{},stat:null};
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-function oLayout(){
-  ORC.list=[];ORC.it={};
-  if(!W||!H) return;
-  const narrow=W<560, u=Math.max(14,narrow?Math.min(W/10.2,H/6.2):Math.min(W/17.2,H/7)); ORC.u=u;
-  const cx=W/2, ys=[H*.43,H*.665,H*.905], ks=[.72,.86,1], maxP=W<900?2:3;
-  for(const row0 of OIT){
-    const [id,row,xu0,kind0,n0,wu,pr,r]=row0, xu=narrow?OMOB[id]:xu0;
-    if(narrow?xu==null:pr>maxP) continue;
-    const k=ks[row]*u, kind=id==='me'?(MEK[st.ric]||'saron'):kind0;
-    const n=id==='me'?({bonang:10,kenong:5,kempul:3,siter:9,sasando:8,angklung:5,rebab:1,suling:1,gambang:9,bambu:8}[kind]||7):n0;
-    const w=id==='me'?(kind==='rebab'||kind==='suling'||kind==='sasando'?1.6:kind==='angklung'?3:3.3)*k:wu*k;
-    const it={id,kind,row,k,x:cx+xu*u,top:ys[row],w,n,r,el:[],t:-9,hands:[],mat:id==='me'?MATC[RIC[st.ric].mat]:null};
-    oElems(it); oFigure(it);
-    ORC.list.push(it); ORC.it[id]=it;
-  }
-}
-function oElems(it){
-  const {x,top,w,n,k}=it, d=.42*k;
-  const row=(cnt,y,r,off)=>{for(let i=0;i<cnt;i++)it.el.push({x:x-w/2+(i+.5)*w/cnt+(off||0),y,r,t:-9})};
-  switch(it.kind){
-    case 'saron':case 'gender':case 'gambang':case 'bambu':
-      for(let i=0;i<n;i++){const bw=w/n;it.el.push({x:x-w/2+(i+.5)*bw,y:top-d/2,bw:bw*.8,bh:d*(1-.3*i/n),t:-9})} break;
-    case 'bonang': {const h=Math.ceil(n/2),r=Math.min(.23*k,w/h*.4);row(h,top-.38*k,r,0);row(n-h,top-.09*k,r,0);break}
-    case 'kenong': row(n,top-.22*k,Math.min(.36*k,w/n*.42)); break;
-    case 'ket': row(n,top-.16*k,.22*k); break;
-    case 'kempul': row(n,top-1.15*k,.36*k); break;
-    case 'gong': it.el.push({x,y:top-1.45*k,r:.88*k,t:-9}); break;
-    case 'kendang': it.el.push({x:x-.25*w,y:top-.3*k,r:.34*k,t:-9},{x:x+.32*w,y:top-.22*k,r:.22*k,t:-9}); break;
-    case 'siter': for(let i=0;i<n;i++)it.el.push({x:x-w*.4+i*w*.8/(n-1),y:top-.2*k,str:true,t:-9}); break;
-    case 'sasando': for(let i=0;i<n;i++)it.el.push({x:x-.18*k+i*.36*k/(n-1),y:top-.8*k,str:true,t:-9}); break;
-    case 'angklung': row(n,top-.55*k,.18*k); break;
-    case 'rebab': it.el.push({x:x+.05*k,y:top-.25*k,r:.2*k,t:-9}); break;
-    case 'suling': it.el.push({x:x+.42*k,y:top-.58*k,r:.12*k,t:-9}); break;
-  }
-}
-function oFigure(it){
-  const k=it.k, hang=it.kind==='gong'||it.kind==='kempul';
-  const fx=hang?it.x-it.w*.62:it.kind==='rebab'?it.x-.05*k:it.x;
-  const sy=hang?it.top-.55*k:it.top-.62*k;
-  it.fig={x:fx,sy,hy:sy-.48*k,hr:.2*k};
-  const mal=!['kendang','rebab','suling','siter','sasando','angklung'].includes(it.kind);
-  for(const side of [-1,1]){
-    const rx=fx+side*.36*k, ry=hang?it.top-.75*k:it.kind==='kendang'?it.top-.45*k:it.top-.3*k;
-    it.hands.push({side,x:rx,y:ry,rx,ry,tx:rx,ty:ry,th:-9,mal});
-  }
-}
-function oSprite(x0,y0,w,h,fn){
-  const cv0=document.createElement('canvas'); cv0.width=Math.max(1,Math.ceil(w*dpr)); cv0.height=Math.max(1,Math.ceil(h*dpr));
-  const c=cv0.getContext('2d'); c.setTransform(dpr,0,0,dpr,-x0*dpr,-y0*dpr); fn(c); return {cv:cv0,x0,y0,w,h};
-}
-const oBlit=(sp)=>g.drawImage(sp.cv,sp.x0,sp.y0,sp.w,sp.h);
-/* everything that does not move goes into one cached layer; the rows are far enough apart that the
-   mallet arms drawn on top never cross an instrument of a row in front */
-function oPaintStatic(){
-  const u=ORC.u;
-  ORC.stat=oSprite(0,0,W,H,c=>{
-  { // pendopo: tiled floor, a woven mat under the players, two pillars
-    c.save(); c.strokeStyle=COL.gold; c.globalAlpha=.35; c.lineWidth=1;
-    const fy=H*.47; c.beginPath(); c.moveTo(0,fy); c.lineTo(W,fy); c.stroke();
-    c.globalAlpha=.18; for(let i=-12;i<=12;i++){c.beginPath();c.moveTo(W/2+i*u*.9,fy);c.lineTo(W/2+i*u*2.6,H);c.stroke()}
-    c.globalAlpha=.25; c.fillStyle=COL.gold; c.beginPath(); c.moveTo(W/2-8.2*u,fy+.25*u); c.lineTo(W/2+8.2*u,fy+.25*u); c.lineTo(W/2+10*u,H); c.lineTo(W/2-10*u,H); c.closePath(); c.fill();
-    c.globalAlpha=.6; for(const s of [-1,1]){const px=W/2+s*Math.min(W/2-.4*u,9*u);c.fillRect(px-.22*u,0,.44*u,H);c.fillRect(px-.4*u,fy-.2*u,.8*u,.35*u)}
-    c.restore();
-  }
-  for(let row=0;row<3;row++) for(const it of ORC.list) if(it.row===row&&it.id!=='me'){oDrawFig(c,it);oDrawInst(c,it,null)}
-  });
-}
-function oGrad(c,y0,y1,cols){const gr=c.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,cols?cols[2]:COL.goldL);gr.addColorStop(.45,cols?cols[1]:COL.gold);gr.addColorStop(1,cols?cols[0]:'rgba(40,20,5,.9)');return gr}
-function oDrawFig(c,it){
-  const f=it.fig, k=it.k;
-  c.save(); c.fillStyle=COL.gold; c.globalAlpha=.78;
-  // torso (beskap) and head with blangkon
-  c.beginPath(); c.moveTo(f.x-.44*k,f.sy+.9*k); c.lineTo(f.x-.4*k,f.sy+.05*k); c.quadraticCurveTo(f.x,f.sy-.12*k,f.x+.4*k,f.sy+.05*k); c.lineTo(f.x+.44*k,f.sy+.9*k); c.closePath(); c.fill();
-  c.fillRect(f.x-.07*k,f.hy+f.hr*.6,.14*k,f.sy-f.hy); c.beginPath(); c.arc(f.x,f.hy,f.hr,0,7); c.fill();
-  c.globalAlpha=1; c.fillStyle='rgba(40,20,5,.55)'; c.beginPath(); c.arc(f.x,f.hy-f.hr*.12,f.hr*1.04,Math.PI*1.02,Math.PI*1.98); c.fill();
-  c.restore();
-}
-function oDrawInst(c,it,cols){
-  const {x,top,w,k}=it, d=.42*k, gold=cols?cols[1]:COL.gold, dark=cols?cols[0]:'rgba(40,20,5,.8)', light=cols?cols[2]:COL.goldL;
-  c.save(); c.lineJoin='round';
-  const box=(x0,x1,y0,h,flare)=>{c.fillStyle=oGrad(c,y0,y0+h,cols);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.lineTo(x1-flare,y0+h);c.lineTo(x0+flare,y0+h);c.closePath();c.fill();c.strokeStyle=dark;c.lineWidth=Math.max(1,.04*k);c.stroke()};
-  switch(it.kind){
-    case 'saron': case 'bambu': case 'gambang': {
-      const boat=it.kind==='gambang';
-      box(x-w/2,x+w/2,top,.62*k,boat?.3*k:.12*k);
-      if(boat){c.fillStyle=gold;c.beginPath();c.moveTo(x-w/2,top);c.quadraticCurveTo(x-w/2-.25*k,top-.5*k,x-w/2+.05*k,top-.62*k);c.lineTo(x-w/2+.12*k,top);c.fill();c.beginPath();c.moveTo(x+w/2,top);c.quadraticCurveTo(x+w/2+.25*k,top-.5*k,x+w/2-.05*k,top-.62*k);c.lineTo(x+w/2-.12*k,top);c.fill()}
-      c.fillStyle=dark; c.fillRect(x-w/2,top-d,w,d);
-      for(const e of it.el){
-        c.fillStyle=oGrad(c,e.y-e.bh/2,e.y+e.bh/2,cols);
-        if(it.kind==='bambu'){c.beginPath();c.ellipse(e.x,e.y,e.bw/2,e.bh/2,0,0,7);c.fill()}
-        else{c.beginPath();c.roundRect?c.roundRect(e.x-e.bw/2,e.y-e.bh/2,e.bw,e.bh,e.bw*.2):c.rect(e.x-e.bw/2,e.y-e.bh/2,e.bw,e.bh);c.fill()}
-      }
-      break}
-    case 'gender': {
-      c.fillStyle=gold; c.fillRect(x-w/2-.08*k,top-d*1.2,.12*k,d*1.2+.7*k); c.fillRect(x+w/2-.04*k,top-d*1.2,.12*k,d*1.2+.7*k);
-      box(x-w/2,x+w/2,top+.18*k,.5*k,.06*k);
-      c.strokeStyle=gold; c.lineWidth=Math.max(1,.05*k);
-      for(const e of it.el){c.beginPath();c.moveTo(e.x,e.y);c.lineTo(e.x,top+.18*k+(1-e.bh/d)*.3*k);c.stroke()}
-      for(const e of it.el){c.fillStyle=oGrad(c,e.y-e.bh/3,e.y+e.bh/3,cols);c.fillRect(e.x-e.bw/2,e.y-e.bh/3,e.bw,e.bh*.66)}
-      break}
-    case 'bonang': case 'kenong': case 'ket': {
-      box(x-w/2,x+w/2,top,.55*k,.1*k);
-      c.strokeStyle=dark; c.lineWidth=Math.max(1,.04*k); c.beginPath(); c.moveTo(x-w/2,top-.24*k); c.lineTo(x+w/2,top-.24*k); c.stroke();
-      for(const e of it.el){
-        c.fillStyle=oGrad(c,e.y-e.r,e.y+e.r*.6,cols); c.beginPath(); c.ellipse(e.x,e.y,e.r,e.r*.62,0,0,7); c.fill();
-        c.fillStyle=light; c.beginPath(); c.ellipse(e.x,e.y-e.r*.2,e.r*.3,e.r*.2,0,0,7); c.fill();
-      }
-      break}
-    case 'kempul': case 'gong': { // the frame (gayor); the gongs themselves swing, so they are drawn every frame
-      const hgt=it.kind==='gong'?2.6*k:1.9*k, ty=top-hgt;
-      c.fillStyle=gold; c.fillRect(x-w/2,ty,.14*k,hgt); c.fillRect(x+w/2-.14*k,ty,.14*k,hgt);
-      c.fillRect(x-w/2-.2*k,ty-.05*k,w+.4*k,.18*k);
-      c.strokeStyle=gold; c.lineWidth=.08*k;
-      for(const s of [-1,1]){c.beginPath();c.arc(x+s*(w/2+.32*k),ty-.12*k,.16*k,0,Math.PI*1.6);c.stroke()}
-      c.fillRect(x-w/2-.25*k,top-.08*k,w+.5*k,.16*k);
-      c.lineWidth=Math.max(1,.03*k);
-      for(const e of it.el){c.beginPath();c.moveTo(e.x-e.r*.4,ty+.13*k);c.lineTo(e.x-e.r*.2,e.y-e.r*.95);c.moveTo(e.x+e.r*.4,ty+.13*k);c.lineTo(e.x+e.r*.2,e.y-e.r*.95);c.stroke()}
-      break}
-    case 'kendang': {
-      const drum=(e,len)=>{c.fillStyle=oGrad(c,e.y-e.r,e.y+e.r,cols);c.beginPath();c.moveTo(e.x-len,e.y-e.r*.8);c.quadraticCurveTo(e.x,e.y-e.r*1.25,e.x+len,e.y-e.r*.8);c.lineTo(e.x+len,e.y+e.r*.8);c.quadraticCurveTo(e.x,e.y+e.r*1.25,e.x-len,e.y+e.r*.8);c.closePath();c.fill();
-        c.fillStyle=light;for(const s of [-1,1]){c.beginPath();c.ellipse(e.x+s*len,e.y,e.r*.22,e.r*.8,0,0,7);c.fill()}};
-      c.fillStyle=gold; c.fillRect(it.el[0].x-.5*k,top+.05*k,1*k,.12*k);
-      drum(it.el[0],.62*k); drum(it.el[1],.36*k);
-      break}
-    case 'siter': {
-      c.fillStyle=oGrad(c,top-.45*k,top+.35*k,cols); c.beginPath(); c.moveTo(x-w/2,top+.3*k); c.lineTo(x+w/2,top+.3*k); c.lineTo(x+w/2-.2*k,top-.45*k); c.lineTo(x-w/2+.3*k,top-.4*k); c.closePath(); c.fill();
-      c.strokeStyle=light; c.lineWidth=Math.max(.6,.02*k); for(const e of it.el){c.beginPath();c.moveTo(e.x-.08*k,top-.38*k);c.lineTo(e.x+.08*k,top+.25*k);c.stroke()}
-      break}
-    case 'sasando': {
-      c.fillStyle=oGrad(c,top-1.6*k,top,cols); c.beginPath(); c.moveTo(x,top-.2*k); c.bezierCurveTo(x-1*k,top-.5*k,x-.9*k,top-1.7*k,x,top-1.5*k); c.bezierCurveTo(x+.9*k,top-1.7*k,x+1*k,top-.5*k,x,top-.2*k); c.fill();
-      c.fillStyle=gold; c.fillRect(x-.2*k,top-1.45*k,.4*k,1.5*k);
-      c.strokeStyle=light; c.lineWidth=Math.max(.6,.02*k); for(const e of it.el){c.beginPath();c.moveTo(e.x,top-1.4*k);c.lineTo(e.x,top);c.stroke()}
-      break}
-    case 'angklung': {
-      c.fillStyle=gold; c.fillRect(x-w/2,top-1.3*k,w,.08*k); c.fillRect(x-w/2,top-.05*k,w,.12*k);
-      for(const e of it.el){c.fillStyle=oGrad(c,top-1.2*k,top,cols);c.fillRect(e.x-e.r*.9,top-1.15*k,e.r*.6,1.1*k);c.fillRect(e.x+e.r*.25,top-.85*k,e.r*.6,.8*k);c.fillRect(e.x-e.r*1.1,top-.2*k,e.r*2.2,.12*k)}
-      break}
-    case 'rebab': {
-      c.strokeStyle=gold; c.lineWidth=.07*k; c.beginPath(); c.moveTo(x,top+.25*k); c.lineTo(x,top-1.75*k); c.stroke();
-      c.fillStyle=oGrad(c,top-.5*k,top+.1*k,cols); c.beginPath(); c.moveTo(x,top+.05*k); c.bezierCurveTo(x-.45*k,top-.05*k,x-.35*k,top-.55*k,x,top-.4*k); c.bezierCurveTo(x+.35*k,top-.55*k,x+.45*k,top-.05*k,x,top+.05*k); c.fill();
-      c.fillStyle=light; c.beginPath(); c.arc(x,top-1.7*k,.07*k,0,7); c.fill();
-      break}
-    case 'suling': {
-      c.strokeStyle=gold; c.lineWidth=.09*k; c.lineCap='round'; c.beginPath(); c.moveTo(x-.05*k,it.fig.hy+.15*k); c.lineTo(x+.5*k,top-.45*k); c.stroke();
-      break}
-  }
-  c.restore();
-}
-function oHit(v){
-  if(st.stage==='wayang'){WY.hit(v.i==='me'?'me':OVIS[v.i],v,v.s!=null?(v.s-S_MIN)/(S_TOP-S_MIN):null);return}
-  const id=v.i==='me'?'me':OVIS[v.i], it=ORC.it[id]; if(!it) return;
-  const now=performance.now()/1000; it.t=now;
-  let ei=0;
-  if(it.el.length>1){
-    if(id==='me'&&v.s!=null) ei=Math.round((v.s-S_MIN)/(S_TOP-S_MIN)*(it.el.length-1));
-    else if(v.f&&it.r){const m=69+12*Math.log2(v.f/440);ei=Math.round((m-it.r[0])/(it.r[1]-it.r[0])*(it.el.length-1))}
-    else if(it.kind==='ket') ei=v.i==='kempyang'?1:0;
-    else if(v.y) ei=v.y==='dhah'||v.y==='tung'?0:1;
-    else ei=(it.ei=((it.ei||0)+1)%it.el.length);
-    ei=Math.max(0,Math.min(it.el.length-1,ei));
-  }
-  const e=it.el[ei]; if(!e) return; e.t=now;
-  const [L,R]=it.hands; let h;
-  if(it.kind==='kendang') h=ei===0?L:R;
-  else if(it.kind==='saron'||it.kind==='bambu'){h=R;if(it.prev&&it.prev!==e){L.tx=it.prev.x;L.ty=it.prev.y;L.th=now-.25}}
-  else {h=Math.abs(L.x-e.x)<Math.abs(R.x-e.x)?L:R; const o=h===L?R:L; if(now-h.th<.09&&now-o.th>.09)h=o}
-  it.prev=e;
-  if(it.kind==='rebab'){R.th=now;R.dir=-(R.dir||1);return}
-  if(it.kind==='suling'){L.th=R.th=now;return}
-  h.tx=e.x; h.ty=e.y-(e.r?e.r*.5:e.bh?e.bh*.3:0); h.th=now;
-}
-function oArm(it,h,now,dt){
-  const k=it.k, f=it.fig, since=now-h.th, back=since>.9;
-  const tx=back?h.rx:h.tx, ty=back?h.ry:h.ty;
-  const a=Math.min(1,dt*(back?4:38)); h.x+=(tx-h.x)*a;
-  const lift=(it.kind==='kendang'?.16:it.kind==='gong'?.45:.3)*k, dip=Math.exp(-Math.max(0,since)*9);
-  let hx=h.x, hy=back?h.y+(ty-h.y)*a:ty-lift*(1-dip);
-  if(it.kind==='rebab'&&h.side>0){const s=Math.min(1,since/.6),dir=h.dir||1;hx=it.x+(dir>0?-.7+1.4*s:.7-1.4*s)*k*(since<.9?1:0);hy=it.top-.25*k}
-  if(it.kind==='rebab'&&h.side<0){hx=it.x-.02*k;hy=it.top-1.25*k}
-  if(it.kind==='suling'){hx=it.x+(h.side<0?.12:.3)*k+(since<.4?Math.sin(now*40)*.02*k:0);hy=it.top-(h.side<0?.82:.62)*k}
-  if(it.kind==='angklung'&&since<.5) hx+=Math.sin(now*70)*.05*k;
-  h.y=hy;
-  const sx=f.x+h.side*.38*k, sy=f.sy+.1*k, ex=(sx+hx)/2+h.side*.22*k, ey=(sy+hy)/2+.12*k;
-  g.lineWidth=.13*k; g.beginPath(); g.moveTo(sx,sy); g.quadraticCurveTo(ex,ey,hx,hy-(h.mal?.28*k:0)); g.stroke();
-  if(it.kind==='rebab'&&h.side>0){g.lineWidth=Math.max(1,.03*k);g.beginPath();g.moveTo(hx-.75*k,hy+.02*k);g.lineTo(hx+.75*k,hy-.02*k);g.stroke()}
-  if(h.mal){g.lineWidth=Math.max(1,.04*k);g.beginPath();g.moveTo(hx+h.side*.06*k,hy-.3*k);g.lineTo(hx,hy);g.stroke();g.beginPath();g.ellipse(hx,hy,(it.kind==='gong'?.11:.06)*k,(it.kind==='gong'?.11:.045)*k,0,0,7);g.fill()}
-}
-function oGlow(e,now,k,big){
-  const s=now-e.t, life=big?2.2:.55; if(s<0||s>life) return;
-  const a=Math.exp(-s*(big?1.6:6)), r=(e.r||Math.max(e.bw,e.bh)*.7||.2*k)*(1.6+s*(big?1.2:2)), ga=g.globalAlpha;
-  g.globalAlpha=ga*a*.9; g.drawImage(ORC.glow.cv,e.x-r,e.y-r,r*2,r*2); g.globalAlpha=ga;
-  if(e.str){g.strokeStyle='rgba(255,240,200,'+a+')';g.lineWidth=2;g.beginPath();g.moveTo(e.x-.08*k+Math.sin(s*80)*2*a,e.y-.2*k);g.lineTo(e.x+.08*k,e.y+.4*k);g.stroke()}
-}
-function oGongPaint(c,e){
-  const gr=c.createRadialGradient(e.x-e.r*.3,e.y-e.r*.35,e.r*.1,e.x,e.y,e.r); gr.addColorStop(0,COL.goldL); gr.addColorStop(.6,COL.gold); gr.addColorStop(1,'rgba(40,20,5,.9)');
-  c.fillStyle=gr; c.beginPath(); c.arc(e.x,e.y,e.r,0,7); c.fill();
-  c.strokeStyle='rgba(40,20,5,.5)'; c.lineWidth=e.r*.05; c.beginPath(); c.arc(e.x,e.y,e.r*.78,0,7); c.stroke();
-  const bg=c.createRadialGradient(e.x-e.r*.08,e.y-e.r*.1,e.r*.02,e.x,e.y,e.r*.26); bg.addColorStop(0,'#fff3c8'); bg.addColorStop(.5,COL.goldL); bg.addColorStop(1,COL.gold);
-  c.fillStyle=bg; c.beginPath(); c.arc(e.x,e.y,e.r*.26,0,7); c.fill();
-}
-function oGong(it,e,now,alpha){
-  const k=it.k, s=now-e.t, sw=RMQ.matches?0:.07*Math.sin(s*7)*Math.exp(-Math.max(0,s)*1.4)*(s>=0&&s<4?1:0);
-  g.save(); g.globalAlpha=alpha;
-  if(sw){g.translate(e.x,e.y-e.r*.95); g.rotate(sw); g.translate(-e.x,-(e.y-e.r*.95))}
-  if(e.spr) oBlit(e.spr);
-  g.restore();
-  if(s>=0&&s<2.4){const a=Math.exp(-s*1.3);g.save();g.globalAlpha=alpha*a;g.strokeStyle=COL.goldL;g.lineWidth=2;for(let i=0;i<3;i++){const rr2=e.r*(1+((s*.9+i*.33)%1)*1.3);g.globalAlpha=alpha*a*(1-((s*.9+i*.33)%1));g.beginPath();g.arc(e.x,e.y,rr2,0,7);g.stroke()}g.restore()}
-}
-function oDraw(now,A){
-  if(!ORC.list.length||!ORC.stat) return;
-  g.globalAlpha=A; oBlit(ORC.stat);
-  const dt=Math.min(.05,Math.max(0,now-(ORC.lt||now))); ORC.lt=now;
-  for(let row=0;row<3;row++){
-    for(const it of ORC.list){
-      if(it.row!==row) continue;
-      const me=it.id==='me';
-      if(me){ // the player's own ricikan, in its real colours under a spotlight
-        g.globalAlpha=Math.min(1,A+.22); if(it.spr) oBlit(it.spr);
-      }
-      if(it.kind==='gong'||it.kind==='kempul'){for(const e of it.el)oGong(it,e,now,Math.min(1,A*1.25))}
-      g.globalAlpha=Math.min(1,me?A+.25:A*1.15); g.strokeStyle=g.fillStyle=me?it.mat[1]:COL.gold; g.lineCap='round';
-      for(const h of it.hands) oArm(it,h,now,dt);
-      g.globalAlpha=Math.min(1,A*2.4+.1);
-      for(const e of it.el) oGlow(e,now,it.k,it.kind==='gong');
-      if(me&&A>.15){g.globalAlpha=Math.min(1,A+.3);g.fillStyle=COL.ink;g.font=`700 ${Math.round(Math.max(11,Math.min(14,it.k*.32)))}px Grandstander,sans-serif`;g.textAlign='center';g.textBaseline='bottom';g.fillText('Kamu · '+RIC[st.ric].n,it.fig.x,it.fig.hy-it.fig.hr-4)}
-    }
-  }
-  g.globalAlpha=1; g.lineCap='butt';
-}
-/* the wayang stage (module WY): painted once per size and theme, the player's seat again when the ricikan changes */
-let wyT=0,wyL=0;
+const STAGES=['wayang','desa','keraton','pesisir','hujan'];
+function oHit(v){WY.hit(v.i==='me'?'me':OVIS[v.i],v,v.s!=null?(v.s-S_MIN)/(S_TOP-S_MIN):null)}
 const isDark=()=>{const m=(COL.bg||'').match(/\d+(\.\d+)?/g);return m?(+m[0]*.3+ +m[1]*.59+ +m[2]*.11)<128:true};
+let wyT=0,wyL=0;
 function wyBuild(){
   if(!W||!H||!COL.gold) return;
-  const o={W,H,dpr,dark:isDark(),meKind:MEK[st.ric]||'saron',mat:MATC[RIC[st.ric].mat]||MATC.perunggu};
+  const o={W,H,dpr,dark:isDark(),scene:st.stage,meKind:MEK[st.ric]||'saron',mat:MATC[RIC[st.ric].mat]||MATC.perunggu};
   clearTimeout(wyT);
-  if(!WY.ready||WY.sig===[W,H,dpr,o.dark].join()) WY.build(o); // first paint, or only the player's seat changed
-  else wyT=setTimeout(()=>WY.build(o),140);                     // new size or theme: wait until resizing settles
+  if(!WY.ready||WY.sig.startsWith([W,H,dpr].join()+',')) WY.build(o); // first paint, a new variant, theme or seat: now
+  else wyT=setTimeout(()=>WY.build(o),140);                          // new size: wait until resizing settles
 }
-function oBuild(){
-  if(st.stage==='wayang'){$('#stage').dataset.bg='wayang';wyBuild();return}
-  delete $('#stage').dataset.bg;
-  if(!W||!H||!COL.gold)return; oLayout(); oPaintStatic();
-  ORC.glow=oSprite(0,0,64,64,c=>{const gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,244,205,1)');gr.addColorStop(.45,'rgba(255,196,90,.5)');gr.addColorStop(1,'rgba(255,170,60,0)');c.fillStyle=gr;c.fillRect(0,0,64,64)});
-  for(const it of ORC.list){
-    if(it.kind==='gong'||it.kind==='kempul') for(const e of it.el) e.spr=oSprite(e.x-e.r-2,e.y-e.r-2,e.r*2+4,e.r*2+4,c=>oGongPaint(c,e));
-    if(it.id==='me'){const k=it.k,x0=it.x-Math.max(it.w*1.15,1.4*k),y0=it.fig.hy-it.fig.hr-(it.kind==='gong'||it.kind==='kempul'?2.2:1.9)*k;
-      it.spr=oSprite(x0,y0,2*(it.x-x0),Math.min(H,it.top+.9*k)-y0+1,c=>{
-        const sp=c.createRadialGradient(it.x,it.top,0,it.x,it.top,it.w*1.1); sp.addColorStop(0,'rgba(255,225,150,.5)'); sp.addColorStop(1,'rgba(255,225,150,0)');
-        c.fillStyle=sp; c.beginPath(); c.ellipse(it.x,it.top-.2*k,it.w*1.1,it.w*.55,0,0,7); c.fill();
-        oDrawFig(c,it); oDrawInst(c,it,it.mat)})}
-  }
-}
+function oBuild(){$('#stage').dataset.bg='wayang';wyBuild()}
 function spawnHit(s){
   const L=lanes[s]; if(!L) return; const t=performance.now()/1000, y=H-6;
   fx.push({k:'ring',x:L.x,y,t0:t,life:.45,w:L.w});
@@ -2733,11 +2964,11 @@ function drawNote(x,y,w,n,hl,fade){
 function draw(T){
   g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
   const hy=H-6, songOn=T!==null&&run;
-  if(st.stage==='wayang'){
+  {
     const now=performance.now()/1000, dt=Math.min(.05,Math.max(0,now-(wyL||now))); wyL=now;
     const bright=songOn?(run.mode==='listen'?1:run.mode==='practice'?.55:.4):.9;
     WY.draw(g,now,dt,{W,rm:RMQ.matches,listen:songOn&&run.mode==='listen',bright,bg:COL.bg,label:'Kamu · '+RIC[st.ric].n});
-  } else oDraw(performance.now()/1000,songOn?(run.mode==='listen'?.5:.2):.38);
+  }
   g.strokeStyle=COL.gold; g.lineWidth=1; g.globalAlpha=.12;
   for(const k in lanes){const L=lanes[k];g.beginPath();g.moveTo(L.x,songOn?0:hy*.55);g.lineTo(L.x,hy);g.stroke()}
   g.globalAlpha=1;
@@ -2948,18 +3179,26 @@ function segInit(id,items,get,set){
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);sync();save()});
   sync(); return sync;
 }
-/* ---------- stage pictures for the Panggung button and cards ---------- */
-const STGS=[['wayang','Wayang semalam suntuk','Kelir menyala, dalang memainkan wayang kulit, dan para penabuh di depannya'],['sederhana','Pendopo','Pendopo terbuka dengan gong, saron, dan kendang yang ikut ditabuh']];
-function stgPic(v,x){
-  const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-  if(v==='sederhana') return `<defs><linearGradient id="sa${x}" x2="0" y2="1"><stop offset="0" stop-color="#69cbe4"/><stop offset="1" stop-color="#fdf3c4"/></linearGradient></defs><rect width="400" height="270" fill="url(#sa${x})"/><circle cx="336" cy="58" r="24" fill="#ffe27a"/><path d="M0 176Q90 132 190 166T400 150V270H0Z" fill="#7cc489"/><path d="M156 42h88l44 40H112z" fill="#7a3a1a"/><path d="M112 82h176l58 36H54z" fill="#5a2a12"/><g fill="#8a4a22"><rect x="88" y="118" width="11" height="96"/><rect x="152" y="118" width="11" height="96"/><rect x="237" y="118" width="11" height="96"/><rect x="301" y="118" width="11" height="96"/></g><rect x="44" y="212" width="312" height="14" fill="#e9d3a4"/><rect x="30" y="226" width="340" height="44" fill="#c9a46a"/><rect x="258" y="134" width="72" height="7" rx="3" fill="#5a2a12"/><rect x="262" y="134" width="6" height="80" fill="#5a2a12"/><rect x="320" y="134" width="6" height="80" fill="#5a2a12"/><circle cx="294" cy="172" r="27" fill="#d2a252" stroke="#8a5806" stroke-width="3"/><circle cx="294" cy="172" r="8" fill="#f6dc9c" stroke="#8a5806" stroke-width="2"/><rect x="104" y="188" width="116" height="20" rx="5" fill="#7a1a10"/><g fill="#e2b45e">${R(6,i=>`<rect x="${110+i*17.6}" y="191" width="13" height="14" rx="2"/>`)}</g><ellipse cx="72" cy="200" rx="19" ry="13" fill="#a5652f"/><ellipse cx="55" cy="200" rx="4" ry="11" fill="#e9d3a4"/>`;
-  return `<defs><linearGradient id="wa${x}" x2="0" y2="1"><stop offset="0" stop-color="#1a0b06"/><stop offset="1" stop-color="#3b1a0c"/></linearGradient><radialGradient id="wb${x}" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#fff7de"/><stop offset=".55" stop-color="#f5d99a"/><stop offset="1" stop-color="#c4873f"/></radialGradient></defs><rect width="400" height="270" fill="url(#wa${x})"/><path d="M0 0H400V26L200 12 0 26Z" fill="#0e0503"/><rect x="24" y="18" width="16" height="200" fill="#5a2a12"/><rect x="360" y="18" width="16" height="200" fill="#5a2a12"/><rect x="64" y="46" width="272" height="146" rx="4" fill="url(#wb${x})" stroke="#7a1a10" stroke-width="7"/><circle cx="200" cy="66" r="40" fill="#ffd27a" opacity=".28"/><g fill="#4a2a14" opacity=".88"><path d="M200 80C185 102 170 134 168 166Q184 174 200 174Q216 174 232 166C230 134 215 102 200 80Z"/><circle cx="118" cy="98" r="9"/><path d="M110 107h16l7 52h-30z"/><path d="M122 114l30 20-3 5-31-18z"/><path d="M112 116l-9 36 5 1 11-34z"/><circle cx="282" cy="98" r="9"/><path d="M274 107h16l4 52h-30z"/><path d="M278 114l-30 20 3 5 31-18z"/><path d="M288 116l9 36-5 1-11-34z"/></g><path d="M186 60q14-14 28 0l-5 9h-18z" fill="#c8963a"/><ellipse cx="200" cy="50" rx="4.5" ry="9" fill="#ff9a3c"/><ellipse cx="200" cy="52" rx="2" ry="4.5" fill="#fff0a8"/><rect x="56" y="186" width="288" height="15" rx="7.5" fill="#6b8a35"/><rect y="214" width="400" height="56" fill="#24100a"/><rect x="36" y="224" width="120" height="24" rx="5" fill="#6a1c12"/><g fill="#e2b45e">${R(6,i=>`<rect x="${44+i*18.5}" y="228" width="14" height="16" rx="2"/>`)}</g><rect x="196" y="232" width="150" height="12" rx="4" fill="#6a1c12"/>${R(6,i=>`<circle cx="${210+i*24}" cy="230" r="9.5" fill="#c99549"/><circle cx="${210+i*24}" cy="228" r="3.2" fill="#f6dc9c"/>`)}`;
+/* ---------- stage variants: the same performance in five settings; pictures are rendered by the stage itself ---------- */
+const STGS=[['wayang','Pendopo Joglo','Pendopo berdinding gebyok kayu, kelir menyala diterangi blencong'],['desa','Halaman Desa','Halaman kampung terbuka dengan obor, lampu untai, penjor, dan gunung di kejauhan'],['keraton','Bangsal Keraton','Aula istana bertiang merah emas, lantai marmer, dan lampu kristal'],['pesisir','Pesisir','Panggung kayu di tepi pantai, cahaya bulan atau matahari terpantul di laut'],['hujan','Malam Hujan','Di bawah tratag bergaris, hujan turun di luar dan lampu memantul di tanah basah']];
+const STGPIC=new Map();
+function stgPic(v,w,h,k){
+  const dark=isDark(), mat=MATC[RIC[st.ric].mat]||MATC.perunggu, meKind=MEK[st.ric]||'saron', key=[v,dark,meKind,mat.join(),w,h,k].join('|');
+  if(!STGPIC.has(key)){ let url=''; try{ url=WY.preview({scene:v,dark,w,h,k,meKind,mat}).toDataURL('image/jpeg',.86) }catch(e){}
+    STGPIC.set(key,url); if(STGPIC.size>40) STGPIC.delete(STGPIC.keys().next().value); }
+  return STGPIC.get(key);
 }
 function stgShow(){
-  const v=st.stage==='sederhana'?'sederhana':'wayang', S=STGS.find(x=>x[0]===v);
+  const v=STAGES.includes(st.stage)?st.stage:'wayang', S=STGS.find(x=>x[0]===v);
   document.documentElement.dataset.stage=v; if(COL){const p=$('#probe');p.style.color='var(--deck)';COL.deck=getComputedStyle(p).color}
-  $('#stgPic').innerHTML=stgPic(v,'t'); $('#stgBtn').setAttribute('aria-label','Ganti panggung, sekarang '+S[1]);
+  $('#stgBtn').setAttribute('aria-label','Ganti panggung, sekarang '+S[1]);
   for(const b of $('#stgGrid').children) b.setAttribute('aria-current',String(b.dataset.v===v));
+  clearTimeout(stgShow.t); stgShow.t=setTimeout(()=>{const u=stgPic(v,120,64,2);if(u)$('#stgPic').src=u},60);
+}
+function stgCards(){ // fill the cards one picture at a time so the dialog opens at once
+  const imgs=[...$('#stgGrid').querySelectorAll('img')]; let i=0;
+  const next=()=>{ if(i>=imgs.length||!$('#stgDlg').open) return; const im=imgs[i++]; const u=stgPic(im.dataset.v,400,236,1.5); if(u) im.src=u; setTimeout(next,0) };
+  setTimeout(next,30);
 }
 /* ---------- ricikan picker ---------- */
 let ricTab='jawa';
@@ -3046,11 +3285,11 @@ function start(data){
   $('#picker').addEventListener('click',e=>{if(e.target===$('#picker'))setMode('free')});
   if(!RIC[st.ric]) st.ric='saron';
   ricSync(); ricInit();
-  const stgSync=segInit('#stgSeg',[['wayang','Wayang'],['sederhana','Sederhana']],()=>st.stage,v=>{st.stage=v;oBuild();stgShow()});
+  const stgSync=segInit('#stgSeg',STGS.map(([v])=>[v,{wayang:'Pendopo',desa:'Desa',keraton:'Keraton',pesisir:'Pesisir',hujan:'Hujan'}[v]]),()=>st.stage,v=>{st.stage=v;oBuild();stgShow()});
   { const d=$('#stgDlg'), close=()=>{d.close?d.close():d.removeAttribute('open')};
-    $('#stgGrid').innerHTML=STGS.map(([v,n,t])=>`<button type="button" data-v="${v}"><svg viewBox="0 0 400 270" aria-hidden="true">${stgPic(v,'c')}</svg><b>${n}</b><i>${t}</i></button>`).join('');
+    $('#stgGrid').innerHTML=STGS.map(([v,n,t])=>`<button type="button" data-v="${v}"><img alt="" data-v="${v}" width="400" height="236"><b>${n}</b><i>${t}</i></button>`).join('');
     $('#stgGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.stage=b.dataset.v;oBuild();stgSync();save();stgShow();close()});
-    $('#stgBtn').addEventListener('click',()=>{stgShow();if(d.showModal)d.showModal();else d.setAttribute('open','');const c=$('#stgGrid [aria-current=true]');if(c)c.focus({preventScroll:true})});
+    $('#stgBtn').addEventListener('click',()=>{stgShow();if(d.showModal)d.showModal();else d.setAttribute('open','');const c=$('#stgGrid [aria-current=true]');if(c)c.focus({preventScroll:true});stgCards()});
     $('#stgX').addEventListener('click',close); d.addEventListener('click',e=>{if(e.target===d)close()});
     d.addEventListener('close',()=>$('#stgBtn').focus({preventScroll:true})); stgShow(); }
   /* theme: follow the device, or force light or dark */
@@ -3092,6 +3331,7 @@ function start(data){
   segInit('#larSeg',Object.entries(LARAS).map(([k,v])=>[k,v.n]),()=>st.laras,v=>{st.laras=v;$('#larDesc').textContent=LARAS[v].d;$('#larN').textContent=LARAS[v].n.toLowerCase();if(!run)renderBars(S_MIN,S_MAX)});
   if(st.filter==='sulit'){st.lvf='3'}
   if(OLDCAT[st.filter]) st.filter=OLDCAT[st.filter];
+  if(!STAGES.includes(st.stage)) st.stage='wayang';
   if(!CATS.some(c=>c[0]===st.filter)) st.filter='all';
   segInit('#lvSeg',[['0','Semua'],['1','Mudah'],['2','Sedang'],['3','Sulit']],()=>st.lvf||'0',v=>{st.lvf=v;renderPicker()});
   segInit('#sortSeg',[['lv','Tingkat'],['az','Abjad A–Z']],()=>st.sort||'lv',v=>{st.sort=v;renderPicker()});
