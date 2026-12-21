@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23fff0bf'/%3E%3Cstop offset='.5' stop-color='%23dcaa4c'/%3E%3Cstop offset='1' stop-color='%238a5806'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='19.5' fill='%237a1a10'/%3E%3Ccircle cx='20' cy='20' r='16.6' fill='url%28%23g%29'/%3E%3Cg fill='%237a1a10'%3E%3Cellipse cx='20' cy='12.4' rx='3.3' ry='5.4'/%3E%3Cellipse cx='20' cy='27.6' rx='3.3' ry='5.4'/%3E%3Cellipse cx='12.4' cy='20' rx='5.4' ry='3.3'/%3E%3Cellipse cx='27.6' cy='20' rx='5.4' ry='3.3'/%3E%3C/g%3E%3Cg fill='%23f6dc9c'%3E%3Cellipse cx='20' cy='12.4' rx='1.1' ry='2.6'/%3E%3Cellipse cx='20' cy='27.6' rx='1.1' ry='2.6'/%3E%3Cellipse cx='12.4' cy='20' rx='2.6' ry='1.1'/%3E%3Cellipse cx='27.6' cy='20' rx='2.6' ry='1.1'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3.1' fill='%23fff0bf' stroke='%237a1a10' stroke-width='1.3'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#fbf3cf" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d2b33" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf1dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c0e08" media="(prefers-color-scheme: dark)">
 <meta name="application-name" content="Nusantara Music">
 <meta name="apple-mobile-web-app-title" content="Nusantara Music">
 <meta name="claude:search" content="Nusantara Music, permainan piano gamelan di peramban: tabuh bilah perunggu saron, gendèr, bonang, atau gambang dengan klik, sentuhan, atau keyboard. Ada mode main bebas dengan laras diatonis, pelog, dan slendro, serta mode lagu bernada jatuh ala Piano Tiles dengan 266 lagu domain publik berorkestra gamelan: 28 lagu daerah Nusantara (Apuse, Yamko Rambe Yamko, Cik Cik Periuk, Injit-Injit Semut, Nona Manis, Sigulempong, dan lainnya), lagu nasional karya W.R. Supratman (Ibu Kita Kartini, Di Timur Matahari) dan Cornel Simanjuntak (Maju Tak Gentar) dan melodi Ibu Pertiwi, puluhan lagu tingkat sulit, dan 37 lagu Jepang lama (shōka, dōyō, lagu permainan, dan min'yō seperti Yūyake Koyake, Haru ga Kita, Kagome Kagome, dan Sōran Bushi): lagu Nusantara, 54 gending Jawa dalam laras aslinya, dari lancaran, ladrang, dan ketawang seperti Ladrang Pangkur, Ladrang Moncèr, Ketawang Puspawarna, dan Bubaran Udan Mas sampai sampak, srepegan, dan ayak-ayakan wayang yang cepat, plus versi garap peking yang menabuh tiap nada dua kali, reel, jig, dan hornpipe Irlandia dan Skotlandia yang cepat, lagu anak, lagu Natal dan tahun baru, lagu rakyat dunia, serta 73 karya klasik yang diurutkan dari mudah sampai sulit: Bach, Handel, Mozart, Beethoven, Schubert, Schumann, Burgmüller, Tchaikovsky, Grieg, Debussy, Satie, Joplin, Strauss, dan lainnya. Ada 25 ricikan yang bisa dimainkan, dari saron, demung, peking, slenthem, gendèr, bonang, kenong, kempul, gambang, siter, dan rebab Jawa, gangsa, kantilan, reyong, rindik, dan jegog Bali, angklung, calung, kacapi, dan suling Sunda, sampai talempong, kolintang, dan sasando. File MIDI bisa diimpor untuk dimainkan, dilatih, atau didengarkan sebagai orkestra saron, demung, bonang, gendèr, suling, kempul, dan kendang. Di latar belakang, pertunjukan wayang kulit semalam suntuk ikut bermain: kelir dan blencong menyala, dalang menggerakkan wayang, dan setiap penabuh memukul bilah atau pencu yang sedang berbunyi, sementara ricikan pilihanmu disorot di depan. Lagu bisa disaring per kategori (Indonesia, Gending Jawa, Klasik, Dunia) dan tingkat kesulitan, diurutkan menurut tingkat atau abjad, dan suara iringan serta pemain bisa diatur terpisah. Ada mode layar penuh dan tombol untuk menyembunyikan kontrol.">
@@ -16,15 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-/* ---------- design tokens: the Nusantara Opera family (sky, deep-green deck, cream sheets, red pills) ---------- */
+/* ---------- design tokens: the Nusantara Opera layout with a warm soga palette; the deck colour follows the stage ---------- */
 :root{color-scheme:light dark;
   --sky1:light-dark(#69cbe4,#0c1438);--sky2:light-dark(#fdf3c4,#2f5a74);
-  --deck:light-dark(#0f4c38,#07211f);--on:#f5fff8;--key:#ffffff24;--key2:#ffffff40;
-  --ink:light-dark(#0b3346,#f2faf6);--mut:light-dark(#40656f,#a7c4c2);
-  --sheet:light-dark(#fbf3cf,#0d2b33);--card:light-dark(#ffffff,#1b434b);--rim:light-dark(#2f8a4f,#6fc3a0);--pic:light-dark(#c5e8e0,#3d7a80);
+  --deck:light-dark(#47210f,#211008);--on:#fff6e6;--key:#ffffff24;--key2:#ffffff40;
+  --ink:light-dark(#3a1a0c,#fbeedd);--mut:light-dark(#7a5a44,#c9ad94);
+  --sheet:light-dark(#fbf1dc,#2a160d);--card:light-dark(#ffffff,#3d2416);--rim:light-dark(#a8641e,#d9a45a);--pic:light-dark(#f0dcb4,#5a3a22);
   --red:#b93a22;--redD:#7d2413;--hot:#ff7a4d;--now:#ffd45e;--warn:light-dark(#b93a22,#ff9a72);
-  --bg:light-dark(#fbf3cf,#0d2b33);--gold:light-dark(#8a5806,#e8bb5e);--goldL:#f2d27f;
-  --line:light-dark(#0b33461f,#f2faf61f);--shade:0 -10px 40px #00000059;--px:max(14px,2.4vw)}
+  --bg:light-dark(#fbf1dc,#1c0e08);--gold:light-dark(#8a5806,#e8bb5e);--goldL:#f2d27f;
+  --line:light-dark(#3a1a0c1f,#fbeedd1f);--shade:0 -10px 40px #00000059;--px:max(14px,2.4vw)}
+:root[data-stage=sederhana]{--deck:light-dark(#5a3916,#2a1a0b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -144,11 +145,11 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 
 <style>
 /* ---------- the instrument, sitting on the deck ---------- */
-.inst{position:relative;flex:none;background:var(--deck);padding:14px var(--px) 6px}
+.inst{position:relative;flex:none;background:var(--deck);transition:background .3s;padding:14px var(--px) 6px}
 .rk{max-width:1240px;margin:0 auto;position:relative}
 .bars{display:flex;gap:clamp(3px,.7vw,8px);align-items:center;height:clamp(118px,23vh,228px);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
 .bars::before{content:"";position:absolute;left:-8px;right:-8px;top:20%;bottom:20%;background:#00000042;border-radius:12px}
-.bar{position:relative;flex:1 1 0;height:var(--h);border:0;padding:0;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a);box-shadow:inset 0 0 0 1px rgba(60,30,6,.55),0 5px 0 rgba(0,22,14,.6),0 10px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent;z-index:1}
+.bar{position:relative;flex:1 1 0;height:var(--h);border:0;padding:0;border-radius:8px;cursor:pointer;background:linear-gradient(90deg,#7d4f1c,#d2a252 16%,#f2d48c 42%,#c99549 72%,#74481a);box-shadow:inset 0 0 0 1px rgba(60,30,6,.55),0 5px 0 rgba(24,10,2,.6),0 10px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent;z-index:1}
 .bar::before,.bar::after{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2c4,#8c6a2a 60%,#3a2408);top:8px}
 .bar::after{top:auto;bottom:8px}
 .gl{position:absolute;inset:0;background:radial-gradient(65% 55% at 50% 45%,rgba(255,246,205,.95),rgba(255,190,80,.4) 60%,transparent);opacity:0;pointer-events:none}
@@ -166,7 +167,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 
 <style>
 /* ---------- the deck under the bars: a running note strip and the controls, like the Opera player ---------- */
-.dock{position:relative;flex:none;display:grid;gap:6px;background:var(--deck);color:var(--on);padding:6px var(--px) calc(10px + env(safe-area-inset-bottom))}
+.dock{position:relative;flex:none;display:grid;gap:6px;background:var(--deck);transition:background .3s;color:var(--on);padding:6px var(--px) calc(10px + env(safe-area-inset-bottom))}
 .dock>*{width:100%;max-width:1000px;margin:0 auto}
 [data-mode=song] .fo{display:none!important}
 .dock .seg button{background:var(--key);color:var(--on)}
@@ -200,7 +201,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .sk-tr i{display:block;height:100%;width:var(--p);border-radius:4px;background:var(--hot)}
 .sk-th{position:absolute;left:var(--p);top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:transform .12s}
 .seek.drag .sk-th{transform:scale(1.2)}
-.sk-tip{position:absolute;bottom:40px;left:var(--p);transform:translateX(-50%);font-size:13px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--on);color:#07211f;opacity:0;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk-tip{position:absolute;bottom:40px;left:var(--p);transform:translateX(-50%);font-size:13px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--on);color:#2a1208;opacity:0;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .seek.drag .sk-tip,.seek:hover .sk-tip{opacity:1}
 .seek:focus-visible{outline:none}.seek:focus-visible .sk-th{outline:3px solid var(--hot);outline-offset:2px}
 .htm{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -245,7 +246,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 
 <style>
 /* ---------- sheets: everything that opens rises from the bottom, as in the Opera ---------- */
-#sheetBg{position:fixed;inset:0;z-index:59;background:#04161499;opacity:0;pointer-events:none;transition:opacity .2s}
+#sheetBg{position:fixed;inset:0;z-index:59;background:#1a0a0499;opacity:0;pointer-events:none;transition:opacity .2s}
 .sheet-open #sheetBg{opacity:1;pointer-events:auto}
 .dk-sheet{position:fixed;left:50%;bottom:0;z-index:60;width:min(560px,100%);max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:var(--shade);padding:0 0 calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
 .dk-sheet.open{transform:translate(-50%,0);visibility:visible;transition:transform .25s ease}
@@ -259,9 +260,9 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 .mx input{width:100%}.mx output{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
 .note{margin:4px 0 0;font-size:14px;color:var(--mut);line-height:1.4}
 /* song picker */
-.ov{position:fixed;inset:0;z-index:40;background:#04161499;display:flex;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;z-index:40;background:#1a0a0499;display:flex;align-items:flex-end;justify-content:center}
 .pk{width:min(1000px,100%);height:min(94%,900px);display:flex;flex-direction:column;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;overflow:hidden;box-shadow:var(--shade)}
-.find{display:block;width:calc(100% - 32px);flex:none;margin:4px 16px 8px;height:44px;padding:0 14px 0 40px;border:2px solid var(--rim);border-radius:14px;background:var(--card) no-repeat 13px 50%/17px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%232f8a4f' stroke-width='2'/%3E%3Cpath d='M11 11l3.5 3.5' stroke='%232f8a4f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");font-size:16px}
+.find{display:block;width:calc(100% - 32px);flex:none;margin:4px 16px 8px;height:44px;padding:0 14px 0 40px;border:2px solid var(--rim);border-radius:14px;background:var(--card) no-repeat 13px 50%/17px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%23a8641e' stroke-width='2'/%3E%3Cpath d='M11 11l3.5 3.5' stroke='%23a8641e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");font-size:16px}
 .find::placeholder{color:inherit;opacity:.65}
 .kinds{flex-wrap:nowrap;overflow-x:auto;padding:0 16px 8px;flex:none;scrollbar-width:none}
 .kinds::-webkit-scrollbar{display:none}
@@ -416,7 +417,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 <style>
 /* ---------- dialogs: ricikan, panggung, recording ---------- */
 .rd{width:min(940px,100%);max-width:none;max-height:min(90dvh,860px);margin:auto auto 0;padding:0 0 calc(18px + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:var(--shade)}
-.rd::backdrop{background:#04161499}
+.rd::backdrop{background:#1a0a0499}
 .rdt{position:sticky;top:0;z-index:2;background:var(--sheet);padding-bottom:8px}
 .rd .how{margin:0 16px 8px;font-size:15px;opacity:.8;max-width:64ch}
 .rd .msg{margin:0 16px 8px}
@@ -1454,8 +1455,8 @@ function draw(g, now, dt, o) {
   if (o.label && o.bright > .7) {
     const [lx, ly] = S.meLabel; g.font = '600 13px Grandstander,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
     const tw = g.measureText(o.label).width + 18;
-    g.fillStyle = S.dark ? 'rgba(7,33,31,.82)' : 'rgba(251,243,207,.9)'; g.beginPath(); g.roundRect ? g.roundRect(lx - tw / 2, ly - 22, tw, 22, 11) : g.rect(lx - tw / 2, ly - 22, tw, 22); g.fill();
-    g.fillStyle = S.dark ? '#f5fff8' : '#0b3346'; g.fillText(o.label, lx, ly - 4);
+    g.fillStyle = S.dark ? 'rgba(34,16,10,.82)' : 'rgba(251,241,220,.9)'; g.beginPath(); g.roundRect ? g.roundRect(lx - tw / 2, ly - 22, tw, 22, 11) : g.rect(lx - tw / 2, ly - 22, tw, 22); g.fill();
+    g.fillStyle = S.dark ? '#fff6e6' : '#3a1a0c'; g.fillText(o.label, lx, ly - 4);
   }
   g.restore();
   // dim the whole stage per mode so falling notes stay readable
@@ -2829,7 +2830,7 @@ function recFrame(){
   if(!rec.on) return; requestAnimationFrame(recFrame);
   const R=rec, g2=R.g, C=R.c, B=recBox(), sr=B.sr, ir=B.ir, top=B.top, h0=B.h, k=Math.min(C.width/sr.width,C.height/h0);
   const ox=(C.width-sr.width*k)/2, oy=(C.height-h0*k)/2, X=x=>ox+(x-sr.left)*k, Y=y=>oy+(y-top)*k;
-  g2.setTransform(1,0,0,1,0,0); g2.fillStyle=COL.deck||'#0f4c38'; g2.fillRect(0,0,C.width,C.height);
+  g2.setTransform(1,0,0,1,0,0); g2.fillStyle=COL.deck||'#47210f'; g2.fillRect(0,0,C.width,C.height);
   g2.drawImage(cv,X(sr.left),Y(sr.top),sr.width*k,sr.height*k);
   const vis=el=>!!el&&el.offsetParent!==null&&el.getClientRects().length>0;
   const fnt=(cs,w)=>`${w||cs.fontWeight} ${parseFloat(cs.fontSize)*k}px ${cs.fontFamily}`;
@@ -2859,7 +2860,7 @@ function recFrame(){
     for(const b of barsEl.children){
       const r=b.getBoundingClientRect(), x=X(r.left), y=Y(r.top), w=r.width*k, h=r.height*k;
       const lg=g2.createLinearGradient(x,0,x+w,0);lg.addColorStop(0,M[0]);lg.addColorStop(.16,M[1]);lg.addColorStop(.42,M[2]);lg.addColorStop(.72,M[1]);lg.addColorStop(1,M[0]);
-      g2.globalAlpha=b.classList.contains('off')?.28:1;g2.fillStyle='rgba(0,22,14,.6)';rrect(g2,x,y+5*k,w,h,8*k);g2.fill();
+      g2.globalAlpha=b.classList.contains('off')?.28:1;g2.fillStyle='rgba(24,10,2,.6)';rrect(g2,x,y+5*k,w,h,8*k);g2.fill();
       g2.fillStyle=lg;rrect(g2,x,y,w,h,8*k);g2.fill();
       const ga=+getComputedStyle(b.firstElementChild).opacity;
       if(ga>.02){const rg=g2.createRadialGradient(x+w/2,y+h*.45,0,x+w/2,y+h*.45,Math.max(w,h)*.6);rg.addColorStop(0,`rgba(255,246,205,${.95*ga})`);rg.addColorStop(1,'rgba(255,190,80,0)');g2.fillStyle=rg;g2.fillRect(x,y,w,h)}
@@ -2956,6 +2957,7 @@ function stgPic(v,x){
 }
 function stgShow(){
   const v=st.stage==='sederhana'?'sederhana':'wayang', S=STGS.find(x=>x[0]===v);
+  document.documentElement.dataset.stage=v; if(COL){const p=$('#probe');p.style.color='var(--deck)';COL.deck=getComputedStyle(p).color}
   $('#stgPic').innerHTML=stgPic(v,'t'); $('#stgBtn').setAttribute('aria-label','Ganti panggung, sekarang '+S[1]);
   for(const b of $('#stgGrid').children) b.setAttribute('aria-current',String(b.dataset.v===v));
 }
