@@ -70,9 +70,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hd{position:absolute;inset:0 0 auto;z-index:6;padding:10px 70px 0;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;color:var(--ink);text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 .hd h1{margin:0;display:flex;align-items:center;justify-content:center;gap:.22em;font-weight:800;font-size:clamp(22px,6.5vw,32px);line-height:1.05;letter-spacing:.005em;white-space:nowrap}
-@media(max-width:479px){#app:not(.run) .hd h1 svg{display:none}}
 #app.run .hd{padding-left:14px;padding-right:14px}
-.hd h1 svg{width:.92em;height:.92em;flex:none;filter:drop-shadow(0 2px 3px #0004)}
 #hint{margin:4px auto 0;max-width:46ch;line-height:1.3;font-size:15px;text-wrap:balance}
 #hint b{font-weight:600}
 #ricG::before{content:"("}#ricG::after{content:")"}
@@ -118,7 +116,7 @@ select{font-size:15px;min-height:42px;border:2px solid var(--rim);border-radius:
 <main class="stage" id="stage">
   <canvas id="cv" aria-hidden="true"></canvas>
   <header class="hd">
-    <h1><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="nmG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff0bf"/><stop offset=".5" stop-color="#dcaa4c"/><stop offset="1" stop-color="#8a5806"/></radialGradient></defs><circle cx="20" cy="20" r="19" fill="#7a1a10"/><circle cx="20" cy="20" r="16.4" fill="url(#nmG)"/><g fill="#7a1a10"><ellipse cx="20" cy="12.6" rx="3.1" ry="5.2"/><ellipse cx="20" cy="27.4" rx="3.1" ry="5.2"/><ellipse cx="12.6" cy="20" rx="5.2" ry="3.1"/><ellipse cx="27.4" cy="20" rx="5.2" ry="3.1"/></g><g fill="#f6dc9c"><ellipse cx="20" cy="12.6" rx="1.1" ry="2.6"/><ellipse cx="20" cy="27.4" rx="1.1" ry="2.6"/><ellipse cx="12.6" cy="20" rx="2.6" ry="1.1"/><ellipse cx="27.4" cy="20" rx="2.6" ry="1.1"/></g><circle cx="20" cy="20" r="3" fill="#fff0bf" stroke="#7a1a10" stroke-width="1.3"/></svg>Nusantara Music</h1>
+    <h1>Nusantara Music</h1>
     <p id="hint" aria-live="polite"><span class="fo">Main bebas dengan <b id="ricN">Saron</b> <span id="ricG">Jawa</span> · laras <b id="larN">diatonis</b><span class="ld" id="larDesc"></span></span><span class="so"><b id="hTitle"></b> · <span id="hMode"></span></span></p>
     <div class="recpill" id="recPill" hidden><i></i><b id="recT">00:00</b><button class="btn" id="recStop">Berhenti</button></div>
     <div class="lyric" id="lyric" hidden><div id="lyTxt"></div><div id="lyNot"></div></div>
@@ -3106,13 +3104,10 @@ function recFrame(){
     g2.fillText(s,align==='center'?X(r.left+r.width/2):align==='right'?X(r.right):X(r.left),Y(yMid??(r.top+r.height/2)));g2.globalAlpha=1};
   const box=(el,fill)=>{if(!vis(el))return;const r=el.getBoundingClientRect();if(!r.width)return;const cs=getComputedStyle(el);g2.fillStyle=fill||cs.backgroundColor;rrect(g2,X(r.left),Y(r.top),r.width*k,r.height*k,Math.min(r.height/2,parseFloat(cs.borderTopLeftRadius)||0)*k);g2.fill()};
   // title and the line under it
-  { const h1=$('.hd h1'), lg=h1.querySelector('svg').getBoundingClientRect(), hr=h1.getBoundingClientRect(), cs=getComputedStyle(h1);
+  { const h1=$('.hd h1'), hr=h1.getBoundingClientRect(), cs=getComputedStyle(h1);
     g2.save(); g2.shadowColor=COL.bg||'#000'; g2.shadowBlur=14*k;
-    const cx=X(lg.left+lg.width/2), cy=Y(lg.top+lg.height/2), rr2=lg.width/2*k;
-    g2.fillStyle='#7a1a10'; g2.beginPath(); g2.arc(cx,cy,rr2,0,7); g2.fill(); g2.shadowBlur=0;
-    g2.fillStyle='#dcaa4c'; g2.beginPath(); g2.arc(cx,cy,rr2*.86,0,7); g2.fill(); g2.fillStyle='#7a1a10'; g2.beginPath(); g2.arc(cx,cy,rr2*.3,0,7); g2.fill();
-    g2.shadowBlur=14*k; g2.fillStyle=cs.color; g2.font=fnt(cs); g2.textAlign='left'; g2.textBaseline='middle';
-    g2.fillText(h1.textContent.trim(),X(lg.right)+(parseFloat(cs.columnGap)||6)*k,Y(hr.top+hr.height/2));
+    g2.fillStyle=cs.color; g2.font=fnt(cs); g2.textAlign='center'; g2.textBaseline='middle';
+    g2.fillText(h1.textContent.trim(),X(hr.left+hr.width/2),Y(hr.top+hr.height/2));
     const hint=$('#hint'), hs=getComputedStyle(hint), lh=parseFloat(hs.lineHeight)||parseFloat(hs.fontSize)*1.3, line=(hint.innerText||'').split('\n')[0].replace(/\s+/g,' ').trim();
     if(line) text(hint,'center',line,hint.getBoundingClientRect().top+lh/2);
     const ld=$('#larDesc'); if(!$('#app').classList.contains('run')&&vis(ld)&&getComputedStyle(ld).display!=='none') text(ld,'center');
